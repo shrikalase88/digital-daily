@@ -8,17 +8,17 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#09090b",
+  themeColor: "#0B0B0D",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Digital Daily — Live News Aggregator",
+    default: "Digital Daily — Curated Global News",
     template: "%s | Digital Daily",
   },
   description:
-    "Curated live news from 26+ trusted sources worldwide. Politics & World, Technology, Finance & Corporate, Sports. Updated every 5 minutes.",
+    "Curated live journalism from 29 trusted sources worldwide across World, Technology, Markets, and Sports.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -27,23 +27,22 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Digital Daily",
-    title: "Digital Daily — Live News Aggregator",
+    title: "Digital Daily — Curated Global News",
     description:
-      "Curated live news from 26+ trusted sources worldwide. Politics & World, Technology, Finance & Corporate, Sports.",
+      "Curated live journalism from 29 trusted sources worldwide across World, Technology, Markets, and Sports.",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Digital Daily — Live News Aggregator",
+        alt: "Digital Daily — Curated Global News",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Daily — Live News Aggregator",
-    description:
-      "Curated live news from 26+ trusted sources worldwide.",
+    title: "Digital Daily — Curated Global News",
+    description: "Curated live journalism from 29 trusted sources worldwide.",
     images: ["/opengraph-image.png"],
   },
   robots: {
@@ -66,13 +65,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased dark">
-      <body className="relative min-h-full bg-[#09090b] font-sans text-zinc-100 selection:bg-zinc-800 selection:text-white">
-        {/* Subtle, refined editorial ambient depth */}
-        <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(120,119,198,0.06),transparent_70%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent,rgba(9,9,11,0.8)_60%,#09090b)]" />
-        </div>
-        <div className="relative z-10">{children}</div>
+      <body className="min-h-full bg-[#0B0B0D] font-sans text-[#F4F4F5] selection:bg-white/20 selection:text-white">
+        {children}
       </body>
     </html>
   );

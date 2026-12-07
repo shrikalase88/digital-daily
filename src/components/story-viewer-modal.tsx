@@ -186,7 +186,7 @@ function StoryViewerContent({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 10 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full h-full sm:h-[88vh] md:h-[600px] sm:max-w-md md:max-w-4xl bg-[#121217] sm:rounded-3xl border border-white/10 overflow-hidden flex flex-col shadow-2xl"
+        className="relative w-full h-full sm:h-[88vh] md:h-[600px] sm:max-w-md md:max-w-4xl bg-[#141417] sm:rounded-2xl border border-white/10 overflow-hidden flex flex-col shadow-2xl"
         onMouseDown={handleHoldStart}
         onMouseUp={handleHoldEnd}
         onTouchStart={handleHoldStart}
@@ -274,7 +274,7 @@ function StoryViewerContent({
             )}
 
             {/* Gradient Dark Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#121217] via-[#121217]/50 to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#121217] z-10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#141417] via-[#141417]/40 to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#141417] z-10" />
 
             {/* Tap Navigation Zones */}
             <div
@@ -322,29 +322,20 @@ function StoryViewerContent({
           </div>
 
           {/* Right Column: Details & Actions */}
-          <div className="relative z-30 flex-1 md:w-[45%] p-5 md:p-8 flex flex-col justify-between overflow-y-auto no-scrollbar pointer-events-auto bg-[#121217]">
+          <div className="relative z-30 flex-1 md:w-[45%] p-5 md:p-8 flex flex-col justify-between overflow-y-auto no-scrollbar pointer-events-auto bg-[#141417]">
             <div className="space-y-3.5">
-              <div className="flex items-center gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 text-[11px] font-bold border px-2.5 py-0.5 rounded-full tracking-wider uppercase backdrop-blur-md ${
-                    theme?.badge || "bg-white/10 text-white border-white/20"
-                  }`}
-                >
-                  {theme?.icon ? (
-                    <theme.icon size={12} className="text-current shrink-0" />
-                  ) : (
-                    <Sparkles size={12} className="text-current shrink-0" />
-                  )}
+              <div className="flex items-center gap-2 text-[11px]">
+                <span className={`font-semibold uppercase tracking-wider ${theme?.accentText || "text-zinc-300"}`}>
                   {currentArticle.category}
                 </span>
-
-                <span className="flex items-center gap-1 text-[11px] text-zinc-400 font-medium font-mono">
+                <span className="text-zinc-600">·</span>
+                <span className="flex items-center gap-1 text-zinc-400 font-mono">
                   <Clock size={11} />
                   {estimateReadTime(currentArticle.description || currentArticle.title)} min read
                 </span>
               </div>
 
-              <h2 className="text-base sm:text-lg md:text-2xl font-bold text-white leading-snug tracking-tight">
+              <h2 className="font-[family-name:var(--font-editorial)] text-lg sm:text-xl md:text-2xl font-bold text-white leading-snug tracking-tight">
                 {currentArticle.title}
               </h2>
 

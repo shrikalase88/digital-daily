@@ -14,47 +14,47 @@ export default function ViewModeToggle({
   onViewModeChange,
 }: ViewModeToggleProps) {
   return (
-    <div className="flex items-center gap-1 bg-white/[0.04] border border-white/10 rounded-full p-1 backdrop-blur-md">
+    <div className="flex items-center gap-0.5 bg-[#141417] border border-white/[0.08] rounded-xl p-0.5">
       <button
         onClick={() => onViewModeChange("bento")}
-        className={`flex h-7 items-center gap-1.5 px-2.5 rounded-full text-xs font-medium transition-all active:scale-95 ${
+        className={`flex h-7 items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium transition-colors ${
           viewMode === "bento"
-            ? "bg-white/20 text-white shadow-sm"
+            ? "bg-white/[0.12] text-white"
             : "text-zinc-400 hover:text-zinc-200"
         }`}
-        title="Bento Grid View"
-        aria-label="Bento Grid View"
+        title="Grid View"
+        aria-label="Grid View"
       >
         <LayoutGrid size={13} />
-        <span className="hidden sm:inline text-[11px]">Bento</span>
+        <span className="hidden sm:inline text-[11px]">Grid</span>
       </button>
 
       <button
         onClick={() => onViewModeChange("compact")}
-        className={`flex h-7 items-center gap-1.5 px-2.5 rounded-full text-xs font-medium transition-all active:scale-95 ${
+        className={`flex h-7 items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium transition-colors ${
           viewMode === "compact"
-            ? "bg-white/20 text-white shadow-sm"
+            ? "bg-white/[0.12] text-white"
             : "text-zinc-400 hover:text-zinc-200"
         }`}
-        title="Compact Feed View"
-        aria-label="Compact Feed View"
+        title="List View"
+        aria-label="List View"
       >
         <List size={13} />
-        <span className="hidden sm:inline text-[11px]">Compact</span>
+        <span className="hidden sm:inline text-[11px]">List</span>
       </button>
 
       <button
         onClick={() => onViewModeChange("visual")}
-        className={`flex h-7 items-center gap-1.5 px-2.5 rounded-full text-xs font-medium transition-all active:scale-95 ${
+        className={`flex h-7 items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium transition-colors ${
           viewMode === "visual"
-            ? "bg-white/20 text-white shadow-sm"
+            ? "bg-white/[0.12] text-white"
             : "text-zinc-400 hover:text-zinc-200"
         }`}
-        title="Visual Cards View"
-        aria-label="Visual Cards View"
+        title="Photo View"
+        aria-label="Photo View"
       >
         <Layers size={13} />
-        <span className="hidden sm:inline text-[11px]">Visual</span>
+        <span className="hidden sm:inline text-[11px]">Photo</span>
       </button>
     </div>
   );

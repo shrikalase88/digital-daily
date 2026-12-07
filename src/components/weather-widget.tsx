@@ -25,68 +25,57 @@ export default function WeatherWidget({
 
   return (
     <>
-      <div className="ios-glass rounded-3xl p-5 border border-white/10 shadow-xl transition-all">
-        {/* Header */}
-        <div className="mb-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-300">
-              Weather
-            </h3>
-            {location && !location.isAuto && (
-              <span className="rounded-full bg-sky-500/10 border border-sky-500/20 px-1.5 py-0.2 text-[9px] font-medium text-sky-300">
-                Custom
-              </span>
-            )}
-          </div>
+      <div className="editorial-surface rounded-2xl p-5">
+        <div className="mb-3 flex items-center justify-between pb-2.5 border-b border-white/[0.06]">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+            Weather
+          </h3>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <button
               onClick={() => setLocationModalOpen(true)}
-              className="inline-flex items-center gap-1 rounded-full bg-white/[0.05] border border-white/10 px-2 py-0.5 text-[10px] font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400 hover:text-white transition-colors"
               aria-label="Change location"
             >
-              <MapPin size={10} className="text-sky-400" />
-              <span>Change</span>
+              <MapPin size={11} />
+              <span>{location && !location.isAuto ? "Custom" : "Edit"}</span>
             </button>
             <button
               onClick={handleRefresh}
-              className="p-1 text-zinc-400 hover:text-white transition-colors"
+              className="p-0.5 text-zinc-500 hover:text-white transition-colors"
               aria-label="Refresh weather"
             >
               <RefreshCw
                 size={12}
-                className={isRefreshing ? "animate-spin text-sky-400" : ""}
+                className={isRefreshing ? "animate-spin text-white" : ""}
               />
             </button>
           </div>
         </div>
 
-        {/* Loading state */}
         {loading && !weather && (
           <div className="flex items-center gap-4 py-2 animate-pulse">
-            <div className="h-12 w-12 rounded-2xl bg-white/[0.06]" />
+            <div className="h-10 w-10 rounded-xl bg-white/[0.06]" />
             <div className="space-y-2 flex-1">
-              <div className="h-5 w-24 rounded bg-white/[0.06]" />
-              <div className="h-3 w-32 rounded bg-white/[0.06]" />
+              <div className="h-4 w-20 rounded bg-white/[0.06]" />
+              <div className="h-3 w-28 rounded bg-white/[0.06]" />
             </div>
           </div>
         )}
 
-        {/* Unavailable fallback */}
         {!loading && !weather && (
-          <div className="space-y-2.5 py-2">
-            <p className="text-xs text-zinc-400">Weather data unavailable</p>
+          <div className="space-y-2 py-2">
+            <p className="text-xs text-zinc-400">Weather unavailable</p>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleRefresh}
-                className="rounded-xl bg-white/[0.06] border border-white/10 px-3 py-1 text-xs text-zinc-200 hover:text-white transition-colors"
+                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-zinc-200 hover:text-white transition-colors"
               >
                 Retry
               </button>
               <button
                 onClick={() => setLocationModalOpen(true)}
-                className="rounded-xl bg-sky-500/15 border border-sky-500/30 px-3 py-1 text-xs text-sky-300 hover:bg-sky-500/25 transition-colors"
+                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-zinc-200 hover:text-white transition-colors"
               >
                 Pick City
               </button>
@@ -94,34 +83,30 @@ export default function WeatherWidget({
           </div>
         )}
 
-        {/* Weather data display */}
         {weather && (
-          <div className="space-y-3.5">
+          <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="text-4xl filter drop-shadow-sm">
-                  {weather.icon}
-                </span>
+                <span className="text-3xl">{weather.icon}</span>
                 <div>
-                  <div className="flex items-baseline gap-1">
-                    <span className="font-mono text-3xl font-light tracking-tight text-white">
-                      {weather.temperature}
+                  <div className="flex items-baseline gap-0.5">
+                    <span className="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums">
+                      {weather.temperature}°C
                     </span>
-                    <span className="text-sm font-normal text-zinc-400">°C</span>
                   </div>
-                  <p className="text-[11px] text-zinc-400 font-medium">
+                  <p className="text-[11px] text-zinc-400">
                     Feels like {weather.feelsLike}°C
                   </p>
                 </div>
               </div>
 
               <div className="text-right">
-                <p className="text-xs font-semibold text-zinc-200">
+                <p className="text-xs font-medium text-zinc-200">
                   {weather.description}
                 </p>
                 <button
                   onClick={() => setLocationModalOpen(true)}
-                  className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-sky-300 hover:text-sky-200 transition-colors"
+                  className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white transition-colors"
                 >
                   <MapPin size={10} />
                   <span className="max-w-[120px] truncate">{weather.city}</span>
@@ -130,30 +115,15 @@ export default function WeatherWidget({
             </div>
 
             {!compact && (
-              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-white/[0.06]">
-                <div className="flex items-center gap-2 rounded-xl bg-white/[0.02] border border-white/[0.04] px-3 py-2">
-                  <Droplets size={13} className="text-sky-400 shrink-0" />
-                  <div>
-                    <span className="block text-[9px] uppercase tracking-wider text-zinc-400">
-                      Humidity
-                    </span>
-                    <span className="text-xs font-semibold text-zinc-200">
-                      {weather.humidity}%
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 rounded-xl bg-white/[0.02] border border-white/[0.04] px-3 py-2">
-                  <Wind size={13} className="text-sky-400 shrink-0" />
-                  <div>
-                    <span className="block text-[9px] uppercase tracking-wider text-zinc-400">
-                      Wind
-                    </span>
-                    <span className="text-xs font-semibold text-zinc-200">
-                      {weather.windSpeed} km/h
-                    </span>
-                  </div>
-                </div>
+              <div className="flex items-center justify-between pt-2.5 border-t border-white/[0.06] text-[11px] text-zinc-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <Droplets size={12} className="text-zinc-500" />
+                  <span>Humidity {weather.humidity}%</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Wind size={12} className="text-zinc-500" />
+                  <span>Wind {weather.windSpeed} km/h</span>
+                </span>
               </div>
             )}
           </div>

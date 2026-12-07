@@ -170,8 +170,8 @@ export default function LocationModal({
           initial={{ opacity: 0, scale: 0.97, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.97, y: 8 }}
-          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-white/10 bg-[#121217] p-5 sm:p-6 shadow-2xl z-10 text-white"
+          transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#141417] p-5 sm:p-6 shadow-2xl z-10 text-white"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">

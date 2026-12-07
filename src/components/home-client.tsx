@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useTransition, useMemo, useCallback } from "react";
-import { Sparkles, Globe2 } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import Navbar from "@/components/navbar";
 import HeroSection from "@/components/hero-section";
 import CategorySection from "@/components/category-section";
@@ -9,11 +9,9 @@ import Sidebar from "@/components/sidebar";
 import NewsCard from "@/components/news-card";
 import Footer from "@/components/footer";
 import SearchBar from "@/components/search-bar";
-import StoryRings from "@/components/story-rings";
 import StoryViewerModal from "@/components/story-viewer-modal";
 import PulseDrawer from "@/components/pulse-drawer";
 import MobileBottomDock from "@/components/mobile-bottom-dock";
-import BreakingTicker from "@/components/breaking-ticker";
 import ViewModeToggle, { type ViewMode } from "@/components/view-mode-toggle";
 import { SkeletonHero, SkeletonGrid } from "@/components/skeleton-card";
 import { LiveSportsTicker } from "@/components/live-sports-ticker";
@@ -21,22 +19,13 @@ import type { Article, Category, Region } from "@/lib/types";
 import { CATEGORIES, REGIONS } from "@/lib/types";
 import { handleError } from "@/lib/utils";
 
-const BREAKING_KEYWORDS = [
-  "breaking",
-  "just in",
-  "urgent",
-  "exclusive",
-  "developing",
-];
-
-const MAX_ARTICLES = 8;
 const FEATURED_COUNT = 4;
 
 const REGION_LABELS: Record<Region, string> = {
-  India: "🇮🇳 India",
-  USA: "🇺🇸 USA",
-  Europe: "🇪🇺 Europe",
-  Global: "🌐 Global",
+  India: "India",
+  USA: "US",
+  Europe: "Europe",
+  Global: "Global",
 };
 
 interface HomeClientProps {
@@ -117,7 +106,6 @@ export default function HomeClient({
     }
   }, []);
 
-  // Only fetch client-side if SSR had no articles (e.g., cold upstream outage)
   useEffect(() => {
     if (!hasInitial) {
       const timer = setTimeout(() => {
@@ -187,12 +175,16 @@ export default function HomeClient({
     return [...withImages, ...without].slice(0, FEATURED_COUNT);
   }, [searchFiltered]);
 
-  const trending = useMemo(
-    () => searchFiltered.slice(0, MAX_ARTICLES),
+  const topBriefing = useMemo(
+    () => searchFiltered.slice(0, 5),
     [searchFiltered]
   );
 
-  const latest = trending;
+  // Non-overlapping digest for sidebar ("Also in the News")
+  const moreStories = useMemo(
+    () => searchFiltered.slice(5, 10),
+    [searchFiltered]
+  );
 
   const categorized = useMemo(() => {
     const map: Record<string, Article[]> = {};
@@ -202,21 +194,6 @@ export default function HomeClient({
     }
     return map;
   }, [searchFiltered]);
-
-  const breakingArticles = useMemo(
-    () =>
-      searchFiltered.filter(
-        (a) =>
-          BREAKING_KEYWORDS.some((kw) => a.title.toLowerCase().includes(kw)) ||
-          a.category === "Politics & World"
-      ),
-    [searchFiltered]
-  );
-
-  const handleOpenStoryRing = (category: Category | "All") => {
-    setStoryInitialCategory(category);
-    setStoryModalOpen(true);
-  };
 
   const handleScrollToSearch = () => {
     const searchEl = document.getElementById("main-search-bar");
@@ -231,7 +208,6 @@ export default function HomeClient({
 
   return (
     <div className="relative min-h-screen pb-mobile-dock">
-      {/* 2026 Responsive Navbar */}
       <Navbar
         activeCategory={activeCategory}
         lastUpdated={lastUpdated}
@@ -241,198 +217,174 @@ export default function HomeClient({
         }}
         onOpenPulse={() => setPulseDrawerOpen(true)}
         onOpenStories={() => {
-          setStoryInitialCategory("All");
+          setStoryInitialCategory(activeCategory ?? "All");
           setStoryModalOpen(true);
         }}
       />
 
-      {/* Sticky Live Sports & Pulse Ticker */}
-      <div className="sticky top-[58px] z-40">
+      {/* Quiet Live Utility Strip (Weather, Markets, Sports) */}
+      <div className="sticky top-[57px] z-40">
         <LiveSportsTicker onOpenPulse={() => setPulseDrawerOpen(true)} />
       </div>
 
-      <div className="relative">
-        {/* Dynamic Breaking News Alert Bar */}
-        {!loading && breakingArticles.length > 0 && (
-          <BreakingTicker
-            articles={breakingArticles}
-            onWatchStories={() => handleOpenStoryRing("All")}
-          />
+      <main className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+        {/* Single Compact Filter & Search Utility Bar */}
+        {!loading && (
+          <div
+            className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3"
+            id="main-search-bar"
+          >
+            {/* Editions (Clean Segmented Text Tabs) */}
+            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+              <button
+                onClick={() => handleRegionChange("All")}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
+                  activeRegion === "All"
+                    ? "bg-white/10 text-white"
+                    : "text-zinc-400 hover:text-zinc-200"
+                }`}
+              >
+                All Editions
+              </button>
+              {REGIONS.map((region) => {
+                const isActive = activeRegion === region;
+                return (
+                  <button
+                    key={region}
+                    onClick={() => handleRegionChange(region)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
+                      isActive
+                        ? "bg-white/10 text-white"
+                        : "text-zinc-400 hover:text-zinc-200"
+                    }`}
+                  >
+                    {REGION_LABELS[region]}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Search, Sources & View Switcher */}
+            <div className="flex items-center gap-2 flex-1 md:max-w-md justify-end">
+              <SearchBar
+                onSearch={setSearchQuery}
+                sources={allSources}
+                activeSources={activeSources}
+                onSourceToggle={handleSourceToggle}
+              />
+              <ViewModeToggle
+                viewMode={viewMode}
+                onViewModeChange={handleViewModeChange}
+              />
+            </div>
+          </div>
         )}
 
-        <div className="mx-auto max-w-7xl 2xl:max-w-[1536px] px-4 py-4 sm:px-6 lg:px-8">
-          {/* Interactive Story Rings / Channel Deck Bar */}
-          {!loading && (
-            <StoryRings
-              onSelectStory={handleOpenStoryRing}
-              activeCategory={activeCategory}
-            />
-          )}
+        {/* Lead Front Page */}
+        {!activeCategory && !loading && searchFiltered.length > 0 && (
+          <HeroSection featured={featured} trending={topBriefing} />
+        )}
 
-          {/* Search, Region Filter & View Mode Controls */}
-          {!loading && (
-            <div className="mb-6 space-y-3" id="main-search-bar">
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <div className="flex-1">
-                  <SearchBar
-                    onSearch={setSearchQuery}
-                    sources={allSources}
-                    activeSources={activeSources}
-                    onSourceToggle={handleSourceToggle}
-                  />
-                </div>
-                <div className="flex items-center justify-between sm:justify-end gap-2">
-                  <span className="text-[11px] text-zinc-400 font-mono sm:hidden">
-                    Layout:
+        {/* Active Category Page View */}
+        {activeCategory && !loading && (
+          <div className="mb-8">
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-white/[0.08] pb-4">
+              <div className="flex items-baseline gap-3">
+                <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                  {activeCategory}
+                </h1>
+                {activeRegion !== "All" && (
+                  <span className="text-xs font-medium text-zinc-400">
+                    · {REGION_LABELS[activeRegion]} Edition
                   </span>
-                  <ViewModeToggle
-                    viewMode={viewMode}
-                    onViewModeChange={handleViewModeChange}
-                  />
-                </div>
+                )}
               </div>
-
-              {/* ── Regional Filter Pills (India, USA, Europe, Global) ── */}
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-                <div className="flex items-center gap-1 text-[11px] font-bold text-zinc-400 uppercase tracking-wider mr-1 shrink-0 font-mono">
-                  <Globe2 size={12} className="text-zinc-400" />
-                  <span>Region:</span>
-                </div>
-                <button
-                  onClick={() => handleRegionChange("All")}
-                  className={`ios-pill text-xs font-medium shrink-0 active:scale-95 ${
-                    activeRegion === "All"
-                      ? "ios-pill-active"
-                      : "ios-pill-inactive"
-                  }`}
-                >
-                  All Regions
-                </button>
-                {REGIONS.map((region) => {
-                  const isActive = activeRegion === region;
-                  return (
-                    <button
-                      key={region}
-                      onClick={() => handleRegionChange(region)}
-                      className={`ios-pill text-xs font-medium shrink-0 active:scale-95 ${
-                        isActive ? "ios-pill-active" : "ios-pill-inactive"
-                      }`}
-                    >
-                      {REGION_LABELS[region]}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Hero Section */}
-          {!activeCategory && !loading && searchFiltered.length > 0 && (
-            <HeroSection featured={featured} trending={trending} />
-          )}
-
-          {/* Active Category Page View */}
-          {activeCategory && !loading && (
-            <div className="mb-8">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  onClick={() => setActiveCategory(null)}
-                  className="ios-pill ios-pill-inactive text-xs hover:bg-white/[0.06] hover:text-white active:scale-95"
-                >
-                  ← All Stories
-                </button>
-                <div className="flex items-center gap-3">
-                  <h1 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                    {activeCategory}{" "}
-                    {activeRegion !== "All"
-                      ? `(${REGION_LABELS[activeRegion]})`
-                      : ""}
-                  </h1>
-                </div>
-              </div>
-
-              {filtered.length === 0 ? (
-                <div className="ios-glass rounded-3xl p-12 text-center border border-white/10">
-                  <Sparkles size={32} className="mx-auto mb-3 text-zinc-600" />
-                  <p className="text-sm text-zinc-400">
-                    No stories found matching the current filters.
-                  </p>
-                </div>
-              ) : (
-                <div
-                  className={
-                    viewMode === "compact"
-                      ? "news-compact-grid"
-                      : viewMode === "visual"
-                      ? "news-visual-grid"
-                      : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                  }
-                >
-                  {filtered.map((article, i) => (
-                    <NewsCard
-                      key={article.id + i}
-                      article={article}
-                      viewMode={viewMode}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Skeletons while loading */}
-          {loading && (
-            <div className="space-y-6">
-              <SkeletonHero />
-              <SkeletonGrid />
-            </div>
-          )}
-
-          {/* Error display */}
-          {error && (
-            <div className="ios-glass rounded-3xl p-8 text-center border border-rose-500/20">
-              <p className="text-sm text-rose-300">{error}</p>
               <button
-                onClick={() => {
-                  setLoading(true);
-                  void fetchNews();
-                }}
-                className="mt-4 ios-pill ios-pill-inactive text-xs hover:text-white"
+                onClick={() => setActiveCategory(null)}
+                className="text-xs font-medium text-zinc-400 hover:text-white transition-colors"
               >
-                Retry News Stream
+                ← Back to Top Stories
               </button>
             </div>
-          )}
 
-          {/* Category Sections & Sticky Sidebar */}
-          {!loading && !error && !activeCategory && searchFiltered.length > 0 && (
-            <div className="grid gap-8 lg:grid-cols-3">
-              <div className="space-y-8 lg:col-span-2">
-                {CATEGORIES.map((cat) => (
-                  <CategorySection
-                    key={cat}
-                    category={cat}
-                    articles={categorized[cat] || []}
-                    onCategoryChange={setActiveCategory}
+            {filtered.length === 0 ? (
+              <div className="editorial-surface rounded-2xl p-12 text-center">
+                <Sparkles size={28} className="mx-auto mb-3 text-zinc-600" />
+                <p className="text-sm text-zinc-400">
+                  No stories match the current filters.
+                </p>
+              </div>
+            ) : (
+              <div
+                className={
+                  viewMode === "compact"
+                    ? "news-compact-grid"
+                    : viewMode === "visual"
+                    ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                    : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                }
+              >
+                {filtered.map((article, i) => (
+                  <NewsCard
+                    key={article.id + i}
+                    article={article}
                     viewMode={viewMode}
                   />
                 ))}
               </div>
+            )}
+          </div>
+        )}
 
-              <div className="lg:col-span-1">
-                <Sidebar
-                  latestNews={latest}
-                  onOpenPulse={() => setPulseDrawerOpen(true)}
+        {/* Loading Skeletons */}
+        {loading && (
+          <div className="space-y-6">
+            <SkeletonHero />
+            <SkeletonGrid />
+          </div>
+        )}
+
+        {/* Error Display */}
+        {error && (
+          <div className="editorial-surface rounded-2xl p-8 text-center border-rose-500/20">
+            <p className="text-sm text-rose-300">{error}</p>
+            <button
+              onClick={() => {
+                setLoading(true);
+                void fetchNews();
+              }}
+              className="mt-4 rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-zinc-200 hover:text-white transition-colors"
+            >
+              Retry News Stream
+            </button>
+          </div>
+        )}
+
+        {/* Category Feeds + Utility Sidebar */}
+        {!loading && !error && !activeCategory && searchFiltered.length > 0 && (
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              {CATEGORIES.map((cat) => (
+                <CategorySection
+                  key={cat}
+                  category={cat}
+                  articles={categorized[cat] || []}
+                  onCategoryChange={setActiveCategory}
+                  viewMode={viewMode}
                 />
-              </div>
+              ))}
             </div>
-          )}
-        </div>
 
-        <Footer />
-      </div>
+            <div className="lg:col-span-4">
+              <Sidebar moreStories={moreStories} />
+            </div>
+          </div>
+        )}
+      </main>
 
-      {/* 2026 60s Vertical & Panoramic Story Viewer Modal */}
+      <Footer />
+
+      {/* 60s Briefing Modal */}
       <StoryViewerModal
         isOpen={storyModalOpen}
         onClose={() => setStoryModalOpen(false)}
@@ -440,16 +392,16 @@ export default function HomeClient({
         initialCategory={storyInitialCategory}
       />
 
-      {/* Live Pulse Mobile Drawer (Sports, Markets, Weather) */}
+      {/* Live Pulse Drawer (Markets, Weather & Sports) */}
       <PulseDrawer
         isOpen={pulseDrawerOpen}
         onClose={() => setPulseDrawerOpen(false)}
       />
 
-      {/* Floating Dynamic Glass Dock for Mobile */}
+      {/* Mobile Bottom Dock */}
       <MobileBottomDock
         onOpenStories={() => {
-          setStoryInitialCategory("All");
+          setStoryInitialCategory(activeCategory ?? "All");
           setStoryModalOpen(true);
         }}
         onOpenPulse={() => setPulseDrawerOpen(true)}

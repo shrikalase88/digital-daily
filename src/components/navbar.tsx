@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { Bookmark, Activity, Zap, Newspaper } from "lucide-react";
+import { Bookmark, Play, Menu, X } from "lucide-react";
 import { CATEGORIES } from "@/lib/types";
 import type { Category } from "@/lib/types";
 import { getCategoryTheme } from "@/lib/themes";
 import { timeAgo, useIsMounted } from "@/lib/utils";
+import { useBookmarks } from "@/hooks/use-bookmarks";
 import CategoryPillList from "./CategoryPillList";
 
 interface NavbarProps {
@@ -22,53 +23,60 @@ export default function Navbar({
   activeCategory,
   onCategoryChange,
   lastUpdated,
-  onOpenPulse,
   onOpenStories,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const mounted = useIsMounted();
+  const { bookmarks } = useBookmarks();
+
+  const todayLabel = mounted
+    ? new Date().toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+      })
+    : "";
 
   return (
-    <header className="sticky top-2 z-50 mx-auto max-w-7xl 2xl:max-w-[1536px] px-4 sm:px-6 lg:px-8">
-      <div className="ios-glass rounded-full px-4 py-2 sm:px-5">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex flex-shrink-0 items-center gap-2.5 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/[0.08] border border-white/15 text-white shadow-sm transition-transform duration-200 group-hover:scale-105 active:scale-95">
-              <svg
-                className="h-4 w-4 text-white"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-              >
-                <rect x="3" y="8" width="18" height="13" rx="2" />
-                <path d="M3 8l2-2M21 8l-2-2M8 12h8M8 16h8" />
-              </svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold tracking-tight text-white sm:text-base leading-none">
-                Digital Daily
+    <header className="sticky top-0 z-50 editorial-header-blur border-b border-white/[0.08]">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="flex h-14 items-center justify-between gap-4">
+          {/* Masthead Brand */}
+          <Link
+            href="/"
+            onClick={() => onCategoryChange?.(null)}
+            className="flex flex-shrink-0 items-baseline gap-2.5 group"
+          >
+            <span className="font-[family-name:var(--font-editorial)] text-xl sm:text-[22px] font-bold tracking-tight text-white">
+              Digital Daily
+            </span>
+            {todayLabel && (
+              <span className="hidden sm:inline text-[11px] font-medium text-zinc-500">
+                {todayLabel}
               </span>
-              <span className="text-[9px] uppercase tracking-[0.18em] text-zinc-400 font-medium hidden sm:inline leading-none mt-1">
-                Global Wire Edition
-              </span>
-            </div>
+            )}
           </Link>
 
-          <nav className="hidden items-center gap-1.5 lg:flex" role="tablist">
+          {/* Primary Editorial Navigation */}
+          <nav
+            className="hidden items-center gap-1 lg:flex"
+            role="tablist"
+            aria-label="News categories"
+          >
             <button
               role="tab"
               aria-selected={activeCategory === null}
               onClick={() => onCategoryChange?.(null)}
-              className={`ios-pill text-xs inline-flex items-center gap-1.5 active:scale-[0.98] ${
-                activeCategory ? "ios-pill-inactive" : "ios-pill-active"
-              } focus-visible:ring-2 focus-visible:ring-white`}
+              className={`relative px-3 py-1.5 text-[13px] font-medium transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+                !activeCategory
+                  ? "text-white"
+                  : "text-zinc-400 hover:text-zinc-200"
+              }`}
             >
-              <Newspaper
-                size={13}
-                className={!activeCategory ? "text-current" : "text-zinc-400"}
-              />
-              <span>All</span>
+              <span>Top Stories</span>
+              {!activeCategory && (
+                <span className="absolute inset-x-3 -bottom-[11px] h-[2px] bg-white" />
+              )}
             </button>
             <CategoryPillList
               activeCategory={activeCategory}
@@ -76,83 +84,59 @@ export default function Navbar({
             />
           </nav>
 
-          <div className="flex items-center gap-2">
-            {/* Quick 60s Stories trigger button */}
+          {/* Right Utility Controls */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            {lastUpdated && (
+              <span className="hidden xl:inline text-[11px] font-mono text-zinc-500 tabular-nums">
+                Updated {mounted ? timeAgo(lastUpdated) : "now"}
+              </span>
+            )}
+
             {onOpenStories && (
               <button
                 onClick={onOpenStories}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 px-3 py-1 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 active:scale-[0.98] transition-all"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] hover:text-white transition-colors active:scale-[0.98]"
               >
-                <Zap size={13} className="text-amber-400 fill-amber-400" />
-                <span>60s Flash</span>
+                <Play size={11} className="fill-current" />
+                <span>Briefing</span>
               </button>
-            )}
-
-            {/* Quick Live Pulse button */}
-            {onOpenPulse && (
-              <button
-                onClick={onOpenPulse}
-                className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 border border-rose-500/25 px-2.5 sm:px-3 py-1 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 active:scale-[0.98] transition-all"
-              >
-                <span className="flex h-1.5 w-1.5 rounded-full bg-rose-400 live-badge-beacon" />
-                <span className="hidden sm:inline">Live Pulse</span>
-                <Activity size={13} className="sm:hidden" />
-              </button>
-            )}
-
-            {lastUpdated && (
-              <span className="hidden text-[10px] text-zinc-400 xl:inline font-mono">
-                {mounted ? timeAgo(lastUpdated) : "just now"}
-              </span>
             )}
 
             <Link
               href="/bookmarks"
-              className="ios-glass flex h-8 w-8 items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-white active:scale-95"
-              aria-label="Bookmarks"
+              className="relative flex h-8 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 text-xs font-medium text-zinc-300 hover:bg-white/[0.08] hover:text-white transition-colors"
+              aria-label="Saved bookmarks"
             >
               <Bookmark size={14} />
+              <span className="hidden sm:inline">Saved</span>
+              {mounted && bookmarks.length > 0 && (
+                <span className="rounded bg-white/15 px-1.5 py-0.2 font-mono text-[10px] font-semibold text-white tabular-nums">
+                  {bookmarks.length}
+                </span>
+              )}
             </Link>
 
             <button
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="ios-glass flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 hover:text-white lg:hidden active:scale-95"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-zinc-300 hover:text-white lg:hidden"
             >
-              <svg
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={1.75}
-              >
-                {menuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-                  />
-                )}
-              </svg>
+              {menuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
         </div>
       </div>
 
+      {/* Mobile Drawer Menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="ios-glass-elevated mt-2 overflow-hidden rounded-3xl lg:hidden p-3 border border-white/10"
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+            className="border-t border-white/[0.08] bg-[#141417] px-4 py-3 lg:hidden"
           >
             <div className="space-y-1">
               <button
@@ -160,18 +144,16 @@ export default function Navbar({
                   onCategoryChange?.(null);
                   setMenuOpen(false);
                 }}
-                className={`flex items-center gap-2.5 w-full rounded-2xl px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
                   !activeCategory
-                    ? "ios-pill-active"
-                    : "text-zinc-300 hover:bg-white/5 hover:text-white"
+                    ? "bg-white/10 text-white"
+                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
                 }`}
               >
-                <Newspaper size={15} />
-                <span>All News</span>
+                <span>Top Stories</span>
               </button>
               {CATEGORIES.map((cat) => {
                 const theme = getCategoryTheme(cat);
-                const Icon = theme.icon;
                 const isActive = activeCategory === cat;
                 return (
                   <button
@@ -180,14 +162,16 @@ export default function Navbar({
                       onCategoryChange?.(cat);
                       setMenuOpen(false);
                     }}
-                    className={`flex items-center gap-2.5 w-full rounded-2xl px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
                       isActive
-                        ? theme.pillActive
-                        : "text-zinc-300 hover:bg-white/5 hover:text-white"
+                        ? "bg-white/10 text-white"
+                        : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
                     }`}
                   >
-                    <Icon size={15} />
                     <span>{cat}</span>
+                    <span className={`text-[11px] ${theme.accentText}`}>
+                      {theme.shortLabel}
+                    </span>
                   </button>
                 );
               })}

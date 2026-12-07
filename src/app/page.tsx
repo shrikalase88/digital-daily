@@ -12,7 +12,7 @@ function HomeSkeletonShell() {
   return (
     <div className="relative min-h-screen pb-mobile-dock">
       <Navbar />
-      <div className="mx-auto max-w-7xl 2xl:max-w-[1536px] px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 space-y-6">
         <SkeletonHero />
         <SkeletonGrid />
       </div>

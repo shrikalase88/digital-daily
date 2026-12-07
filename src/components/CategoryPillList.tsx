@@ -15,7 +15,6 @@ export default function CategoryPillList({
     <>
       {CATEGORIES.map((cat) => {
         const theme = getCategoryTheme(cat);
-        const Icon = theme.icon;
         const isActive = activeCategory === cat;
         return (
           <button
@@ -23,12 +22,18 @@ export default function CategoryPillList({
             role="tab"
             aria-selected={isActive}
             onClick={() => onCategoryChange?.(cat)}
-            className={`ios-pill text-xs inline-flex items-center gap-1.5 ${
-              isActive ? theme.pillActive : "ios-pill-inactive"
-            } focus-visible:ring-2 focus-visible:ring-white`}
+            className={`relative px-3 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+              isActive
+                ? "text-white"
+                : "text-zinc-400 hover:text-zinc-200"
+            }`}
           >
-            <Icon size={13} className={isActive ? "text-current" : "text-white/40"} />
-            <span>{cat}</span>
+            <span>{theme.shortLabel}</span>
+            {isActive && (
+              <span
+                className={`absolute inset-x-3 -bottom-[11px] h-[2px] ${theme.accentBar}`}
+              />
+            )}
           </button>
         );
       })}
