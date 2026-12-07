@@ -1,22 +1,14 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { Bookmark, Activity, Zap, Newspaper } from "lucide-react";
 import { CATEGORIES } from "@/lib/types";
 import type { Category } from "@/lib/types";
 import { getCategoryTheme } from "@/lib/themes";
-import { timeAgo } from "@/lib/utils";
+import { timeAgo, useIsMounted } from "@/lib/utils";
 import CategoryPillList from "./CategoryPillList";
-
-function useHydrated() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  );
-}
 
 interface NavbarProps {
   activeCategory?: Category | null;
@@ -34,7 +26,7 @@ export default function Navbar({
   onOpenStories,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const mounted = useHydrated();
+  const mounted = useIsMounted();
 
   return (
     <header className="sticky top-2 z-50 mx-auto max-w-7xl 2xl:max-w-[1536px] px-4 sm:px-6 lg:px-8">

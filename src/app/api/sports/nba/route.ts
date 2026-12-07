@@ -34,7 +34,7 @@ export async function GET() {
   try {
     const res = await fetch(
       "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
-      { next: { revalidate: 60 } }
+      { signal: AbortSignal.timeout(5000), next: { revalidate: 60 } }
     );
 
     if (!res.ok) {

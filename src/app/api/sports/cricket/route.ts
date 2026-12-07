@@ -140,6 +140,7 @@ export async function GET() {
         Accept:
           "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
       },
+      signal: AbortSignal.timeout(5000),
       next: { revalidate: 120 },
     });
 

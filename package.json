@@ -26,5 +26,8 @@
     "playwright": "^1.61.0",
     "tailwindcss": "^4",
     "typescript": "^5"
-  }
+  },
+  "browserslist": [
+    "defaults"
+  ]
 }

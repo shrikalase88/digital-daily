@@ -10,22 +10,19 @@ interface FeedConfig {
   retries?: number;
 }
 
-// Curated top 2026 global & regional news sources with verified high-res image feeds
+// Curated global & regional news sources
 const FEEDS: FeedConfig[] = [
   // ── Politics & World (India, USA, Europe & Global) ──
-  // India
   { url: "https://indianexpress.com/section/world/feed/", source: "Indian Express", category: "Politics & World", region: "India", timeout: 6000 },
   { url: "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml", source: "Hindustan Times", category: "Politics & World", region: "India", timeout: 6000 },
   { url: "https://www.thehindu.com/news/national/feeder/default.rss", source: "The Hindu", category: "Politics & World", region: "India", timeout: 6000 },
   { url: "https://feeds.feedburner.com/ndtvnews-top-stories", source: "NDTV", category: "Politics & World", region: "India", timeout: 6000 },
 
-  // USA
   { url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", source: "NY Times", category: "Politics & World", region: "USA", timeout: 6000 },
   { url: "https://www.theguardian.com/us-news/rss", source: "The Guardian US", category: "Politics & World", region: "USA", timeout: 6000 },
   { url: "https://rss.politico.com/politics-news.xml", source: "Politico", category: "Politics & World", region: "USA", timeout: 6000 },
   { url: "https://feeds.npr.org/1001/rss.xml", source: "NPR", category: "Politics & World", region: "USA", timeout: 6000 },
 
-  // Europe & Global
   { url: "https://feeds.bbci.co.uk/news/world/rss.xml", source: "BBC News", category: "Politics & World", region: "Europe", timeout: 6000 },
   { url: "https://www.theguardian.com/world/rss", source: "The Guardian", category: "Politics & World", region: "Europe", timeout: 6000 },
   { url: "https://www.france24.com/en/rss", source: "France 24", category: "Politics & World", region: "Europe", timeout: 6000 },
@@ -59,67 +56,83 @@ const parserCache = new Map<string, Parser>();
 
 function getParser(timeout: number): Parser {
   const cacheKey = `parser-${timeout}`;
-  if (!parserCache.has(cacheKey)) {
-    parserCache.set(
-      cacheKey,
-      new Parser({
-        timeout,
-        customFields: {
-          item: [
-            ["media:content", "mediaContent", { keepArray: true }],
-            ["media:thumbnail", "mediaThumbnail", { keepArray: true }],
-            ["media:group", "mediaGroup"],
-            ["enclosure", "enclosure"],
-            ["content:encoded", "contentEncoded"],
-          ],
-        },
-        headers: {
-          "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-          "Accept": "application/rss+xml, application/xml, text/xml, */*",
-          "Cache-Control": "no-cache",
-        },
-      })
-    );
+  let parser = parserCache.get(cacheKey);
+  if (!parser) {
+    parser = new Parser({
+      timeout,
+      customFields: {
+        item: [
+          ["media:content", "mediaContent", { keepArray: true }],
+          ["media:thumbnail", "mediaThumbnail", { keepArray: true }],
+          ["media:group", "mediaGroup"],
+          ["enclosure", "enclosure"],
+          ["content:encoded", "contentEncoded"],
+        ],
+      },
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+        Accept: "application/rss+xml, application/xml, text/xml, */*",
+        "Cache-Control": "no-cache",
+      },
+    });
+    parserCache.set(cacheKey, parser);
   }
-  return parserCache.get(cacheKey)!;
+  return parser;
 }
 
-function slugify(text: string): string {
+function shortHash(input: string): string {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+export function slugify(text: string): string {
   return text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")
-    .slice(0, 80);
+    .slice(0, 72);
 }
 
-function cleanHtml(raw: string): string {
+export function makeArticleId(title: string, url: string): string {
+  const slug = slugify(title);
+  const hash = shortHash(url || title);
+  return slug ? `${slug}-${hash}` : hash;
+}
+
+const HTML_ENTITIES: Record<string, string> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#x27;": "'",
+  "&#x2F;": "/",
+  "&apos;": "'",
+  "&nbsp;": " ",
+};
+
+const ENTITY_OR_NUMERIC_RE = /&(?:amp|lt|gt|quot|apos|nbsp|#x27|#x2F|#\d+);/g;
+
+export function cleanHtml(raw: string): string {
   if (!raw) return "";
   return raw
     .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;/g, "'")
-    .replace(/&#x2F;/g, "/")
-    .replace(/&apos;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#\d+;/g, " ")
-    .split(/\s+/)
-    .filter(Boolean)
-    .join(" ")
+    .replace(ENTITY_OR_NUMERIC_RE, (m) => HTML_ENTITIES[m] ?? " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
 /**
- * Normalizes and upgrades CDN URLs to guaranteed high-definition crystal clear formats
+ * Normalizes and upgrades CDN URLs to high-resolution formats
  */
-function normalizeImageUrl(url: unknown): string | null {
+export function normalizeImageUrl(url: unknown): string | null {
   if (typeof url !== "string" || !url.startsWith("http")) return null;
   let clean = url.trim();
 
-  // Filter 1x1 tracking beacons and invalid placeholders
   if (
     clean.includes("1x1") ||
     clean.includes("spacer") ||
@@ -130,42 +143,50 @@ function normalizeImageUrl(url: unknown): string | null {
     return null;
   }
 
-  // Upgrade http to https
   if (clean.startsWith("http://")) {
-    clean = clean.replace("http://", "https://");
+    clean = "https://" + clean.slice(7);
   }
 
-  // 1. BBC News / BBC Sport: Upgrade 240px thumbnail to 976px HD master
   if (clean.includes("ichef.bbci.co.uk")) {
     clean = clean.replace(/\/standard\/\d+\//, "/standard/976/");
-  }
-
-  // 2. The Guardian: Upgrade width from low-res (140/460) to 1000px high quality
-  if (clean.includes("i.guim.co.uk")) {
+  } else if (clean.includes("i.guim.co.uk")) {
     clean = clean.replace(/width=\d+/, "width=1000").replace(/quality=\d+/, "quality=90");
-  }
-
-  // 3. Indian Express: Upgrade small thumbnail sizes (e.g. /150x84/) to full 1200x675
-  if (clean.includes("indianexpress.com")) {
+  } else if (clean.includes("indianexpress.com")) {
     clean = clean.replace(/\/\d+x\d+\//, "/1200x675/");
-  }
-
-  // 4. Hindustan Times / Livemint: Upgrade to 1600x900 full HD
-  if (clean.includes("hindustantimes.com") || clean.includes("livemint.com")) {
+  } else if (clean.includes("hindustantimes.com") || clean.includes("livemint.com")) {
     clean = clean.replace(/\/\d+x\d+\//, "/1600x900/");
-  }
-
-  // 5. NDTV: Strip thumbnail downscaler suffix
-  if (clean.includes("ndtv.com") && clean.includes("_thumb_")) {
+  } else if (clean.includes("ndtv.com") && clean.includes("_thumb_")) {
     clean = clean.replace(/_thumb_\d+x\d+/, "");
   }
 
   return clean;
 }
 
-interface MediaCandidate {
-  url?: string;
-  width?: number;
+function pickBestMediaUrl(media: unknown): string | null {
+  if (!media) return null;
+  if (Array.isArray(media)) {
+    let bestUrl: string | null = null;
+    let bestWidth = -1;
+    for (const entry of media) {
+      if (!entry || typeof entry !== "object") continue;
+      const obj = entry as { $?: { url?: string; width?: string }; url?: string; width?: number };
+      const rawUrl = obj.$?.url || obj.url;
+      const normalized = normalizeImageUrl(rawUrl);
+      if (!normalized) continue;
+      const rawWidth = obj.$?.width ?? obj.width;
+      const width = rawWidth ? parseInt(String(rawWidth), 10) || 0 : 0;
+      if (width > bestWidth) {
+        bestWidth = width;
+        bestUrl = normalized;
+      }
+    }
+    return bestUrl;
+  }
+  if (typeof media === "object") {
+    const obj = media as { $?: { url?: string }; url?: string };
+    return normalizeImageUrl(obj.$?.url || obj.url);
+  }
+  return null;
 }
 
 function extractUniversalImage(item: Parser.Item & Record<string, unknown>): string | null {
@@ -173,66 +194,21 @@ function extractUniversalImage(item: Parser.Item & Record<string, unknown>): str
     // 1. Standard RSS Enclosure
     if (item.enclosure && typeof item.enclosure === "object") {
       const enc = item.enclosure as { url?: string; type?: string };
-      const normalized = normalizeImageUrl(enc.url);
-      if (normalized && (!enc.type || enc.type.startsWith("image"))) {
-        return normalized;
+      if (!enc.type || enc.type.startsWith("image")) {
+        const normalized = normalizeImageUrl(enc.url);
+        if (normalized) return normalized;
       }
     }
 
-    // 2. Media Content: Collect all candidates and select the highest resolution width
-    const mediaContent = item.mediaContent || (item.mediaGroup && (item.mediaGroup as Record<string, unknown>)["media:content"]);
-    if (Array.isArray(mediaContent) && mediaContent.length > 0) {
-      const candidates: MediaCandidate[] = [];
-      for (const entry of mediaContent) {
-        if (entry && typeof entry === "object") {
-          const rawUrl = (entry as { $?: { url?: string; width?: string }; url?: string }).$?.url || (entry as { url?: string }).url;
-          const rawWidth = (entry as { $?: { width?: string }; width?: number }).$?.width || (entry as { width?: number }).width;
-          const normalized = normalizeImageUrl(rawUrl);
-          if (normalized) {
-            candidates.push({
-              url: normalized,
-              width: rawWidth ? parseInt(String(rawWidth), 10) || 0 : 0,
-            });
-          }
-        }
-      }
-      if (candidates.length > 0) {
-        // Sort descending by width to pick highest resolution
-        candidates.sort((a, b) => (b.width || 0) - (a.width || 0));
-        return candidates[0].url || null;
-      }
-    } else if (mediaContent && typeof mediaContent === "object") {
-      const url = (mediaContent as { $?: { url?: string }; url?: string }).$?.url || (mediaContent as { url?: string }).url;
-      const normalized = normalizeImageUrl(url);
-      if (normalized) return normalized;
-    }
+    const mediaGroup = item.mediaGroup as Record<string, unknown> | undefined;
 
-    // 3. Media Thumbnail: Sort descending by width if array
-    const mediaThumbnail = item.mediaThumbnail || (item.mediaGroup && (item.mediaGroup as Record<string, unknown>)["media:thumbnail"]);
-    if (Array.isArray(mediaThumbnail) && mediaThumbnail.length > 0) {
-      const candidates: MediaCandidate[] = [];
-      for (const entry of mediaThumbnail) {
-        if (entry && typeof entry === "object") {
-          const rawUrl = (entry as { $?: { url?: string; width?: string }; url?: string }).$?.url || (entry as { url?: string }).url;
-          const rawWidth = (entry as { $?: { width?: string }; width?: number }).$?.width || (entry as { width?: number }).width;
-          const normalized = normalizeImageUrl(rawUrl);
-          if (normalized) {
-            candidates.push({
-              url: normalized,
-              width: rawWidth ? parseInt(String(rawWidth), 10) || 0 : 0,
-            });
-          }
-        }
-      }
-      if (candidates.length > 0) {
-        candidates.sort((a, b) => (b.width || 0) - (a.width || 0));
-        return candidates[0].url || null;
-      }
-    } else if (mediaThumbnail && typeof mediaThumbnail === "object") {
-      const url = (mediaThumbnail as { $?: { url?: string }; url?: string }).$?.url || (mediaThumbnail as { url?: string }).url;
-      const normalized = normalizeImageUrl(url);
-      if (normalized) return normalized;
-    }
+    // 2. Media Content (select highest resolution without sorting allocations)
+    const contentImg = pickBestMediaUrl(item.mediaContent || mediaGroup?.["media:content"]);
+    if (contentImg) return contentImg;
+
+    // 3. Media Thumbnail
+    const thumbImg = pickBestMediaUrl(item.mediaThumbnail || mediaGroup?.["media:thumbnail"]);
+    if (thumbImg) return thumbImg;
 
     // 4. HTML parsing from contentEncoded, content, description, summary
     const htmlPayload = [
@@ -246,23 +222,19 @@ function extractUniversalImage(item: Parser.Item & Record<string, unknown>): str
       .join(" ");
 
     if (htmlPayload.trim()) {
-      // YouTube high quality embed thumbnail
       const ytMatch = htmlPayload.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]+)/i);
       if (ytMatch?.[1]) return `https://img.youtube.com/vi/${ytMatch[1]}/maxresdefault.jpg`;
 
-      // Extract high-res srcset (pick largest resolution candidate)
       const srcsetMatch = htmlPayload.match(/srcset=["']([^"']+)["']/i);
       if (srcsetMatch?.[1]) {
-        const parts = srcsetMatch[1].split(",").map((s) => s.trim());
-        // Reverse so highest width candidate at the end is checked first
+        const parts = srcsetMatch[1].split(",");
         for (let i = parts.length - 1; i >= 0; i--) {
-          const candidateUrl = parts[i].split(" ")[0];
+          const candidateUrl = parts[i].trim().split(" ")[0];
           const normalized = normalizeImageUrl(candidateUrl);
           if (normalized) return normalized;
         }
       }
 
-      // Extract image tags
       const imgMatch = htmlPayload.match(/<img[^>]+(?:src|data-src|data-original)=["'](https?:\/\/[^"'\s>]+)/i);
       if (imgMatch?.[1]) {
         const normalized = normalizeImageUrl(imgMatch[1]);
@@ -275,6 +247,81 @@ function extractUniversalImage(item: Parser.Item & Record<string, unknown>): str
   return null;
 }
 
+function roundRobinInterleave(articles: Article[]): Article[] {
+  if (articles.length === 0) return [];
+  const bySource = new Map<string, Article[]>();
+  for (const a of articles) {
+    const src = a.source || "Unknown";
+    let list = bySource.get(src);
+    if (!list) {
+      list = [];
+      bySource.set(src, list);
+    }
+    list.push(a);
+  }
+
+  const buckets = Array.from(bySource.values());
+  const cursors = new Int32Array(buckets.length);
+  const result: Article[] = [];
+  let remaining = articles.length;
+
+  while (remaining > 0) {
+    for (let i = 0; i < buckets.length; i++) {
+      const idx = cursors[i];
+      const bucket = buckets[i];
+      if (idx < bucket.length) {
+        result.push(bucket[idx]);
+        cursors[i] = idx + 1;
+        remaining--;
+      }
+    }
+  }
+
+  return result;
+}
+
+export function dedupeAndMix(all: Article[]): Article[] {
+  const seenTitle = new Set<string>();
+  const seenUrl = new Set<string>();
+  const timestamped: Array<{ article: Article; ts: number }> = [];
+
+  for (const a of all) {
+    const titleKey = a.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 80);
+    const urlKey = a.url.replace(/https?:\/\/(www\.)?/i, "").replace(/\/$/, "").slice(0, 120);
+    if (seenTitle.has(titleKey) || (urlKey && seenUrl.has(urlKey))) continue;
+    seenTitle.add(titleKey);
+    if (urlKey) seenUrl.add(urlKey);
+    const ts = Date.parse(a.publishedAt) || 0;
+    timestamped.push({ article: a, ts });
+  }
+
+  timestamped.sort((a, b) => b.ts - a.ts);
+
+  // Group by category, prioritizing articles with images first, then round-robin by source
+  const byCategory = new Map<string, Article[]>();
+  for (const { article } of timestamped) {
+    let list = byCategory.get(article.category);
+    if (!list) {
+      list = [];
+      byCategory.set(article.category, list);
+    }
+    list.push(article);
+  }
+
+  const mixed: Article[] = [];
+  for (const articles of byCategory.values()) {
+    const withImg: Article[] = [];
+    const withoutImg: Article[] = [];
+    for (const a of articles) {
+      if (a.imageUrl) withImg.push(a);
+      else withoutImg.push(a);
+    }
+    mixed.push(...roundRobinInterleave(withImg), ...roundRobinInterleave(withoutImg));
+  }
+
+  return mixed;
+}
+
 async function fetchFeedWithRetry(config: FeedConfig, attempt = 1): Promise<Article[]> {
   const timeout = config.timeout || 6000;
   const maxRetries = config.retries ?? 2;
@@ -282,26 +329,32 @@ async function fetchFeedWithRetry(config: FeedConfig, attempt = 1): Promise<Arti
   try {
     const parser = getParser(timeout);
     const feed = await parser.parseURL(config.url);
+    const fallbackIso = new Date().toISOString();
 
     return (feed.items || []).slice(0, 8).map((item) => {
       const rawTitle = item.title || "";
+      const title = cleanHtml(rawTitle) || "Untitled";
       const rawDescription = item.contentSnippet || item.summary || item.description || "";
+      const url = item.link || "";
 
       return {
-        id: slugify(rawTitle),
-        title: cleanHtml(rawTitle) || "Untitled",
+        id: makeArticleId(title, url),
+        title,
         description: cleanHtml(rawDescription).slice(0, 300),
-        url: item.link || "",
+        url,
         source: config.source,
         imageUrl: extractUniversalImage(item),
-        publishedAt: item.isoDate || item.pubDate || new Date().toISOString(),
+        publishedAt: item.isoDate || item.pubDate || fallbackIso,
         category: config.category,
         region: config.region,
       };
     });
   } catch (err) {
     const error = err as Error & { code?: string };
-    if (attempt < maxRetries && (error.code === "ETIMEDOUT" || error.code === "ECONNRESET" || error.message.includes("timeout"))) {
+    if (
+      attempt < maxRetries &&
+      (error.code === "ETIMEDOUT" || error.code === "ECONNRESET" || error.message.includes("timeout"))
+    ) {
       await new Promise((resolve) => setTimeout(resolve, 400 * attempt));
       return fetchFeedWithRetry(config, attempt + 1);
     }
@@ -318,51 +371,5 @@ export async function aggregateNews(): Promise<Article[]> {
     if (r.status === "fulfilled") all.push(...r.value);
   }
 
-  const seenTitle = new Set<string>();
-  const seenUrl = new Set<string>();
-  const deduped = all
-    .filter((a) => {
-      const titleKey = a.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 80);
-      const urlKey = a.url.replace(/https?:\/\/(www\.)?/i, "").replace(/\/$/, "").slice(0, 120);
-      if (seenTitle.has(titleKey) || seenUrl.has(urlKey)) return false;
-      seenTitle.add(titleKey);
-      seenUrl.add(urlKey);
-      return true;
-    })
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
-
-  // Group by category, prioritizing high-res image articles, then interleave sources for maximum diversity
-  const byCategory = new Map<string, Article[]>();
-  for (const a of deduped) {
-    const list = byCategory.get(a.category) || [];
-    list.push(a);
-    byCategory.set(a.category, list);
-  }
-
-  const mixed: Article[] = [];
-  for (const [, articles] of byCategory) {
-    // Separate into articles with images vs without
-    const withImg = articles.filter((a) => a.imageUrl);
-    const withoutImg = articles.filter((a) => !a.imageUrl);
-
-    // Group withImg by source to round-robin
-    const bySource = new Map<string, Article[]>();
-    for (const a of [...withImg, ...withoutImg]) {
-      const src = a.source || "Unknown";
-      const list = bySource.get(src) || [];
-      list.push(a);
-      bySource.set(src, list);
-    }
-
-    const sources = Array.from(bySource.values());
-    let idx = 0;
-    while (sources.some((s) => s.length > 0)) {
-      if (sources[idx % sources.length].length > 0) {
-        mixed.push(sources[idx % sources.length].shift()!);
-      }
-      idx++;
-    }
-  }
-
-  return mixed;
+  return dedupeAndMix(all);
 }

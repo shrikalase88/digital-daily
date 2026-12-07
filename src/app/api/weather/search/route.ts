@@ -27,6 +27,7 @@ export async function GET(request: NextRequest) {
 
     const res = await fetch(url, {
       headers: { "User-Agent": "DigitalDaily/1.0" },
+      signal: AbortSignal.timeout(3500),
       next: { revalidate: 86400 },
     });
 

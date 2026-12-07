@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, useCallback, useTransition } from "react";
+import { useState } from "react";
 import { MapPin, RefreshCw, Wind, Droplets } from "lucide-react";
-import type { WeatherData } from "@/lib/types";
 import { useWeatherLocation } from "@/hooks/use-weather-location";
+import { useLivePulse } from "@/hooks/use-live-pulse";
 import LocationModal from "@/components/location-modal";
 
 export default function WeatherWidget({
@@ -11,58 +11,16 @@ export default function WeatherWidget({
 }: {
   compact?: boolean;
 }) {
-  const [weather, setWeather] = useState<WeatherData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [locationModalOpen, setLocationModalOpen] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [, startTransition] = useTransition();
   const { location } = useWeatherLocation();
+  const { weather, loading, refetchWeather } = useLivePulse(location);
 
-  const fetchWeather = useCallback(async () => {
-    startTransition(() => {
-      setLoading(true);
-      setError(null);
-    });
-    try {
-      let url = "/api/weather/fallback";
-      if (location?.lat && location?.lon) {
-        url += `?lat=${location.lat}&lon=${location.lon}&city=${encodeURIComponent(
-          location.city
-        )}`;
-      }
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Failed to fetch weather");
-      const data = await res.json();
-      startTransition(() => {
-        setWeather(data);
-        setLoading(false);
-        setIsRefreshing(false);
-      });
-    } catch {
-      startTransition(() => {
-        setError("Could not load weather");
-        setLoading(false);
-        setIsRefreshing(false);
-      });
-    }
-  }, [location, startTransition]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      fetchWeather();
-    }, 0);
-    const interval = setInterval(fetchWeather, 300000); // 5 min
-    return () => {
-      clearTimeout(timer);
-      clearInterval(interval);
-    };
-  }, [fetchWeather]);
-
-  const handleRefresh = (e: React.MouseEvent) => {
+  const handleRefresh = async (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsRefreshing(true);
-    fetchWeather();
+    await refetchWeather();
+    setIsRefreshing(false);
   };
 
   return (
@@ -115,13 +73,13 @@ export default function WeatherWidget({
           </div>
         )}
 
-        {/* Error state */}
-        {error && !loading && (
+        {/* Unavailable fallback */}
+        {!loading && !weather && (
           <div className="space-y-2.5 py-2">
-            <p className="text-xs text-rose-400">{error}</p>
+            <p className="text-xs text-zinc-400">Weather data unavailable</p>
             <div className="flex items-center gap-2">
               <button
-                onClick={fetchWeather}
+                onClick={handleRefresh}
                 className="rounded-xl bg-white/[0.06] border border-white/10 px-3 py-1 text-xs text-zinc-200 hover:text-white transition-colors"
               >
                 Retry
@@ -205,7 +163,9 @@ export default function WeatherWidget({
       <LocationModal
         isOpen={locationModalOpen}
         onClose={() => setLocationModalOpen(false)}
-        onLocationSelected={() => fetchWeather()}
+        onLocationSelected={() => {
+          void refetchWeather();
+        }}
       />
     </>
   );

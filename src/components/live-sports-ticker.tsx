@@ -1,36 +1,10 @@
 "use client";
 
-import { useState, useEffect, useCallback, useTransition } from "react";
+import { useState } from "react";
 import { TrendingUp, MapPin } from "lucide-react";
-import type { WeatherData } from "@/lib/types";
 import { useWeatherLocation } from "@/hooks/use-weather-location";
+import { useLivePulse, type Match } from "@/hooks/use-live-pulse";
 import LocationModal from "@/components/location-modal";
-
-interface Match {
-  id: string;
-  sport: "cricket" | "football" | "f1" | "nba";
-  league: string;
-  homeTeam: string;
-  homeScore: string;
-  awayTeam: string;
-  awayScore: string;
-  status: string;
-  live: boolean;
-}
-
-interface StockData {
-  symbol: string;
-  price: number;
-  change: number;
-  changePercent: number;
-}
-
-interface StocksResponse {
-  bse?: StockData;
-  nse?: StockData;
-  marketStatus?: string;
-  marketStatusLabel?: string;
-}
 
 const SPORT_LABELS: Record<Match["sport"], string> = {
   cricket: "CRICKET",
@@ -46,128 +20,18 @@ const SPORT_DOT_COLORS: Record<Match["sport"], string> = {
   nba: "bg-amber-400",
 };
 
-const REFRESH_INTERVAL = 60000;
-
-async function fetchSport(
-  url: string,
-  sport: Match["sport"]
-): Promise<Match[]> {
-  try {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return (data.matches || []).map(
-      (m: Record<string, string | boolean>) => ({
-        id: `${sport}-${m.id}`,
-        sport,
-        league: m.league,
-        homeTeam: m.homeTeam,
-        homeScore: m.homeScore,
-        awayTeam: m.awayTeam,
-        awayScore: m.awayScore,
-        status: m.status,
-        live: Boolean(m.live),
-      })
-    );
-  } catch {
-    return [];
-  }
-}
-
 export function LiveSportsTicker({
   onOpenPulse,
   onOpenLocation,
+  sportsOnly = false,
 }: {
   onOpenPulse?: () => void;
   onOpenLocation?: () => void;
+  sportsOnly?: boolean;
 }) {
-  const [matches, setMatches] = useState<Match[]>([]);
-  const [stocks, setStocks] = useState<StocksResponse | null>(null);
-  const [weather, setWeather] = useState<WeatherData | null>(null);
-  const [loading, setLoading] = useState(true);
   const [locationModalOpen, setLocationModalOpen] = useState(false);
-  const [, startTransition] = useTransition();
   const { location } = useWeatherLocation();
-
-  const fetchWeather = useCallback(async () => {
-    try {
-      let url = "/api/weather/fallback";
-      if (location?.lat && location?.lon) {
-        url += `?lat=${location.lat}&lon=${location.lon}&city=${encodeURIComponent(
-          location.city
-        )}`;
-      }
-      const res = await fetch(url);
-      if (res.ok) {
-        const data = await res.json();
-        startTransition(() => {
-          setWeather(data);
-        });
-      }
-    } catch {
-      /* ignore */
-    }
-  }, [location, startTransition]);
-
-  const fetchAllData = useCallback(async () => {
-    // 1. Fetch Sports
-    const sportsResults = await Promise.allSettled([
-      fetchSport("/api/sports/cricket", "cricket"),
-      fetchSport("/api/sports/football", "football"),
-      fetchSport("/api/sports/f1", "f1"),
-      fetchSport("/api/sports/nba", "nba"),
-    ]);
-
-    const allMatches: Match[] = [];
-    for (const r of sportsResults) {
-      if (r.status === "fulfilled") allMatches.push(...r.value);
-    }
-    allMatches.sort((a, b) => {
-      if (a.live && !b.live) return -1;
-      if (!a.live && b.live) return 1;
-      return 0;
-    });
-
-    let stockData: StocksResponse | null = null;
-    // 2. Fetch Stocks
-    try {
-      const stockRes = await fetch("/api/stocks");
-      if (stockRes.ok) {
-        stockData = await stockRes.json();
-      }
-    } catch {
-      /* ignore */
-    }
-
-    // 3. Fetch Weather
-    await fetchWeather();
-
-    startTransition(() => {
-      setMatches(allMatches);
-      if (stockData) setStocks(stockData);
-      setLoading(false);
-    });
-  }, [fetchWeather, startTransition]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      fetchAllData();
-    }, 0);
-    const interval = setInterval(fetchAllData, REFRESH_INTERVAL);
-
-    function handleVisibility() {
-      if (document.visibilityState === "visible") {
-        fetchAllData();
-      }
-    }
-    document.addEventListener("visibilitychange", handleVisibility);
-
-    return () => {
-      clearTimeout(timer);
-      clearInterval(interval);
-      document.removeEventListener("visibilitychange", handleVisibility);
-    };
-  }, [fetchAllData]);
+  const { matches, stocks, weather, loading, refetchWeather } = useLivePulse(location);
 
   const handleLocationClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -192,7 +56,6 @@ export function LiveSportsTicker({
             }}
           >
             {loading && matches.length === 0 && !stocks && !weather ? (
-              /* Stable Skeleton to prevent CLS layout shift */
               <div className="flex items-center gap-2 py-0.5 overflow-hidden animate-pulse">
                 <div className="h-7 w-36 rounded-full bg-white/[0.05]" />
                 <div className="h-7 w-32 rounded-full bg-white/[0.05]" />
@@ -202,7 +65,7 @@ export function LiveSportsTicker({
             ) : (
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-0.5">
                 {/* ── 1. Live Weather Pill with Location Change ── */}
-                {weather && (
+                {!sportsOnly && weather && (
                   <div className="flex flex-shrink-0 items-center rounded-full border border-sky-500/25 bg-sky-950/20 px-2.5 py-1 text-left group">
                     <button
                       onClick={onOpenPulse}
@@ -230,7 +93,7 @@ export function LiveSportsTicker({
                 )}
 
                 {/* ── 2. BSE Sensex Market Index Pill ── */}
-                {stocks?.bse && (
+                {!sportsOnly && stocks?.bse && (
                   <button
                     onClick={onOpenPulse}
                     className="flex flex-shrink-0 items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-950/20 hover:bg-emerald-950/35 px-3 py-1 transition-all text-left active:scale-[0.98]"
@@ -261,7 +124,7 @@ export function LiveSportsTicker({
                 )}
 
                 {/* ── 3. NSE Nifty Market Index Pill ── */}
-                {stocks?.nse && (
+                {!sportsOnly && stocks?.nse && (
                   <button
                     onClick={onOpenPulse}
                     className="flex flex-shrink-0 items-center gap-2 rounded-full border border-teal-500/20 bg-teal-950/20 hover:bg-teal-950/35 px-3 py-1 transition-all text-left active:scale-[0.98]"
@@ -338,11 +201,15 @@ export function LiveSportsTicker({
         </div>
       </div>
 
-      <LocationModal
-        isOpen={locationModalOpen}
-        onClose={() => setLocationModalOpen(false)}
-        onLocationSelected={() => fetchWeather()}
-      />
+      {!onOpenLocation && (
+        <LocationModal
+          isOpen={locationModalOpen}
+          onClose={() => setLocationModalOpen(false)}
+          onLocationSelected={() => {
+            void refetchWeather();
+          }}
+        />
+      )}
     </>
   );
 }

@@ -113,7 +113,7 @@ export default function PulseDrawer({ isOpen, onClose }: PulseDrawerProps) {
                   </span>
                 </div>
                 <div className="ios-glass rounded-2xl p-2">
-                  <LiveSportsTicker />
+                  <LiveSportsTicker sportsOnly />
                 </div>
               </div>
             )}

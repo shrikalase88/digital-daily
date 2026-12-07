@@ -70,7 +70,6 @@ export default function SearchBar({
             onSearch(e.target.value);
           }}
           placeholder="Search live stories, topics or sources..."
-          style={{ fontSize: "16px" }}
           className="w-full rounded-2xl ios-glass py-2 sm:py-2.5 pl-10 pr-16 text-[16px] sm:text-sm text-zinc-100 placeholder:text-zinc-500 outline-none border border-white/10 transition-all focus:border-white/30 focus:ring-1 focus:ring-white/10 focus:bg-white/[0.04]"
         />
         <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">

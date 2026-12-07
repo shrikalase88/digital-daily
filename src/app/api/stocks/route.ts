@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getClientIP, checkRateLimit, cacheStore, CACHE_TTL } from "@/lib/middleware";
+import { RATE_LIMIT, getClientIP, checkRateLimit, cacheStore, CACHE_TTL } from "@/lib/middleware";
 import { circuitBreakers, CircuitState } from "@/lib/circuit-breaker";
 
 export const dynamic = "force-dynamic";
@@ -12,37 +12,36 @@ interface StockData {
   lastUpdated: string;
 }
 
-async function fetchBSESensex(): Promise<StockData | null> {
+async function fetchYahooIndex(symbolCode: string, displayName: string): Promise<StockData | null> {
   return circuitBreakers.yahooFinance.execute(async () => {
-    // Add timestamp to prevent caching
     const timestamp = Date.now();
-    const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/^BSESN?timestamp=${timestamp}`, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        "Accept": "application/json",
-        "Cache-Control": "no-cache",
-        "Pragma": "no-cache",
-      },
-      // Force fresh data every time
-      cache: "no-store",
-    });
+    const res = await fetch(
+      `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbolCode)}?timestamp=${timestamp}`,
+      {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+          Accept: "application/json",
+          "Cache-Control": "no-cache",
+          Pragma: "no-cache",
+        },
+        cache: "no-store",
+        signal: AbortSignal.timeout(5000),
+      }
+    );
 
     if (!res.ok) throw new Error(`Yahoo Finance error: ${res.status}`);
     const data = await res.json();
-    
+
     const meta = data.chart?.result?.[0]?.meta;
     if (!meta) throw new Error("No data from Yahoo Finance");
 
-    // Use regularMarketPrice for real-time data
     const currentPrice = meta.regularMarketPrice || meta.previousClose || 0;
     const previousClose = meta.previousClose || meta.chartPreviousClose || currentPrice;
     const change = currentPrice - previousClose;
     const changePercent = previousClose > 0 ? (change / previousClose) * 100 : 0;
 
-    console.log(`[BSE] Price: ${currentPrice}, Change: ${change}, Change%: ${changePercent}`);
-
     return {
-      symbol: "BSE Sensex",
+      symbol: displayName,
       price: Math.round(currentPrice * 100) / 100,
       change: Math.round(change * 100) / 100,
       changePercent: Math.round(changePercent * 100) / 100,
@@ -51,43 +50,12 @@ async function fetchBSESensex(): Promise<StockData | null> {
   });
 }
 
-async function fetchNSENifty(): Promise<StockData | null> {
-  return circuitBreakers.yahooFinance.execute(async () => {
-    // Add timestamp to prevent caching
-    const timestamp = Date.now();
-    const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?timestamp=${timestamp}`, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        "Accept": "application/json",
-        "Cache-Control": "no-cache",
-        "Pragma": "no-cache",
-      },
-      // Force fresh data every time
-      cache: "no-store",
-    });
+function fetchBSESensex() {
+  return fetchYahooIndex("^BSESN", "BSE Sensex");
+}
 
-    if (!res.ok) throw new Error(`Yahoo Finance error: ${res.status}`);
-    const data = await res.json();
-    
-    const meta = data.chart?.result?.[0]?.meta;
-    if (!meta) throw new Error("No data from Yahoo Finance");
-
-    // Use regularMarketPrice for real-time data
-    const currentPrice = meta.regularMarketPrice || meta.previousClose || 0;
-    const previousClose = meta.previousClose || meta.chartPreviousClose || currentPrice;
-    const change = currentPrice - previousClose;
-    const changePercent = previousClose > 0 ? (change / previousClose) * 100 : 0;
-
-    console.log(`[NSE] Price: ${currentPrice}, Change: ${change}, Change%: ${changePercent}`);
-
-    return {
-      symbol: "NSE Nifty",
-      price: Math.round(currentPrice * 100) / 100,
-      change: Math.round(change * 100) / 100,
-      changePercent: Math.round(changePercent * 100) / 100,
-      lastUpdated: new Date().toISOString(),
-    };
-  });
+function fetchNSENifty() {
+  return fetchYahooIndex("^NSEI", "NSE Nifty");
 }
 
 export async function GET(request: NextRequest) {
@@ -95,41 +63,41 @@ export async function GET(request: NextRequest) {
     const clientIP = getClientIP(request);
     const rateLimit = checkRateLimit(clientIP);
 
-    // Check rate limit
     if (!rateLimit.allowed) {
       return NextResponse.json(
         { error: "Too many requests" },
-        { 
+        {
           status: 429,
           headers: {
-            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Limit": RATE_LIMIT.maxRequests.toString(),
             "X-RateLimit-Remaining": "0",
             "X-RateLimit-Reset": Math.ceil(rateLimit.resetTime / 1000).toString(),
             "Retry-After": Math.ceil((rateLimit.resetTime - Date.now()) / 1000).toString(),
-          }
+          },
         }
       );
     }
 
-    // Don't cache stock data - always fetch fresh
-    // Skip cache check during market hours (9:15 AM - 3:30 PM IST)
-    const istHour = new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", hour12: false });
-    const istMinute = new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata", minute: "numeric" });
-    const currentTime = parseInt(istHour) * 60 + parseInt(istMinute);
+    // Determine IST market schedule (Mon–Fri, 9:15 AM – 3:30 PM IST)
+    const nowDate = new Date();
+    const dayOfWeek = nowDate.toLocaleString("en-US", { timeZone: "Asia/Kolkata", weekday: "short" });
+    const isWeekend = dayOfWeek === "Sat" || dayOfWeek === "Sun";
+    const istHour = nowDate.toLocaleString("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", hour12: false });
+    const istMinute = nowDate.toLocaleString("en-US", { timeZone: "Asia/Kolkata", minute: "numeric" });
+    const currentTime = parseInt(istHour, 10) * 60 + parseInt(istMinute, 10);
     const marketOpen = 9 * 60 + 15; // 9:15 AM
     const marketClose = 15 * 60 + 30; // 3:30 PM
+    const isMarketOpen = !isWeekend && currentTime >= marketOpen && currentTime <= marketClose;
 
-    // During market hours, skip cache for real-time data
     const cached = cacheStore.get("stocks");
-    if (currentTime >= marketOpen && currentTime <= marketClose) {
-      console.log("[Stocks] Market hours - fetching real-time data");
-    } else {
-      // After market hours, use cache
+    const rateLimitLimit = RATE_LIMIT.maxRequests.toString();
+
+    if (!isMarketOpen) {
       const now = Date.now();
-      if (cached && now - cached.timestamp < 300000) { // 5 min cache after hours
+      if (cached && now - cached.timestamp < 300000) {
         return NextResponse.json(cached.data, {
           headers: {
-            "X-RateLimit-Limit": "10",
+            "X-RateLimit-Limit": rateLimitLimit,
             "X-RateLimit-Remaining": rateLimit.remaining.toString(),
             "X-Cache": "HIT",
             "X-Market-Status": "CLOSED",
@@ -161,29 +129,26 @@ export async function GET(request: NextRequest) {
 
       const circuitState = circuitBreakers.yahooFinance.getState();
       return NextResponse.json(
-        { 
+        {
           error: "Market data temporarily unavailable",
-          circuitState: circuitBreakers.yahooFinance.getState(),
+          circuitState,
         },
-        { 
+        {
           status: circuitState === CircuitState.OPEN ? 503 : 500,
           headers: {
             "Retry-After": "60",
-          }
+          },
         }
       );
     }
 
-    // Determine market status for the frontend
-    const dayOfWeek = new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata", weekday: "short" });
-    const isWeekend = dayOfWeek === "Sat" || dayOfWeek === "Sun";
     let marketStatus: "open" | "closed" | "pre-market" | "post-market";
     let marketStatusLabel: string;
 
     if (isWeekend) {
       marketStatus = "closed";
       marketStatusLabel = "Weekend · Market Closed";
-    } else if (currentTime >= marketOpen && currentTime <= marketClose) {
+    } else if (isMarketOpen) {
       marketStatus = "open";
       marketStatusLabel = "Market Open";
     } else if (currentTime < marketOpen && currentTime >= marketOpen - 60) {
@@ -223,7 +188,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(data, {
       headers: {
-        "X-RateLimit-Limit": "10",
+        "X-RateLimit-Limit": rateLimitLimit,
         "X-RateLimit-Remaining": rateLimit.remaining.toString(),
         "X-Cache": "MISS",
         "X-Circuit-State": circuitBreakers.yahooFinance.getState(),

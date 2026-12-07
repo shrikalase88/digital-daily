@@ -1,21 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { Bookmark, BookmarkCheck, ArrowRight, Share2, Check } from "lucide-react";
 import type { Article } from "@/lib/types";
 import { getCategoryTheme } from "@/lib/themes";
-import { timeAgo, estimateReadTime } from "@/lib/utils";
+import { timeAgo, estimateReadTime, useIsMounted } from "@/lib/utils";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import type { ViewMode } from "./view-mode-toggle";
-
-function useHydrated() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  );
-}
 
 const REGION_BADGES: Record<string, string> = {
   India: "🇮🇳 India",
@@ -37,7 +29,7 @@ export default function NewsCard({
 }: NewsCardProps) {
   const theme = getCategoryTheme(article.category);
   const CategoryIcon = theme.icon;
-  const mounted = useHydrated();
+  const mounted = useIsMounted();
   const { bookmarks, toggleBookmark } = useBookmarks();
   const isBookmarked = bookmarks.includes(article.id);
   const readTime = estimateReadTime(article.description || article.title);

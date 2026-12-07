@@ -42,11 +42,11 @@ function StoryViewerContent({
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [copied, setCopied] = useState(false);
   const { bookmarks, toggleBookmark } = useBookmarks();
   const startTimeRef = useRef<number>(0);
-  const pauseTimeRef = useRef<number | null>(null);
+  const elapsedBeforePauseRef = useRef<number>(0);
+  const activeBarRef = useRef<HTMLDivElement | null>(null);
 
   const filteredStories = articles
     .filter((a) => {
@@ -60,50 +60,69 @@ function StoryViewerContent({
   const isBookmarked = currentArticle ? bookmarks.includes(currentArticle.id) : false;
   const theme = currentArticle ? getCategoryTheme(currentArticle.category) : null;
 
-  useEffect(() => {
-    startTimeRef.current = Date.now();
+  const resetProgressBar = useCallback(() => {
+    elapsedBeforePauseRef.current = 0;
+    startTimeRef.current = performance.now();
+    if (activeBarRef.current) {
+      activeBarRef.current.style.transform = "scaleX(0)";
+    }
   }, []);
 
   const handleNext = useCallback(() => {
     setCurrentIndex((curr) => {
       if (curr < totalStories - 1) {
-        setProgress(0);
-        startTimeRef.current = Date.now();
+        resetProgressBar();
         return curr + 1;
-      } else {
-        onClose();
-        return curr;
       }
+      onClose();
+      return curr;
     });
-  }, [totalStories, onClose]);
+  }, [totalStories, onClose, resetProgressBar]);
 
   const handlePrev = useCallback(() => {
     setCurrentIndex((curr) => {
       if (curr > 0) {
-        setProgress(0);
-        startTimeRef.current = Date.now();
+        resetProgressBar();
         return curr - 1;
       }
       return curr;
     });
+  }, [resetProgressBar]);
+
+  const togglePause = useCallback(() => {
+    setIsPaused((prev) => {
+      if (!prev) {
+        elapsedBeforePauseRef.current += performance.now() - startTimeRef.current;
+      } else {
+        startTimeRef.current = performance.now();
+      }
+      return !prev;
+    });
   }, []);
 
-  // Progress ticker & auto advance
+  // GPU-composited progress animation via rAF with zero React re-renders
   useEffect(() => {
     if (isPaused || totalStories === 0) return;
 
-    const interval = setInterval(() => {
-      const elapsed = Date.now() - startTimeRef.current;
-      const pct = Math.min(100, (elapsed / STORY_DURATION_MS) * 100);
-      setProgress(pct);
+    startTimeRef.current = performance.now();
+    let rafId = 0;
 
-      if (pct >= 100) {
-        handleNext();
+    const tick = (now: number) => {
+      const totalElapsed = elapsedBeforePauseRef.current + (now - startTimeRef.current);
+      const ratio = Math.min(1, totalElapsed / STORY_DURATION_MS);
+      if (activeBarRef.current) {
+        activeBarRef.current.style.transform = `scaleX(${ratio})`;
       }
-    }, 50);
+      if (ratio >= 1) {
+        handleNext();
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
 
-    return () => clearInterval(interval);
-  }, [isPaused, handleNext, totalStories]);
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isPaused, currentIndex, handleNext, totalStories]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -113,26 +132,30 @@ function StoryViewerContent({
       if (e.key === "ArrowLeft") handlePrev();
       if (e.key === " ") {
         e.preventDefault();
-        setIsPaused((p) => !p);
+        togglePause();
       }
     }
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleNext, handlePrev, onClose]);
+  }, [handleNext, handlePrev, onClose, togglePause]);
 
   const handleHoldStart = () => {
-    setIsPaused(true);
-    pauseTimeRef.current = Date.now();
+    setIsPaused((prev) => {
+      if (!prev) {
+        elapsedBeforePauseRef.current += performance.now() - startTimeRef.current;
+      }
+      return true;
+    });
   };
 
   const handleHoldEnd = () => {
-    if (pauseTimeRef.current) {
-      const pausedDuration = Date.now() - pauseTimeRef.current;
-      startTimeRef.current += pausedDuration;
-    }
-    setIsPaused(false);
-    pauseTimeRef.current = null;
+    setIsPaused((prev) => {
+      if (prev) {
+        startTimeRef.current = performance.now();
+      }
+      return false;
+    });
   };
 
   const handleShare = async (e: React.MouseEvent) => {
@@ -172,9 +195,8 @@ function StoryViewerContent({
         {/* Top Story Progress Bars */}
         <div className="absolute top-3 left-0 right-0 z-30 px-4 flex gap-1.5">
           {filteredStories.map((_, idx) => {
-            let fillWidth = "0%";
-            if (idx < currentIndex) fillWidth = "100%";
-            else if (idx === currentIndex) fillWidth = `${progress}%`;
+            const isPast = idx < currentIndex;
+            const isActive = idx === currentIndex;
 
             return (
               <div
@@ -182,14 +204,16 @@ function StoryViewerContent({
                 className="h-1 flex-1 bg-white/20 rounded-full overflow-hidden backdrop-blur-sm cursor-pointer"
                 onClick={(e) => {
                   e.stopPropagation();
+                  resetProgressBar();
                   setCurrentIndex(idx);
-                  setProgress(0);
-                  startTimeRef.current = Date.now();
                 }}
               >
                 <div
-                  className="h-full bg-white transition-all duration-75 ease-linear rounded-full"
-                  style={{ width: fillWidth }}
+                  ref={isActive ? activeBarRef : undefined}
+                  className="h-full w-full bg-white origin-left rounded-full will-change-transform"
+                  style={{
+                    transform: isPast ? "scaleX(1)" : "scaleX(0)",
+                  }}
                 />
               </div>
             );
@@ -214,7 +238,7 @@ function StoryViewerContent({
 
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setIsPaused((p) => !p)}
+              onClick={togglePause}
               className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-zinc-300 hover:text-white active:scale-95 transition-all"
               aria-label={isPaused ? "Play" : "Pause"}
             >

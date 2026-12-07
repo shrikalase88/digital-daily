@@ -40,12 +40,13 @@ export default function middleware(request: NextRequest) {
   // DNS prefetch control for privacy
   response.headers.set("DNS-Prefetch-Control", "on");
 
-  // Cache control for HTML pages
-  if (pathname.startsWith("/api/")) {
-    // API routes have their own cache control
-    response.headers.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
-  } else {
-    // Static pages
+  // Cache control for non-API pages (API routes set their own Cache-Control)
+  if (pathname === "/") {
+    response.headers.set(
+      "Cache-Control",
+      "public, max-age=0, s-maxage=120, stale-while-revalidate=300"
+    );
+  } else if (!pathname.startsWith("/api/")) {
     response.headers.set(
       "Cache-Control",
       "public, max-age=3600, stale-while-revalidate=86400"

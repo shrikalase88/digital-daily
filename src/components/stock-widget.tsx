@@ -66,9 +66,18 @@ export default function StockWidget() {
   }, []);
 
   useEffect(() => {
-    fetchStocks();
-    const interval = setInterval(fetchStocks, 15000);
-    return () => clearInterval(interval);
+    const timer = setTimeout(() => {
+      fetchStocks();
+    }, 0);
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        fetchStocks();
+      }
+    }, 15000);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(interval);
+    };
   }, [fetchStocks]);
 
   if (loading) {

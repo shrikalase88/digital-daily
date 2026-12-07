@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 // Rate limiting configuration
 export const RATE_LIMIT = {
   windowMs: 60 * 1000, // 1 minute window
-  maxRequests: 100, // Increased to 100 requests per minute per IP for local testing
+  maxRequests: 100, // 100 requests per minute per IP
 };
 
 // Cache TTL configuration (in milliseconds)
@@ -14,27 +14,31 @@ export const CACHE_TTL = {
   stocks: 1 * 60 * 1000, // 1 minute
 };
 
-// In-memory stores (use Redis in production)
+// In-memory stores (use Redis in production multi-instance)
 export const requestStore = new Map<string, { count: number; resetTime: number }>();
 export const cacheStore = new Map<string, { data: unknown; timestamp: number; hits: number }>();
 
-// Global types for Node.js process and intervals
 declare global {
   var cacheCleanupInterval: NodeJS.Timeout | undefined;
 }
 
-// Cleanup old cache entries periodically
+// Cleanup expired cache and rate-limit entries periodically
 if (typeof global !== "undefined" && !global.cacheCleanupInterval) {
   global.cacheCleanupInterval = setInterval(() => {
     const now = Date.now();
     for (const [key, value] of cacheStore.entries()) {
-      // Remove entries older than 2x their TTL
       const maxAge = CACHE_TTL.news * 2;
       if (now - value.timestamp > maxAge) {
         cacheStore.delete(key);
       }
     }
+    for (const [ip, entry] of requestStore.entries()) {
+      if (now > entry.resetTime) {
+        requestStore.delete(ip);
+      }
+    }
   }, 5 * 60 * 1000);
+  global.cacheCleanupInterval.unref?.();
 }
 
 export function getClientIP(request: NextRequest): string {
@@ -62,7 +66,6 @@ export function checkRateLimit(ip: string): RateLimitResult {
   }
 
   client.count += 1;
-  requestStore.set(ip, client);
   return { allowed: true, remaining: RATE_LIMIT.maxRequests - client.count, resetTime: client.resetTime };
 }
 
