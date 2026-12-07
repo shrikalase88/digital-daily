@@ -28,18 +28,18 @@ export default function CategorySection({
       : "news-grid";
 
   return (
-    <section className="border-t border-white/[0.08] pt-6 mb-10">
+    <section className="border-t border-black/[0.08] pt-6 mb-10">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <span className={`h-4 w-1 rounded-full ${theme.accentBar}`} />
-          <h2 className="font-[family-name:var(--font-editorial)] text-xl font-bold tracking-tight text-white">
+          <h2 className="font-[family-name:var(--font-editorial)] text-xl font-bold tracking-tight text-[#141413]">
             {category}
           </h2>
         </div>
 
         <button
           onClick={() => onCategoryChange?.(category)}
-          className="group inline-flex items-center gap-1 text-xs font-medium text-zinc-400 hover:text-white transition-colors"
+          className="group inline-flex items-center gap-1 text-xs font-medium text-zinc-600 hover:text-[#141413] transition-colors"
         >
           <span>See all</span>
           <ArrowRight

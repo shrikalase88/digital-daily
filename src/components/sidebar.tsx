@@ -20,13 +20,13 @@ export default function Sidebar({
 
       {moreStories.length > 0 && (
         <div className="editorial-surface rounded-2xl p-5">
-          <div className="pb-3 mb-2 border-b border-white/[0.06] flex items-center justify-between">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+          <div className="pb-3 mb-2 border-b border-black/[0.06] flex items-center justify-between">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Also in the News
             </h3>
           </div>
 
-          <div className="divide-y divide-white/[0.06]">
+          <div className="divide-y divide-black/[0.06]">
             {moreStories.slice(0, 5).map((article, i) => {
               const theme = getCategoryTheme(article.category);
               return (
@@ -41,15 +41,15 @@ export default function Sidebar({
                     <span className={`font-semibold uppercase tracking-wider ${theme.accentText}`}>
                       {theme.shortLabel}
                     </span>
-                    <span className="text-zinc-600">·</span>
-                    <span className="text-zinc-400 truncate">{article.source}</span>
-                    <span className="text-zinc-600">·</span>
+                    <span className="text-zinc-300">·</span>
+                    <span className="text-zinc-600 truncate">{article.source}</span>
+                    <span className="text-zinc-300">·</span>
                     <span className="text-zinc-500 font-mono shrink-0">
                       {isMounted ? timeAgo(article.publishedAt) : "now"}
                     </span>
                   </div>
 
-                  <p className="line-clamp-2 text-[13px] font-medium leading-snug text-zinc-300 group-hover:text-white transition-colors">
+                  <p className="line-clamp-2 text-[13px] font-medium leading-snug text-[#141413] group-hover:text-black transition-colors">
                     {article.title}
                   </p>
                 </a>

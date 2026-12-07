@@ -26,15 +26,15 @@ export default function WeatherWidget({
   return (
     <>
       <div className="editorial-surface rounded-2xl p-5">
-        <div className="mb-3 flex items-center justify-between pb-2.5 border-b border-white/[0.06]">
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+        <div className="mb-3 flex items-center justify-between pb-2.5 border-b border-black/[0.06]">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
             Weather
           </h3>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setLocationModalOpen(true)}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600 hover:text-[#141413] transition-colors"
               aria-label="Change location"
             >
               <MapPin size={11} />
@@ -42,12 +42,12 @@ export default function WeatherWidget({
             </button>
             <button
               onClick={handleRefresh}
-              className="p-0.5 text-zinc-500 hover:text-white transition-colors"
+              className="p-0.5 text-zinc-500 hover:text-[#141413] transition-colors"
               aria-label="Refresh weather"
             >
               <RefreshCw
                 size={12}
-                className={isRefreshing ? "animate-spin text-white" : ""}
+                className={isRefreshing ? "animate-spin text-[#141413]" : ""}
               />
             </button>
           </div>
@@ -55,27 +55,27 @@ export default function WeatherWidget({
 
         {loading && !weather && (
           <div className="flex items-center gap-4 py-2 animate-pulse">
-            <div className="h-10 w-10 rounded-xl bg-white/[0.06]" />
+            <div className="h-10 w-10 rounded-xl bg-black/[0.06]" />
             <div className="space-y-2 flex-1">
-              <div className="h-4 w-20 rounded bg-white/[0.06]" />
-              <div className="h-3 w-28 rounded bg-white/[0.06]" />
+              <div className="h-4 w-20 rounded bg-black/[0.06]" />
+              <div className="h-3 w-28 rounded bg-black/[0.06]" />
             </div>
           </div>
         )}
 
         {!loading && !weather && (
           <div className="space-y-2 py-2">
-            <p className="text-xs text-zinc-400">Weather unavailable</p>
+            <p className="text-xs text-zinc-600">Weather unavailable</p>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleRefresh}
-                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-zinc-200 hover:text-white transition-colors"
+                className="rounded-lg border border-black/10 bg-[#F7F6F2] px-2.5 py-1 text-xs text-[#141413] hover:bg-[#EFECE6] transition-colors"
               >
                 Retry
               </button>
               <button
                 onClick={() => setLocationModalOpen(true)}
-                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-zinc-200 hover:text-white transition-colors"
+                className="rounded-lg border border-black/10 bg-[#F7F6F2] px-2.5 py-1 text-xs text-[#141413] hover:bg-[#EFECE6] transition-colors"
               >
                 Pick City
               </button>
@@ -90,23 +90,23 @@ export default function WeatherWidget({
                 <span className="text-3xl">{weather.icon}</span>
                 <div>
                   <div className="flex items-baseline gap-0.5">
-                    <span className="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums">
+                    <span className="font-mono text-2xl font-semibold tracking-tight text-[#141413] tabular-nums">
                       {weather.temperature}°C
                     </span>
                   </div>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-[11px] text-zinc-500">
                     Feels like {weather.feelsLike}°C
                   </p>
                 </div>
               </div>
 
               <div className="text-right">
-                <p className="text-xs font-medium text-zinc-200">
+                <p className="text-xs font-medium text-[#141413]">
                   {weather.description}
                 </p>
                 <button
                   onClick={() => setLocationModalOpen(true)}
-                  className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white transition-colors"
+                  className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-zinc-600 hover:text-[#141413] transition-colors"
                 >
                   <MapPin size={10} />
                   <span className="max-w-[120px] truncate">{weather.city}</span>
@@ -115,7 +115,7 @@ export default function WeatherWidget({
             </div>
 
             {!compact && (
-              <div className="flex items-center justify-between pt-2.5 border-t border-white/[0.06] text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between pt-2.5 border-t border-black/[0.06] text-[11px] text-zinc-600">
                 <span className="inline-flex items-center gap-1.5">
                   <Droplets size={12} className="text-zinc-500" />
                   <span>Humidity {weather.humidity}%</span>

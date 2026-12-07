@@ -180,13 +180,13 @@ function StoryViewerContent({
   if (totalStories === 0 || !currentArticle) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 sm:p-4 md:p-6 bg-black/80 backdrop-blur-xl">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 sm:p-4 md:p-6 bg-black/55 backdrop-blur-sm">
       <motion.div
         initial={{ opacity: 0, scale: 0.97, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 10 }}
-        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full h-full sm:h-[88vh] md:h-[600px] sm:max-w-md md:max-w-4xl bg-[#141417] sm:rounded-2xl border border-white/10 overflow-hidden flex flex-col shadow-2xl"
+        transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+        className="relative w-full h-full sm:h-[88vh] md:h-[600px] sm:max-w-md md:max-w-4xl bg-white sm:rounded-2xl border border-black/10 overflow-hidden flex flex-col shadow-2xl text-[#141413]"
         onMouseDown={handleHoldStart}
         onMouseUp={handleHoldEnd}
         onTouchStart={handleHoldStart}
@@ -201,7 +201,7 @@ function StoryViewerContent({
             return (
               <div
                 key={idx}
-                className="h-1 flex-1 bg-white/20 rounded-full overflow-hidden backdrop-blur-sm cursor-pointer"
+                className="h-1 flex-1 bg-black/20 rounded-full overflow-hidden cursor-pointer"
                 onClick={(e) => {
                   e.stopPropagation();
                   resetProgressBar();
@@ -210,7 +210,7 @@ function StoryViewerContent({
               >
                 <div
                   ref={isActive ? activeBarRef : undefined}
-                  className="h-full w-full bg-white origin-left rounded-full will-change-transform"
+                  className="h-full w-full bg-[#141413] md:bg-white md:mix-blend-difference origin-left rounded-full will-change-transform"
                   style={{
                     transform: isPast ? "scaleX(1)" : "scaleX(0)",
                   }}
@@ -222,15 +222,12 @@ function StoryViewerContent({
 
         {/* Top Bar Header Controls */}
         <div className="absolute top-7 left-0 right-0 z-30 px-4 md:px-6 flex items-center justify-between pointer-events-auto">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/15">
-              <Sparkles size={13} className="text-zinc-300" />
-            </div>
+          <div className="flex items-center gap-2.5 rounded-full bg-white/90 px-3 py-1 border border-black/10 shadow-xs">
             <div>
-              <span className="text-xs font-semibold text-white tracking-wide block leading-none">
+              <span className="text-xs font-semibold text-[#141413] block leading-none">
                 {currentArticle.source}
               </span>
-              <span className="text-[10px] text-zinc-400 font-mono mt-0.5 block">
+              <span className="text-[10px] text-zinc-500 font-mono mt-0.5 block">
                 {timeAgo(currentArticle.publishedAt)} · {currentIndex + 1}/{totalStories}
               </span>
             </div>
@@ -239,14 +236,14 @@ function StoryViewerContent({
           <div className="flex items-center gap-2">
             <button
               onClick={togglePause}
-              className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-zinc-300 hover:text-white active:scale-95 transition-all"
+              className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full bg-white/90 border border-black/10 text-zinc-700 hover:text-[#141413] active:scale-95 transition-all shadow-xs"
               aria-label={isPaused ? "Play" : "Pause"}
             >
               {isPaused ? <Play size={13} className="ml-0.5" /> : <Pause size={13} />}
             </button>
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-zinc-300 hover:text-white active:scale-95 transition-all"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 border border-black/10 text-zinc-700 hover:text-[#141413] active:scale-95 transition-all shadow-xs"
               aria-label="Close"
             >
               <X size={16} />
@@ -255,9 +252,9 @@ function StoryViewerContent({
         </div>
 
         {/* ── Desktop & Tablet Split View (>= md) vs Mobile Full Stack (< md) ── */}
-        <div className="relative flex-1 w-full overflow-hidden flex flex-col md:flex-row pt-12 md:pt-14">
+        <div className="relative flex-1 w-full overflow-hidden flex flex-col md:flex-row pt-12 md:pt-0">
           {/* Left Column: Visual Image Cover */}
-          <div className="relative flex-1 md:w-[55%] h-[55%] md:h-full bg-zinc-950 overflow-hidden flex flex-col justify-end">
+          <div className="relative flex-1 md:w-[55%] h-[50%] md:h-full bg-[#EFECE6] overflow-hidden flex flex-col justify-end">
             {currentArticle.imageUrl ? (
               <Image
                 src={currentArticle.imageUrl}
@@ -268,13 +265,10 @@ function StoryViewerContent({
                 sizes="(max-width: 768px) 100vw, 550px"
               />
             ) : (
-              <div className="absolute inset-0 bg-zinc-900 flex items-center justify-center p-8">
-                <Sparkles size={48} className="text-zinc-600" />
+              <div className="absolute inset-0 bg-[#EFECE6] flex items-center justify-center p-8">
+                <Sparkles size={42} className="text-zinc-400" />
               </div>
             )}
-
-            {/* Gradient Dark Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#141417] via-[#141417]/40 to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#141417] z-10" />
 
             {/* Tap Navigation Zones */}
             <div
@@ -299,14 +293,14 @@ function StoryViewerContent({
                 handlePrev();
               }}
               disabled={currentIndex === 0}
-              className={`absolute left-3 top-1/2 -translate-y-1/2 z-30 h-10 w-10 items-center justify-center rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white active:scale-95 transition-all ${
+              className={`absolute left-3 top-1/2 -translate-y-1/2 z-30 h-9 w-9 items-center justify-center rounded-full bg-white/90 border border-black/10 text-[#141413] shadow-sm active:scale-95 transition-all ${
                 currentIndex === 0
                   ? "opacity-0 pointer-events-none"
-                  : "opacity-80 hover:opacity-100 flex"
+                  : "opacity-90 hover:opacity-100 flex"
               }`}
               aria-label="Previous story"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={18} />
             </button>
 
             <button
@@ -314,47 +308,47 @@ function StoryViewerContent({
                 e.stopPropagation();
                 handleNext();
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 h-10 w-10 items-center justify-center rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white active:scale-95 opacity-80 hover:opacity-100 transition-all flex"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 h-9 w-9 items-center justify-center rounded-full bg-white/90 border border-black/10 text-[#141413] shadow-sm active:scale-95 opacity-90 hover:opacity-100 transition-all flex"
               aria-label="Next story"
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={18} />
             </button>
           </div>
 
           {/* Right Column: Details & Actions */}
-          <div className="relative z-30 flex-1 md:w-[45%] p-5 md:p-8 flex flex-col justify-between overflow-y-auto no-scrollbar pointer-events-auto bg-[#141417]">
+          <div className="relative z-30 flex-1 md:w-[45%] p-5 md:p-8 md:pt-16 flex flex-col justify-between overflow-y-auto no-scrollbar pointer-events-auto bg-white">
             <div className="space-y-3.5">
               <div className="flex items-center gap-2 text-[11px]">
-                <span className={`font-semibold uppercase tracking-wider ${theme?.accentText || "text-zinc-300"}`}>
+                <span className={`font-semibold uppercase tracking-wider ${theme?.accentText || "text-zinc-600"}`}>
                   {currentArticle.category}
                 </span>
-                <span className="text-zinc-600">·</span>
-                <span className="flex items-center gap-1 text-zinc-400 font-mono">
+                <span className="text-zinc-300">·</span>
+                <span className="flex items-center gap-1 text-zinc-500 font-mono">
                   <Clock size={11} />
                   {estimateReadTime(currentArticle.description || currentArticle.title)} min read
                 </span>
               </div>
 
-              <h2 className="font-[family-name:var(--font-editorial)] text-lg sm:text-xl md:text-2xl font-bold text-white leading-snug tracking-tight">
+              <h2 className="font-[family-name:var(--font-editorial)] text-lg sm:text-xl md:text-2xl font-bold text-[#141413] leading-snug tracking-tight">
                 {currentArticle.title}
               </h2>
 
               {currentArticle.description && (
-                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed line-clamp-4 md:line-clamp-6">
+                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed line-clamp-4 md:line-clamp-6">
                   {currentArticle.description}
                 </p>
               )}
             </div>
 
             {/* Bottom Actions and Keyboard hints on desktop */}
-            <div className="pt-4 border-t border-white/10 space-y-3">
+            <div className="pt-4 border-t border-black/[0.08] space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <a
                   href={currentArticle.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white text-zinc-950 px-4 py-2.5 text-xs sm:text-sm font-semibold hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-md"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#141413] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold hover:bg-zinc-800 active:scale-[0.98] transition-all"
                 >
                   Read Full Source <ExternalLink size={14} />
                 </a>
@@ -364,10 +358,10 @@ function StoryViewerContent({
                     e.stopPropagation();
                     toggleBookmark(currentArticle.id);
                   }}
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl border backdrop-blur-md active:scale-95 transition-all ${
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl border active:scale-95 transition-all ${
                     isBookmarked
-                      ? "bg-amber-500/20 border-amber-500/40 text-amber-300"
-                      : "bg-white/5 border-white/10 text-zinc-400 hover:text-white hover:bg-white/10"
+                      ? "bg-amber-50 border-amber-300 text-amber-700"
+                      : "bg-[#F7F6F2] border-black/10 text-zinc-600 hover:text-[#141413]"
                   }`}
                   aria-label="Bookmark"
                 >
@@ -376,12 +370,12 @@ function StoryViewerContent({
 
                 <button
                   onClick={handleShare}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 border border-white/10 backdrop-blur-md text-zinc-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all relative"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7F6F2] border border-black/10 text-zinc-600 hover:text-[#141413] active:scale-95 transition-all relative"
                   aria-label="Share story"
                 >
-                  {copied ? <Check size={18} className="text-emerald-400" /> : <Share2 size={18} />}
+                  {copied ? <Check size={18} className="text-emerald-700" /> : <Share2 size={18} />}
                   {copied && (
-                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded bg-emerald-500 px-1.5 py-0.5 text-[9px] font-bold text-black whitespace-nowrap">
+                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded bg-[#141413] px-1.5 py-0.5 text-[9px] font-bold text-white whitespace-nowrap">
                       Copied!
                     </span>
                   )}
@@ -389,15 +383,15 @@ function StoryViewerContent({
               </div>
 
               {/* Desktop Keyboard Hints */}
-              <div className="hidden md:flex items-center justify-between text-[10px] text-zinc-400 font-mono pt-1">
+              <div className="hidden md:flex items-center justify-between text-[10px] text-zinc-500 font-mono pt-1">
                 <span>
-                  Navigate: <kbd className="rounded bg-white/10 px-1 py-0.5 text-zinc-300">←</kbd> <kbd className="rounded bg-white/10 px-1 py-0.5 text-zinc-300">→</kbd>
+                  Navigate: <kbd className="rounded bg-[#F7F6F2] border border-black/10 px-1 py-0.5 text-zinc-700">←</kbd> <kbd className="rounded bg-[#F7F6F2] border border-black/10 px-1 py-0.5 text-zinc-700">→</kbd>
                 </span>
                 <span>
-                  Pause: <kbd className="rounded bg-white/10 px-1 py-0.5 text-zinc-300">Space</kbd>
+                  Pause: <kbd className="rounded bg-[#F7F6F2] border border-black/10 px-1 py-0.5 text-zinc-700">Space</kbd>
                 </span>
                 <span>
-                  Close: <kbd className="rounded bg-white/10 px-1 py-0.5 text-zinc-300">Esc</kbd>
+                  Close: <kbd className="rounded bg-[#F7F6F2] border border-black/10 px-1 py-0.5 text-zinc-700">Esc</kbd>
                 </span>
               </div>
             </div>

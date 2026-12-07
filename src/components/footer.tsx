@@ -3,21 +3,21 @@ import { CATEGORIES } from "@/lib/types";
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-white/[0.08] bg-[#0B0B0D]">
+    <footer className="mt-16 border-t border-black/[0.08] bg-[#EFECE6]">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <span className="font-[family-name:var(--font-editorial)] text-lg font-bold tracking-tight text-white">
+            <span className="font-[family-name:var(--font-editorial)] text-lg font-bold tracking-tight text-[#141413]">
               Digital Daily
             </span>
-            <p className="mt-3 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-3 text-xs leading-relaxed text-zinc-600">
               Curated live journalism from 29 trusted sources worldwide across
               Politics &amp; World, Technology, Finance &amp; Corporate, and Sports.
             </p>
           </div>
 
           <div>
-            <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+            <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Sections
             </h4>
             <ul className="space-y-2">
@@ -25,7 +25,7 @@ export default function Footer() {
                 <li key={cat}>
                   <Link
                     href={`/?category=${encodeURIComponent(cat)}`}
-                    className="text-xs text-zinc-400 transition-colors hover:text-white"
+                    className="text-xs text-zinc-600 transition-colors hover:text-[#141413]"
                   >
                     {cat}
                   </Link>
@@ -35,10 +35,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+            <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Wire Sources
             </h4>
-            <ul className="grid grid-cols-2 gap-1.5 text-xs text-zinc-400">
+            <ul className="grid grid-cols-2 gap-1.5 text-xs text-zinc-600">
               {[
                 "NY Times",
                 "BBC News",
@@ -63,7 +63,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+            <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               About
             </h4>
             <ul className="space-y-2 text-xs">
@@ -75,7 +75,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-zinc-400 transition-colors hover:text-white"
+                    className="text-zinc-600 transition-colors hover:text-[#141413]"
                   >
                     {item.label}
                   </Link>
@@ -85,7 +85,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/[0.06] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
+        <div className="mt-10 border-t border-black/[0.07] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
           <p>Digital Daily &copy; 2026</p>
           <div className="flex items-center gap-3">
             <span>Weather via Open-Meteo</span>
@@ -96,7 +96,7 @@ export default function Footer() {
               href="https://sportscore.com/"
               rel="dofollow"
               title="Sports data by SportScore"
-              className="text-zinc-400 hover:text-zinc-200 transition-colors"
+              className="text-zinc-600 hover:text-[#141413] transition-colors"
             >
               Sports via SportScore
             </a>

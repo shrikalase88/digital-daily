@@ -56,10 +56,10 @@ export default function StockWidget() {
   if (loading) {
     return (
       <div className="editorial-surface rounded-2xl p-5 animate-pulse">
-        <div className="mb-3 h-3 w-20 rounded bg-white/[0.06]" />
+        <div className="mb-3 h-3 w-20 rounded bg-black/[0.06]" />
         <div className="space-y-3">
-          <div className="h-11 w-full rounded-lg bg-white/[0.04]" />
-          <div className="h-11 w-full rounded-lg bg-white/[0.04]" />
+          <div className="h-11 w-full rounded-lg bg-black/[0.04]" />
+          <div className="h-11 w-full rounded-lg bg-black/[0.04]" />
         </div>
       </div>
     );
@@ -73,22 +73,22 @@ export default function StockWidget() {
 
   return (
     <div className="editorial-surface rounded-2xl p-5">
-      <div className="mb-3 flex items-center justify-between pb-2.5 border-b border-white/[0.06]">
-        <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+      <div className="mb-3 flex items-center justify-between pb-2.5 border-b border-black/[0.06]">
+        <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
           Markets
         </h3>
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-zinc-400">
-          {isOpen && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 live-dot" />}
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-zinc-600">
+          {isOpen && <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 live-dot" />}
           {stocks.marketStatusLabel || "Market Closed"}
         </span>
       </div>
 
-      <div className="divide-y divide-white/[0.06]">
+      <div className="divide-y divide-black/[0.06]">
         {stocks.bse && (
           <div className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-zinc-300">BSE Sensex</p>
-              <p className="font-mono text-base font-semibold text-white tabular-nums">
+              <p className="text-xs font-medium text-zinc-600">BSE Sensex</p>
+              <p className="font-mono text-base font-semibold text-[#141413] tabular-nums">
                 {stocks.bse.price.toLocaleString("en-IN", {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
@@ -98,7 +98,7 @@ export default function StockWidget() {
             <div className="text-right font-mono tabular-nums">
               <p
                 className={`text-xs font-semibold ${
-                  stocks.bse.change >= 0 ? "text-emerald-400" : "text-rose-400"
+                  stocks.bse.change >= 0 ? "text-emerald-700" : "text-rose-700"
                 }`}
               >
                 {stocks.bse.change >= 0 ? "+" : ""}
@@ -115,8 +115,8 @@ export default function StockWidget() {
         {stocks.nse && (
           <div className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-zinc-300">Nifty 50</p>
-              <p className="font-mono text-base font-semibold text-white tabular-nums">
+              <p className="text-xs font-medium text-zinc-600">Nifty 50</p>
+              <p className="font-mono text-base font-semibold text-[#141413] tabular-nums">
                 {stocks.nse.price.toLocaleString("en-IN", {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
@@ -126,7 +126,7 @@ export default function StockWidget() {
             <div className="text-right font-mono tabular-nums">
               <p
                 className={`text-xs font-semibold ${
-                  stocks.nse.change >= 0 ? "text-emerald-400" : "text-rose-400"
+                  stocks.nse.change >= 0 ? "text-emerald-700" : "text-rose-700"
                 }`}
               >
                 {stocks.nse.change >= 0 ? "+" : ""}

@@ -34,7 +34,7 @@ export default function HeroSection({
             className="flex flex-col h-full"
           >
             {showImage && (
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-900">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EFECE6]">
                 <Image
                   src={main.imageUrl!}
                   alt={main.title}
@@ -44,40 +44,41 @@ export default function HeroSection({
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                   onError={() => setImgFailed(true)}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141417] via-[#141417]/20 to-transparent" />
               </div>
             )}
 
-            <div className="flex flex-1 flex-col justify-end p-5 sm:p-7 space-y-2.5">
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
-                <span className={theme.accentText}>{theme.shortLabel}</span>
-                <span className="text-zinc-600">·</span>
-                <span className="text-zinc-400 normal-case font-medium tracking-normal">
-                  {main.source}
-                </span>
-                <span className="text-zinc-600">·</span>
-                <span className="text-zinc-500 normal-case font-mono tracking-normal">
-                  {isMounted ? timeAgo(main.publishedAt) : "now"}
-                </span>
+            <div className="flex flex-1 flex-col justify-between p-5 sm:p-7 space-y-2.5 bg-white">
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
+                  <span className={theme.accentText}>{theme.shortLabel}</span>
+                  <span className="text-zinc-300">·</span>
+                  <span className="text-zinc-600 normal-case font-medium tracking-normal">
+                    {main.source}
+                  </span>
+                  <span className="text-zinc-300">·</span>
+                  <span className="text-zinc-500 normal-case font-mono tracking-normal">
+                    {isMounted ? timeAgo(main.publishedAt) : "now"}
+                  </span>
+                </div>
+
+                <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl lg:text-[2.15rem] font-bold leading-[1.15] tracking-tight text-[#141413] group-hover:text-black transition-colors">
+                  {main.title}
+                </h1>
+
+                {main.description && (
+                  <p className="line-clamp-2 text-sm text-zinc-600 leading-relaxed max-w-2xl">
+                    {main.description}
+                  </p>
+                )}
               </div>
-
-              <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold leading-[1.16] tracking-tight text-white group-hover:text-zinc-200 transition-colors">
-                {main.title}
-              </h1>
-
-              {main.description && (
-                <p className="line-clamp-2 text-sm text-zinc-400 leading-relaxed max-w-2xl">
-                  {main.description}
-                </p>
-              )}
             </div>
           </a>
         </article>
 
         {/* Top Briefing (4 columns) */}
         <aside className="editorial-surface rounded-2xl p-5 lg:col-span-4 flex flex-col">
-          <div className="pb-3 mb-2 border-b border-white/[0.08] flex items-center justify-between">
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+          <div className="pb-3 mb-2 border-b border-black/[0.08] flex items-center justify-between">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Top Briefing
             </h2>
             <span className="text-[11px] font-mono text-zinc-500">
@@ -85,7 +86,7 @@ export default function HeroSection({
             </span>
           </div>
 
-          <div className="divide-y divide-white/[0.06] flex-1 flex flex-col justify-between">
+          <div className="divide-y divide-black/[0.06] flex-1 flex flex-col justify-between">
             {trending.slice(0, 5).map((article, i) => {
               const t = getCategoryTheme(article.category);
               return (
@@ -100,15 +101,15 @@ export default function HeroSection({
                     <span className={`font-semibold uppercase tracking-wider ${t.accentText}`}>
                       {t.shortLabel}
                     </span>
-                    <span className="text-zinc-600">·</span>
-                    <span className="text-zinc-400 truncate">{article.source}</span>
-                    <span className="text-zinc-600">·</span>
+                    <span className="text-zinc-300">·</span>
+                    <span className="text-zinc-600 truncate">{article.source}</span>
+                    <span className="text-zinc-300">·</span>
                     <span className="text-zinc-500 font-mono shrink-0">
                       {isMounted ? timeAgo(article.publishedAt) : "now"}
                     </span>
                   </div>
 
-                  <p className="line-clamp-2 text-[13px] font-medium leading-snug text-zinc-200 group-hover:text-white transition-colors">
+                  <p className="line-clamp-2 text-[13px] font-medium leading-snug text-[#141413] group-hover:text-black transition-colors">
                     {article.title}
                   </p>
                 </a>

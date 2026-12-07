@@ -240,8 +240,8 @@ export default function HomeClient({
                 onClick={() => handleRegionChange("All")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
                   activeRegion === "All"
-                    ? "bg-white/10 text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-[#141413] text-white"
+                    : "text-zinc-600 hover:text-[#141413] hover:bg-black/[0.04]"
                 }`}
               >
                 All Editions
@@ -254,8 +254,8 @@ export default function HomeClient({
                     onClick={() => handleRegionChange(region)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
                       isActive
-                        ? "bg-white/10 text-white"
-                        : "text-zinc-400 hover:text-zinc-200"
+                        ? "bg-[#141413] text-white"
+                        : "text-zinc-600 hover:text-[#141413] hover:bg-black/[0.04]"
                     }`}
                   >
                     {REGION_LABELS[region]}
@@ -288,20 +288,20 @@ export default function HomeClient({
         {/* Active Category Page View */}
         {activeCategory && !loading && (
           <div className="mb-8">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-white/[0.08] pb-4">
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-black/[0.08] pb-4">
               <div className="flex items-baseline gap-3">
-                <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
                   {activeCategory}
                 </h1>
                 {activeRegion !== "All" && (
-                  <span className="text-xs font-medium text-zinc-400">
+                  <span className="text-xs font-medium text-zinc-600">
                     · {REGION_LABELS[activeRegion]} Edition
                   </span>
                 )}
               </div>
               <button
                 onClick={() => setActiveCategory(null)}
-                className="text-xs font-medium text-zinc-400 hover:text-white transition-colors"
+                className="text-xs font-medium text-zinc-600 hover:text-[#141413] transition-colors"
               >
                 ← Back to Top Stories
               </button>
@@ -309,8 +309,8 @@ export default function HomeClient({
 
             {filtered.length === 0 ? (
               <div className="editorial-surface rounded-2xl p-12 text-center">
-                <Sparkles size={28} className="mx-auto mb-3 text-zinc-600" />
-                <p className="text-sm text-zinc-400">
+                <Sparkles size={28} className="mx-auto mb-3 text-zinc-400" />
+                <p className="text-sm text-zinc-600">
                   No stories match the current filters.
                 </p>
               </div>
@@ -346,14 +346,14 @@ export default function HomeClient({
 
         {/* Error Display */}
         {error && (
-          <div className="editorial-surface rounded-2xl p-8 text-center border-rose-500/20">
-            <p className="text-sm text-rose-300">{error}</p>
+          <div className="editorial-surface rounded-2xl p-8 text-center border-rose-700/20">
+            <p className="text-sm text-rose-700">{error}</p>
             <button
               onClick={() => {
                 setLoading(true);
                 void fetchNews();
               }}
-              className="mt-4 rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-zinc-200 hover:text-white transition-colors"
+              className="mt-4 rounded-lg border border-black/10 bg-[#F7F6F2] px-3.5 py-1.5 text-xs text-[#141413] hover:bg-[#EFECE6] transition-colors"
             >
               Retry News Stream
             </button>

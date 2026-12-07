@@ -37,7 +37,7 @@ export function LiveSportsTicker({
 
   return (
     <>
-      <div className="w-full bg-[#0F0F12] border-b border-white/[0.06]">
+      <div className="w-full bg-[#EFECE6] border-b border-black/[0.07]">
         <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="flex h-9 items-center justify-between gap-3">
             <div
@@ -51,9 +51,9 @@ export function LiveSportsTicker({
             >
               {loading && matches.length === 0 && !stocks && !weather ? (
                 <div className="flex items-center gap-4 animate-pulse">
-                  <div className="h-3.5 w-28 rounded bg-white/[0.06]" />
-                  <div className="h-3.5 w-28 rounded bg-white/[0.06]" />
-                  <div className="h-3.5 w-36 rounded bg-white/[0.06]" />
+                  <div className="h-3.5 w-28 rounded bg-black/[0.08]" />
+                  <div className="h-3.5 w-28 rounded bg-black/[0.08]" />
+                  <div className="h-3.5 w-36 rounded bg-black/[0.08]" />
                 </div>
               ) : (
                 <div className="flex items-center gap-4 overflow-x-auto no-scrollbar text-[11px] whitespace-nowrap pr-6">
@@ -62,7 +62,7 @@ export function LiveSportsTicker({
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         onClick={onOpenPulse}
-                        className="flex items-center gap-1.5 text-zinc-200 hover:text-white transition-colors"
+                        className="flex items-center gap-1.5 text-[#141413] hover:opacity-75 transition-opacity"
                       >
                         <span>{weather.icon || "☀️"}</span>
                         <span className="font-mono font-semibold tabular-nums">
@@ -71,7 +71,7 @@ export function LiveSportsTicker({
                       </button>
                       <button
                         onClick={handleLocationClick}
-                        className="inline-flex items-center gap-0.5 text-zinc-400 hover:text-white transition-colors"
+                        className="inline-flex items-center gap-0.5 text-zinc-600 hover:text-[#141413] transition-colors"
                         title="Change weather city"
                         aria-label="Change weather city"
                       >
@@ -84,22 +84,22 @@ export function LiveSportsTicker({
                   {/* Markets */}
                   {!sportsOnly && stocks?.bse && (
                     <>
-                      <span className="h-3 w-px bg-white/[0.1] shrink-0" />
+                      <span className="h-3 w-px bg-black/[0.12] shrink-0" />
                       <button
                         onClick={onOpenPulse}
-                        className="flex items-center gap-1.5 shrink-0 hover:opacity-85 transition-opacity"
+                        className="flex items-center gap-1.5 shrink-0 hover:opacity-75 transition-opacity"
                       >
-                        <span className="font-semibold tracking-wide text-zinc-400">
+                        <span className="font-semibold tracking-wide text-zinc-600">
                           SENSEX
                         </span>
-                        <span className="font-mono font-semibold text-zinc-100 tabular-nums">
+                        <span className="font-mono font-semibold text-[#141413] tabular-nums">
                           {stocks.bse.price.toLocaleString("en-IN", {
                             maximumFractionDigits: 0,
                           })}
                         </span>
                         <span
-                          className={`font-mono font-medium tabular-nums ${
-                            stocks.bse.change >= 0 ? "text-emerald-400" : "text-rose-400"
+                          className={`font-mono font-semibold tabular-nums ${
+                            stocks.bse.change >= 0 ? "text-emerald-700" : "text-rose-700"
                           }`}
                         >
                           {stocks.bse.change >= 0 ? "+" : ""}
@@ -112,19 +112,19 @@ export function LiveSportsTicker({
                   {!sportsOnly && stocks?.nse && (
                     <button
                       onClick={onOpenPulse}
-                      className="flex items-center gap-1.5 shrink-0 hover:opacity-85 transition-opacity"
+                      className="flex items-center gap-1.5 shrink-0 hover:opacity-75 transition-opacity"
                     >
-                      <span className="font-semibold tracking-wide text-zinc-400">
+                      <span className="font-semibold tracking-wide text-zinc-600">
                         NIFTY
                       </span>
-                      <span className="font-mono font-semibold text-zinc-100 tabular-nums">
+                      <span className="font-mono font-semibold text-[#141413] tabular-nums">
                         {stocks.nse.price.toLocaleString("en-IN", {
                           maximumFractionDigits: 0,
                         })}
                       </span>
                       <span
-                        className={`font-mono font-medium tabular-nums ${
-                          stocks.nse.change >= 0 ? "text-emerald-400" : "text-rose-400"
+                        className={`font-mono font-semibold tabular-nums ${
+                          stocks.nse.change >= 0 ? "text-emerald-700" : "text-rose-700"
                         }`}
                       >
                         {stocks.nse.change >= 0 ? "+" : ""}
@@ -135,31 +135,31 @@ export function LiveSportsTicker({
 
                   {/* Sports */}
                   {matches.length > 0 && !sportsOnly && (
-                    <span className="h-3 w-px bg-white/[0.1] shrink-0" />
+                    <span className="h-3 w-px bg-black/[0.12] shrink-0" />
                   )}
                   {matches.map((match) => (
                     <div
                       key={match.id}
-                      className="flex items-center gap-1.5 shrink-0 text-zinc-300"
+                      className="flex items-center gap-1.5 shrink-0 text-zinc-700"
                     >
                       {match.live && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-rose-500 live-dot" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-rose-600 live-dot" />
                       )}
                       <span className="text-[10px] font-semibold tracking-wider text-zinc-500">
                         {SPORT_LABELS[match.sport]}
                       </span>
-                      <span className="font-medium text-zinc-200">{match.homeTeam}</span>
-                      <span className="font-mono font-semibold text-white tabular-nums">
+                      <span className="font-medium text-[#141413]">{match.homeTeam}</span>
+                      <span className="font-mono font-semibold text-[#141413] tabular-nums">
                         {match.homeScore}
                       </span>
-                      <span className="text-zinc-600">–</span>
-                      <span className="font-mono font-semibold text-white tabular-nums">
+                      <span className="text-zinc-400">–</span>
+                      <span className="font-mono font-semibold text-[#141413] tabular-nums">
                         {match.awayScore}
                       </span>
-                      <span className="font-medium text-zinc-200">{match.awayTeam}</span>
+                      <span className="font-medium text-[#141413]">{match.awayTeam}</span>
                       <span
                         className={`text-[10px] ${
-                          match.live ? "text-rose-400 font-semibold" : "text-zinc-500"
+                          match.live ? "text-rose-700 font-semibold" : "text-zinc-500"
                         }`}
                       >
                         ({match.status})
@@ -173,7 +173,7 @@ export function LiveSportsTicker({
             {onOpenPulse && !sportsOnly && (
               <button
                 onClick={onOpenPulse}
-                className="hidden sm:inline-flex items-center gap-0.5 text-[11px] font-medium text-zinc-400 hover:text-white transition-colors shrink-0"
+                className="hidden sm:inline-flex items-center gap-0.5 text-[11px] font-medium text-zinc-600 hover:text-[#141413] transition-colors shrink-0"
               >
                 <span>Live Pulse</span>
                 <ChevronRight size={12} />

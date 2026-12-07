@@ -45,23 +45,23 @@ export default function BookmarksPage() {
   );
 
   return (
-    <div className="relative min-h-screen bg-[#0B0B0D] pb-mobile-dock">
+    <div className="relative min-h-screen bg-[#F7F6F2] pb-mobile-dock">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="flex h-9 w-9 items-center justify-center rounded-xl editorial-surface text-zinc-300 hover:text-white transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-xl editorial-surface text-zinc-600 hover:text-[#141413] transition-colors"
               aria-label="Back to home"
             >
               <ArrowLeft size={16} />
             </Link>
             <div>
-              <h1 className="font-[family-name:var(--font-editorial)] text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-                <Bookmark size={18} className="text-zinc-300" />
+              <h1 className="font-[family-name:var(--font-editorial)] text-xl sm:text-2xl font-bold text-[#141413] tracking-tight flex items-center gap-2">
+                <Bookmark size={18} className="text-[#141413]" />
                 Saved Stories
               </h1>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-zinc-500">
                 {bookmarkIds.length} {bookmarkIds.length === 1 ? "story" : "stories"} saved
               </p>
             </div>
@@ -78,14 +78,14 @@ export default function BookmarksPage() {
 
         {bookmarkIds.length === 0 && (
           <div className="editorial-surface rounded-2xl p-12 text-center max-w-md mx-auto my-12">
-            <Bookmark size={32} className="mx-auto mb-3 text-zinc-600" />
-            <h3 className="text-base font-semibold text-white mb-1">No saved stories</h3>
-            <p className="text-xs text-zinc-400 mb-5">
+            <Bookmark size={32} className="mx-auto mb-3 text-zinc-400" />
+            <h3 className="text-base font-semibold text-[#141413] mb-1">No saved stories</h3>
+            <p className="text-xs text-zinc-600 mb-5">
               Tap the bookmark icon on any story to save it here.
             </p>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-lg bg-white text-black text-xs font-semibold px-4 py-2 hover:bg-zinc-200 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#141413] text-white text-xs font-semibold px-4 py-2 hover:bg-zinc-800 transition-colors"
             >
               Browse Top Stories
             </Link>
@@ -94,13 +94,13 @@ export default function BookmarksPage() {
 
         {!loading && bookmarkIds.length > 0 && articles.length === 0 && (
           <div className="editorial-surface rounded-2xl p-12 text-center max-w-md mx-auto my-12">
-            <Sparkles size={28} className="mx-auto mb-3 text-zinc-600" />
-            <p className="text-sm text-zinc-400">
+            <Sparkles size={28} className="mx-auto mb-3 text-zinc-400" />
+            <p className="text-sm text-zinc-600">
               Saved articles have expired from the active feed.
             </p>
             <Link
               href="/"
-              className="mt-4 inline-block rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-xs text-zinc-200 hover:text-white transition-colors"
+              className="mt-4 inline-block rounded-lg border border-black/10 bg-[#EFECE6] px-4 py-2 text-xs text-[#141413] hover:bg-black/10 transition-colors"
             >
               Back to News
             </Link>

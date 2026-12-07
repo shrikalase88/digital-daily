@@ -8,7 +8,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#0B0B0D",
+  themeColor: "#F7F6F2",
 };
 
 export const metadata: Metadata = {
@@ -64,8 +64,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased dark">
-      <body className="min-h-full bg-[#0B0B0D] font-sans text-[#F4F4F5] selection:bg-white/20 selection:text-white">
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full bg-[#F7F6F2] font-sans text-[#141413] selection:bg-[#141413]/15 selection:text-[#141413]">
         {children}
       </body>
     </html>

@@ -162,7 +162,7 @@ export default function LocationModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15, ease: "easeOut" }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/75 backdrop-blur-md"
+          className="fixed inset-0 bg-black/45 backdrop-blur-xs"
         />
 
         {/* Modal Dialog */}
@@ -171,19 +171,19 @@ export default function LocationModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.97, y: 8 }}
           transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#141417] p-5 sm:p-6 shadow-2xl z-10 text-white"
+          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-black/10 bg-white p-5 sm:p-6 shadow-2xl z-10 text-[#141413]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+          <div className="flex items-center justify-between pb-4 border-b border-black/[0.08]">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F7F6F2] text-[#141413] border border-black/[0.08]">
                 <MapPin size={16} />
               </div>
               <div>
-                <h3 className="text-sm font-semibold tracking-tight text-white">
+                <h3 className="text-sm font-semibold tracking-tight text-[#141413]">
                   Weather Location
                 </h3>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-zinc-500">
                   {location
                     ? `Current: ${location.city}${
                         location.country ? `, ${location.country}` : ""
@@ -195,7 +195,7 @@ export default function LocationModal({
 
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-white transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F7F6F2] border border-black/[0.08] text-zinc-500 hover:text-[#141413] transition-colors"
               aria-label="Close dialog"
             >
               <X size={15} />
@@ -203,16 +203,16 @@ export default function LocationModal({
           </div>
 
           {/* Auto-Detect Action Row */}
-          <div className="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 rounded-2xl bg-zinc-900/60 p-3 border border-white/[0.06]">
+          <div className="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 rounded-xl bg-[#F7F6F2] p-3 border border-black/[0.07]">
             <button
               onClick={handleAutoDetect}
               disabled={isDetecting}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 px-3.5 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/25 active:scale-[0.98] transition-all disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#141413] px-3.5 py-2 text-xs font-semibold text-white hover:bg-zinc-800 active:scale-[0.98] transition-all disabled:opacity-50"
             >
               {isDetecting ? (
-                <Loader2 size={14} className="animate-spin text-cyan-400" />
+                <Loader2 size={14} className="animate-spin text-white" />
               ) : (
-                <Crosshair size={14} className="text-cyan-400" />
+                <Crosshair size={14} className="text-white" />
               )}
               <span>{isDetecting ? "Detecting GPS & IP..." : "Auto-Detect My Location"}</span>
             </button>
@@ -220,7 +220,7 @@ export default function LocationModal({
             {location && !location.isAuto && (
               <button
                 onClick={handleResetToAuto}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/10 active:scale-[0.98] transition-all"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white border border-black/10 px-3 py-2 text-xs font-medium text-zinc-700 hover:text-[#141413] hover:bg-[#EFECE6] active:scale-[0.98] transition-all"
               >
                 <RotateCcw size={13} />
                 <span>Reset to Auto</span>
@@ -229,15 +229,15 @@ export default function LocationModal({
           </div>
 
           {detectStatus && (
-            <p className="mt-2 text-[11px] text-cyan-300 font-medium px-1">
+            <p className="mt-2 text-[11px] text-sky-700 font-medium px-1">
               {detectStatus}
             </p>
           )}
 
-          {/* Search Input (16px to prevent iOS Safari auto-zoom) */}
+          {/* Search Input (16px on mobile to prevent iOS Safari auto-zoom) */}
           <div className="relative mt-4">
             <Search
-              size={16}
+              size={15}
               className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
             />
             <input
@@ -246,20 +246,19 @@ export default function LocationModal({
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
               placeholder="Search any city or country (e.g. London, Mumbai, Tokyo)..."
-              style={{ fontSize: "16px" }}
-              className="w-full rounded-2xl bg-zinc-900/80 border border-white/10 py-2.5 pl-10 pr-10 text-[16px] text-white placeholder:text-zinc-500 outline-none transition-all focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30"
+              className="w-full rounded-xl bg-[#F7F6F2] border border-black/10 py-2.5 pl-10 pr-10 text-[16px] sm:text-sm text-[#141413] placeholder:text-zinc-400 outline-none transition-colors focus:border-[#141413]/40 focus:bg-white"
             />
             {isSearching && (
               <Loader2
                 size={14}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 animate-spin text-zinc-400"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 animate-spin text-zinc-500"
               />
             )}
             {query && !isSearching && (
               <button
                 type="button"
                 onClick={() => handleQueryChange("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-[#141413]"
               >
                 <X size={14} />
               </button>
@@ -268,7 +267,7 @@ export default function LocationModal({
 
           {/* Search Autocomplete Results */}
           {results.length > 0 && (
-            <div className="mt-3 max-h-48 overflow-y-auto space-y-1 rounded-2xl border border-white/10 bg-zinc-900/90 p-1.5 no-scrollbar">
+            <div className="mt-3 max-h-48 overflow-y-auto space-y-1 rounded-xl border border-black/10 bg-[#F7F6F2] p-1.5 no-scrollbar">
               {results.map((item) => (
                 <button
                   key={`${item.id}-${item.latitude}`}
@@ -280,15 +279,15 @@ export default function LocationModal({
                       lon: item.longitude,
                     })
                   }
-                  className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs text-zinc-200 hover:bg-white/10 hover:text-white transition-colors group"
+                  className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-zinc-700 hover:bg-white hover:text-[#141413] transition-colors group"
                 >
                   <div className="min-w-0 flex-1">
-                    <span className="font-semibold text-white">{item.name}</span>
-                    <span className="ml-1.5 text-zinc-400">
+                    <span className="font-semibold text-[#141413]">{item.name}</span>
+                    <span className="ml-1.5 text-zinc-500">
                       {[item.admin1, item.country].filter(Boolean).join(", ")}
                     </span>
                   </div>
-                  <span className="text-[10px] text-zinc-500 group-hover:text-cyan-400 font-mono">
+                  <span className="text-[10px] text-zinc-400 group-hover:text-[#141413] font-mono">
                     Select →
                   </span>
                 </button>
@@ -298,7 +297,7 @@ export default function LocationModal({
 
           {/* Popular Cities Chips */}
           <div className="mt-5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
               Popular Hubs
             </span>
             <div className="mt-2 flex flex-wrap gap-1.5 max-h-32 overflow-y-auto no-scrollbar">
@@ -309,14 +308,14 @@ export default function LocationModal({
                   <button
                     key={c.name}
                     onClick={() => handleSelectCity(c)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium border transition-all ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium border transition-colors ${
                       isSelected
-                        ? "bg-cyan-500/20 border-cyan-500/40 text-cyan-300 shadow-sm"
-                        : "bg-white/[0.04] border-white/[0.08] text-zinc-300 hover:bg-white/[0.08] hover:text-white"
+                        ? "bg-[#141413] border-[#141413] text-white"
+                        : "bg-[#F7F6F2] border-black/[0.08] text-zinc-700 hover:bg-[#EFECE6] hover:text-[#141413]"
                     }`}
                   >
                     <span>{c.name}</span>
-                    {isSelected && <Check size={11} className="text-cyan-400" />}
+                    {isSelected && <Check size={11} className="text-white" />}
                   </button>
                 );
               })}

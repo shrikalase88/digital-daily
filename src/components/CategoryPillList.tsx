@@ -22,10 +22,10 @@ export default function CategoryPillList({
             role="tab"
             aria-selected={isActive}
             onClick={() => onCategoryChange?.(cat)}
-            className={`relative px-3 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+            className={`relative px-3 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413]/30 ${
               isActive
-                ? "text-white"
-                : "text-zinc-400 hover:text-zinc-200"
+                ? "text-[#141413] font-semibold"
+                : "text-zinc-600 hover:text-[#141413]"
             }`}
           >
             <span>{theme.shortLabel}</span>

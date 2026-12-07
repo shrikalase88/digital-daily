@@ -9,22 +9,22 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-[#0B0B0D] text-zinc-100">
+    <main className="min-h-screen bg-[#F7F6F2] text-[#141413]">
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
+          className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-600 transition-colors hover:text-[#141413]"
         >
           <span>←</span>
           <span>Back to Home</span>
         </Link>
 
-        <div className="ios-glass rounded-3xl p-8 sm:p-10 space-y-8 border border-white/10">
+        <div className="editorial-surface rounded-2xl p-8 sm:p-10 space-y-8">
           <div className="space-y-2">
-            <h1 className="text-3xl font-bold tracking-tight text-white">
+            <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold tracking-tight text-[#141413]">
               Get in Touch
             </h1>
-            <p className="text-sm text-zinc-400 max-w-md">
+            <p className="text-sm text-zinc-600 max-w-md">
               Have questions about our aggregation platform, feature suggestions,
               or need an RSS endpoint updated? Drop a line below.
             </p>
@@ -33,40 +33,40 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a
               href="mailto:shrikalase88@gmail.com"
-              className="flex items-center gap-4 p-4 border border-white/[0.08] rounded-2xl bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04] transition-all group"
+              className="flex items-center gap-4 p-4 border border-black/[0.08] rounded-xl bg-[#F7F6F2] hover:border-black/20 hover:bg-[#EFECE6] transition-colors group"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 border border-sky-500/25 text-sky-300">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white border border-black/[0.08] text-sky-700">
                 <Mail className="h-5 w-5" />
               </div>
               <div className="min-w-0">
                 <p className="text-[10px] text-zinc-500 font-mono uppercase tracking-wider">
                   Primary Email
                 </p>
-                <p className="text-sm text-zinc-200 font-semibold group-hover:text-white transition-colors truncate">
+                <p className="text-sm text-[#141413] font-semibold truncate">
                   shrikalase88@gmail.com
                 </p>
               </div>
             </a>
 
-            <div className="flex items-center gap-4 p-4 border border-white/[0.08] rounded-2xl bg-white/[0.02]">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
+            <div className="flex items-center gap-4 p-4 border border-black/[0.08] rounded-xl bg-[#F7F6F2]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white border border-black/[0.08] text-emerald-700">
                 <Globe className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-[10px] text-zinc-500 font-mono uppercase tracking-wider">
                   Platform Owner
                 </p>
-                <p className="text-sm text-zinc-200 font-semibold">
+                <p className="text-sm text-[#141413] font-semibold">
                   Shrikant Kalase
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex gap-4 items-start rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
-            <ShieldCheck className="h-5 w-5 shrink-0 mt-0.5 text-zinc-300" />
-            <div className="text-xs text-zinc-400 leading-relaxed">
-              <span className="mb-0.5 block font-semibold text-zinc-200">
+          <div className="flex gap-4 items-start rounded-xl border border-black/[0.08] bg-[#F7F6F2] p-4">
+            <ShieldCheck className="h-5 w-5 shrink-0 mt-0.5 text-zinc-700" />
+            <div className="text-xs text-zinc-600 leading-relaxed">
+              <span className="mb-0.5 block font-semibold text-[#141413]">
                 RSS Aggregator Transparency
               </span>
               Digital Daily acts solely as an indexing platform. We do not modify

@@ -38,7 +38,7 @@ export default function Navbar({
     : "";
 
   return (
-    <header className="sticky top-0 z-50 editorial-header-blur border-b border-white/[0.08]">
+    <header className="sticky top-0 z-50 editorial-header-blur border-b border-black/[0.08]">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="flex h-14 items-center justify-between gap-4">
           {/* Masthead Brand */}
@@ -47,7 +47,7 @@ export default function Navbar({
             onClick={() => onCategoryChange?.(null)}
             className="flex flex-shrink-0 items-baseline gap-2.5 group"
           >
-            <span className="font-[family-name:var(--font-editorial)] text-xl sm:text-[22px] font-bold tracking-tight text-white">
+            <span className="font-[family-name:var(--font-editorial)] text-xl sm:text-[22px] font-bold tracking-tight text-[#141413]">
               Digital Daily
             </span>
             {todayLabel && (
@@ -67,15 +67,15 @@ export default function Navbar({
               role="tab"
               aria-selected={activeCategory === null}
               onClick={() => onCategoryChange?.(null)}
-              className={`relative px-3 py-1.5 text-[13px] font-medium transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+              className={`relative px-3 py-1.5 text-[13px] font-medium transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413]/30 ${
                 !activeCategory
-                  ? "text-white"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "text-[#141413] font-semibold"
+                  : "text-zinc-600 hover:text-[#141413]"
               }`}
             >
               <span>Top Stories</span>
               {!activeCategory && (
-                <span className="absolute inset-x-3 -bottom-[11px] h-[2px] bg-white" />
+                <span className="absolute inset-x-3 -bottom-[11px] h-[2px] bg-[#141413]" />
               )}
             </button>
             <CategoryPillList
@@ -95,7 +95,7 @@ export default function Navbar({
             {onOpenStories && (
               <button
                 onClick={onOpenStories}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] hover:text-white transition-colors active:scale-[0.98]"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-[#EFECE6] transition-colors active:scale-[0.98]"
               >
                 <Play size={11} className="fill-current" />
                 <span>Briefing</span>
@@ -104,13 +104,13 @@ export default function Navbar({
 
             <Link
               href="/bookmarks"
-              className="relative flex h-8 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 text-xs font-medium text-zinc-300 hover:bg-white/[0.08] hover:text-white transition-colors"
+              className="relative flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white px-2.5 text-xs font-medium text-zinc-700 hover:bg-[#EFECE6] hover:text-[#141413] transition-colors"
               aria-label="Saved bookmarks"
             >
               <Bookmark size={14} />
               <span className="hidden sm:inline">Saved</span>
               {mounted && bookmarks.length > 0 && (
-                <span className="rounded bg-white/15 px-1.5 py-0.2 font-mono text-[10px] font-semibold text-white tabular-nums">
+                <span className="rounded bg-[#141413] px-1.5 py-0.2 font-mono text-[10px] font-semibold text-white tabular-nums">
                   {bookmarks.length}
                 </span>
               )}
@@ -120,7 +120,7 @@ export default function Navbar({
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((o) => !o)}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-zinc-300 hover:text-white lg:hidden"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.1] bg-white text-zinc-700 hover:text-[#141413] lg:hidden"
             >
               {menuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
@@ -136,7 +136,7 @@ export default function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-            className="border-t border-white/[0.08] bg-[#141417] px-4 py-3 lg:hidden"
+            className="border-t border-black/[0.08] bg-white px-4 py-3 lg:hidden shadow-md"
           >
             <div className="space-y-1">
               <button
@@ -146,8 +146,8 @@ export default function Navbar({
                 }}
                 className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
                   !activeCategory
-                    ? "bg-white/10 text-white"
-                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
+                    ? "bg-[#EFECE6] text-[#141413] font-semibold"
+                    : "text-zinc-600 hover:bg-[#F7F6F2] hover:text-[#141413]"
                 }`}
               >
                 <span>Top Stories</span>
@@ -164,12 +164,12 @@ export default function Navbar({
                     }}
                     className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-white/10 text-white"
-                        : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
+                        ? "bg-[#EFECE6] text-[#141413] font-semibold"
+                        : "text-zinc-600 hover:bg-[#F7F6F2] hover:text-[#141413]"
                     }`}
                   >
                     <span>{cat}</span>
-                    <span className={`text-[11px] ${theme.accentText}`}>
+                    <span className={`text-[11px] font-semibold ${theme.accentText}`}>
                       {theme.shortLabel}
                     </span>
                   </button>

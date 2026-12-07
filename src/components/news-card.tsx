@@ -49,7 +49,7 @@ export default function NewsCard({
   /* ── 1. Compact Wire List Mode ── */
   if (viewMode === "compact") {
     return (
-      <article className="group relative flex items-center justify-between gap-4 border-b border-white/[0.06] py-3.5 px-2 transition-colors hover:bg-white/[0.02] rounded-lg">
+      <article className="group relative flex items-center justify-between gap-4 border-b border-black/[0.07] py-3.5 px-2 transition-colors hover:bg-white/80 rounded-lg">
         <a
           href={article.url}
           target="_blank"
@@ -59,14 +59,14 @@ export default function NewsCard({
         />
 
         <div className="flex-1 min-w-0 z-10 pointer-events-none">
-          <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 mb-1">
-            <span className="font-medium text-zinc-300 truncate">{article.source}</span>
-            <span className="text-zinc-600">·</span>
+          <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 mb-1">
+            <span className="font-medium text-zinc-700 truncate">{article.source}</span>
+            <span className="text-zinc-300">·</span>
             <span className="font-mono text-zinc-500 shrink-0">
               {mounted ? timeAgo(article.publishedAt) : "now"}
             </span>
           </div>
-          <h3 className="text-sm font-medium text-zinc-100 leading-snug line-clamp-2 group-hover:text-white transition-colors">
+          <h3 className="text-sm font-medium text-[#141413] leading-snug line-clamp-2 group-hover:text-black transition-colors">
             {article.title}
           </h3>
         </div>
@@ -80,8 +80,8 @@ export default function NewsCard({
             }}
             className={`p-1.5 rounded-md transition-colors ${
               isBookmarked
-                ? "text-amber-400"
-                : "text-zinc-500 hover:text-zinc-200"
+                ? "text-amber-600"
+                : "text-zinc-400 hover:text-[#141413]"
             }`}
             aria-label={isBookmarked ? "Remove bookmark" : "Bookmark article"}
           >
@@ -106,7 +106,7 @@ export default function NewsCard({
 
         {showImage ? (
           <>
-            {!imgLoaded && <div className="absolute inset-0 bg-zinc-900 animate-pulse" />}
+            {!imgLoaded && <div className="absolute inset-0 bg-[#EFECE6] animate-pulse" />}
             <Image
               src={article.imageUrl!}
               alt={article.title}
@@ -122,15 +122,15 @@ export default function NewsCard({
             />
           </>
         ) : (
-          <div className="absolute inset-0 bg-[#18181C]" />
+          <div className="absolute inset-0 bg-[#1F2421]" />
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 z-10" />
 
         <div className="relative z-20 p-3.5 flex items-center justify-end gap-1.5">
           <button
             onClick={handleShare}
-            className="p-1.5 rounded-lg bg-black/50 backdrop-blur-sm border border-white/10 text-zinc-300 hover:text-white transition-colors"
+            className="p-1.5 rounded-lg bg-black/50 backdrop-blur-sm border border-white/15 text-zinc-200 hover:text-white transition-colors"
             aria-label="Share"
           >
             {copied ? <Check size={13} className="text-emerald-400" /> : <Share2 size={13} />}
@@ -143,8 +143,8 @@ export default function NewsCard({
             }}
             className={`p-1.5 rounded-lg backdrop-blur-sm border transition-colors ${
               isBookmarked
-                ? "bg-amber-500/20 border-amber-500/40 text-amber-300"
-                : "bg-black/50 border-white/10 text-zinc-300 hover:text-white"
+                ? "bg-amber-500/25 border-amber-400/50 text-amber-300"
+                : "bg-black/50 border-white/15 text-zinc-200 hover:text-white"
             }`}
             aria-label="Bookmark"
           >
@@ -153,7 +153,7 @@ export default function NewsCard({
         </div>
 
         <div className="relative z-20 mt-auto p-4 sm:p-5 space-y-1.5 pointer-events-none">
-          <span className="text-[11px] text-zinc-400 block font-medium">
+          <span className="text-[11px] text-zinc-300 block font-medium">
             {article.source} · {mounted ? timeAgo(article.publishedAt) : "now"}
           </span>
           <h3 className="text-sm sm:text-base font-semibold text-white leading-snug line-clamp-3">
@@ -176,9 +176,9 @@ export default function NewsCard({
       />
 
       {showImage && (
-        <div className="relative w-full bg-zinc-900 overflow-hidden shrink-0 z-10 pointer-events-none">
+        <div className="relative w-full bg-[#EFECE6] overflow-hidden shrink-0 z-10 pointer-events-none">
           <div className="relative aspect-[16/10] w-full">
-            {!imgLoaded && <div className="absolute inset-0 bg-zinc-900 animate-pulse" />}
+            {!imgLoaded && <div className="absolute inset-0 bg-[#EFECE6] animate-pulse" />}
             <Image
               src={article.imageUrl!}
               alt={article.title}
@@ -198,7 +198,7 @@ export default function NewsCard({
 
       <div className="relative p-4 flex flex-col flex-1 min-w-0 z-10 pointer-events-none">
         <h3
-          className={`font-semibold text-zinc-100 leading-snug tracking-tight group-hover:text-white transition-colors ${
+          className={`font-semibold text-[#141413] leading-snug tracking-tight group-hover:text-black transition-colors ${
             showImage ? "text-[15px] line-clamp-3" : "text-base line-clamp-3"
           }`}
         >
@@ -206,15 +206,15 @@ export default function NewsCard({
         </h3>
 
         {!showImage && article.description && (
-          <p className="mt-2 text-xs text-zinc-400 leading-relaxed line-clamp-2">
+          <p className="mt-2 text-xs text-zinc-600 leading-relaxed line-clamp-2">
             {article.description}
           </p>
         )}
 
         <div className="flex items-center justify-between pt-3 mt-auto">
-          <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 min-w-0">
-            <span className="font-medium truncate">{article.source}</span>
-            <span className="text-zinc-600">·</span>
+          <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 min-w-0">
+            <span className="font-medium text-zinc-700 truncate">{article.source}</span>
+            <span className="text-zinc-300">·</span>
             <span className="font-mono text-zinc-500 shrink-0">
               {mounted ? timeAgo(article.publishedAt) : "now"}
             </span>
@@ -223,10 +223,10 @@ export default function NewsCard({
           <div className="flex items-center gap-1 shrink-0 relative z-20 pointer-events-auto">
             <button
               onClick={handleShare}
-              className="p-1.5 text-zinc-500 hover:text-white transition-colors rounded-md sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
+              className="p-1.5 text-zinc-400 hover:text-[#141413] transition-colors rounded-md sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
               aria-label="Share story"
             >
-              {copied ? <Check size={13} className="text-emerald-400" /> : <Share2 size={13} />}
+              {copied ? <Check size={13} className="text-emerald-700" /> : <Share2 size={13} />}
             </button>
 
             <button
@@ -237,8 +237,8 @@ export default function NewsCard({
               }}
               className={`p-1.5 rounded-md transition-all ${
                 isBookmarked
-                  ? "text-amber-400 opacity-100"
-                  : "text-zinc-500 hover:text-white sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
+                  ? "text-amber-600 opacity-100"
+                  : "text-zinc-400 hover:text-[#141413] sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
               }`}
               aria-label={isBookmarked ? "Remove bookmark" : "Bookmark article"}
             >
