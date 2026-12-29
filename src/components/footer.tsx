@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/types";
 import { FEED_SOURCES, FEED_SOURCE_COUNT } from "@/lib/feeds";
+import { CATEGORY_SLUGS } from "@/lib/classify";
 
 export default function Footer() {
   return (
@@ -25,7 +26,7 @@ export default function Footer() {
               {CATEGORIES.map((cat) => (
                 <li key={cat}>
                   <Link
-                    href={`/?category=${encodeURIComponent(cat)}`}
+                    href={`/section/${CATEGORY_SLUGS[cat]}`}
                     className="text-xs text-zinc-600 transition-colors hover:text-[#141413]"
                   >
                     {cat}
@@ -56,6 +57,8 @@ export default function Footer() {
               {[
                 { label: "About & Editorial", href: "/about" },
                 { label: "Pricing / Pro Waitlist", href: "/pricing" },
+                { label: "Embed / B2B Widget", href: "/embed" },
+                { label: "Search", href: "/search" },
                 { label: "Privacy Policy", href: "/privacy" },
                 { label: "Terms of Service", href: "/terms" },
                 { label: "Contact", href: "/contact" },

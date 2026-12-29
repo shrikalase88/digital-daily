@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Bookmark, BookmarkCheck, Share2, Check } from "lucide-react";
 import type { Article } from "@/lib/types";
+import { accessLabel } from "@/lib/classify";
 import { timeAgo, formatAbsolute, useIsMounted } from "@/lib/utils";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import type { ViewMode } from "./view-mode-toggle";
@@ -34,10 +35,10 @@ export default function NewsCard({
       if (navigator.share) {
         await navigator.share({
           title: article.title,
-          url: article.url,
+          url: `${window.location.origin}/story/${article.id}`,
         });
       } else {
-        await navigator.clipboard.writeText(article.url);
+        await navigator.clipboard.writeText(`${window.location.origin}/story/${article.id}`);
         setCopied(true);
         setTimeout(() => setCopied(false), 1800);
       }
@@ -51,9 +52,7 @@ export default function NewsCard({
     return (
       <article className="group relative flex items-center justify-between gap-4 border-b border-black/[0.07] py-3.5 px-2 transition-colors hover:bg-white/80 rounded-lg">
         <a
-          href={article.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={`/story/${article.id}`}
           className="absolute inset-0 z-0"
           aria-label={article.title}
         />
@@ -97,9 +96,7 @@ export default function NewsCard({
     return (
       <article className="group relative flex flex-col aspect-[4/5] rounded-2xl overflow-hidden editorial-surface editorial-card">
         <a
-          href={article.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={`/story/${article.id}`}
           className="absolute inset-0 z-0"
           aria-label={article.title}
         />
@@ -168,9 +165,7 @@ export default function NewsCard({
   return (
     <article className="editorial-surface editorial-card group relative flex flex-col w-full rounded-2xl overflow-hidden">
       <a
-        href={article.url}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={`/story/${article.id}`}
         className="absolute inset-0 z-0"
         aria-label={article.title}
       />
@@ -220,6 +215,7 @@ export default function NewsCard({
             </span>
           </div>
 
+          <span className="text-[10px] text-zinc-500 shrink-0">{accessLabel(article.source)}</span>
           <div className="flex items-center gap-1 shrink-0 relative z-20 pointer-events-auto">
             <button
               onClick={handleShare}

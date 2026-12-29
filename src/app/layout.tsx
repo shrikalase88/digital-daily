@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import PwaRegister from "@/components/pwa-register";
 
-const siteUrl = "https://digital-daily.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://digital-daily.vercel.app";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -66,7 +67,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full bg-[#F7F6F2] font-sans text-[#141413] selection:bg-[#141413]/15 selection:text-[#141413]">
-        {children}
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+        <div id="main-content">{children}</div>
+        <PwaRegister />
       </body>
     </html>
   );

@@ -18,6 +18,8 @@ import { LiveSportsTicker } from "@/components/live-sports-ticker";
 import type { Article, Category, Region } from "@/lib/types";
 import { CATEGORIES, REGIONS } from "@/lib/types";
 import { handleError } from "@/lib/utils";
+import ForYou from "@/components/for-you";
+import SponsorSlot from "@/components/sponsor-slot";
 
 const FEATURED_COUNT = 4;
 
@@ -78,6 +80,14 @@ export default function HomeClient({
     }
   };
 
+  useEffect(() => {
+    const p = new URLSearchParams();
+    if (activeCategory) p.set("category", activeCategory);
+    if (activeRegion !== "All") p.set("edition", activeRegion);
+    if (searchQuery.trim()) p.set("q", searchQuery.trim());
+    const qs = p.toString();
+    window.history.replaceState(null, "", qs ? `/?${qs}` : "/");
+  }, [activeCategory, activeRegion, searchQuery]);
   const handleRegionChange = (region: Region | "All") => {
     setActiveRegion(region);
     try {
@@ -142,8 +152,18 @@ export default function HomeClient({
     });
   }, []);
 
+  const [archive, setArchive] = useState<Article[]>([]);
+  useEffect(() => {
+    try {
+      const prev: Article[] = JSON.parse(localStorage.getItem("digital-daily-archive") || "[]");
+      const byId = new Map([...prev, ...articles].map((a) => [a.id, a]));
+      const merged = Array.from(byId.values()).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,500);
+      localStorage.setItem("digital-daily-archive", JSON.stringify(merged));
+      setArchive(merged);
+    } catch { /* ignore */ }
+  }, [articles]);
   const searchFiltered = useMemo(() => {
-    let result = articles;
+    let result = searchQuery.trim() ? Array.from(new Map([...articles, ...archive].map(a=>[a.id,a])).values()) : articles;
     if (disabledSources.length > 0) {
       result = result.filter((a) => !disabledSources.includes(a.source));
     }
@@ -160,7 +180,7 @@ export default function HomeClient({
       );
     }
     return result;
-  }, [articles, searchQuery, disabledSources, activeRegion]);
+  }, [articles, archive, searchQuery, disabledSources, activeRegion]);
 
   const filtered = useMemo(() => {
     const base = !activeCategory ? searchFiltered : searchFiltered.filter((a) => a.category === activeCategory);
@@ -311,8 +331,9 @@ export default function HomeClient({
             <a href="/pricing" className="shrink-0 rounded-lg bg-[#141413] px-3.5 py-2 text-xs font-medium text-white">Join Pro waitlist</a>
           </section>
         )}
+        {!loading && !activeCategory && !searchQuery.trim() && <><ForYou articles={searchFiltered} /><SponsorSlot /></>}
         {!loading && searchQuery.trim() && (
-          <p className="mb-4 text-xs text-zinc-600">{searchFiltered.length} result{searchFiltered.length === 1 ? "" : "s"} for “{searchQuery.trim()}” in the current feed{activeRegion !== "All" ? ` (${REGION_LABELS[activeRegion]} edition)` : ""}.</p>
+          <p className="mb-4 text-xs text-zinc-600">{searchFiltered.length} result{searchFiltered.length === 1 ? "" : "s"} for “{searchQuery.trim()}” in today&apos;s feed + your on-device archive{activeRegion !== "All" ? ` (${REGION_LABELS[activeRegion]} edition)` : ""}.</p>
         )}
         {!loading && searchQuery.trim() && searchFiltered.length === 0 && (
           <div className="editorial-surface rounded-2xl p-10 text-center mb-8">

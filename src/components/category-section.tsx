@@ -3,6 +3,8 @@ import type { Article, Category } from "@/lib/types";
 import { getCategoryTheme } from "@/lib/themes";
 import type { ViewMode } from "./view-mode-toggle";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { CATEGORY_SLUGS } from "@/lib/classify";
 
 export default function CategorySection({
   category,
@@ -36,16 +38,17 @@ export default function CategorySection({
           </h2>
         </div>
 
-        <button
+        <Link
+          href={`/section/${CATEGORY_SLUGS[category]}`}
           onClick={() => onCategoryChange?.(category)}
           className="group inline-flex items-center gap-1 text-xs font-medium text-zinc-600 hover:text-[#141413] transition-colors"
         >
-          <span>See all</span>
+          <span>See all ({articles.length})</span>
           <ArrowRight
             size={12}
             className="transition-transform group-hover:translate-x-0.5"
           />
-        </button>
+        </Link>
       </div>
 
       {displayArticles.length === 0 ? (

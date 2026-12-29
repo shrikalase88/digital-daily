@@ -10,7 +10,12 @@ interface StockData {
   change: number;
   changePercent: number;
   lastUpdated: string;
+  series?: number[];
+  unit?: string;
 }
+const INSTRUMENTS: [string,string,string][] = [
+ ["USDINR=X","USD / INR","₹"],["EURINR=X","EUR / INR","₹"],["GC=F","Gold (COMEX)","$"],["CL=F","Crude WTI","$"],["BTC-USD","Bitcoin","$"],["ETH-USD","Ethereum","$"],
+];
 
 async function fetchYahooIndex(symbolCode: string, displayName: string): Promise<StockData | null> {
   return circuitBreakers.yahooFinance.execute(async () => {
@@ -40,12 +45,14 @@ async function fetchYahooIndex(symbolCode: string, displayName: string): Promise
     const change = currentPrice - previousClose;
     const changePercent = previousClose > 0 ? (change / previousClose) * 100 : 0;
 
+    const closes: number[] = (data.chart?.result?.[0]?.indicators?.quote?.[0]?.close || []).filter((v: unknown) => typeof v === "number");
     return {
       symbol: displayName,
       price: Math.round(currentPrice * 100) / 100,
       change: Math.round(change * 100) / 100,
       changePercent: Math.round(changePercent * 100) / 100,
-      lastUpdated: new Date().toISOString(),
+      lastUpdated: meta.regularMarketTime ? new Date(meta.regularMarketTime * 1000).toISOString() : new Date().toISOString(),
+      series: closes.slice(-24),
     };
   });
 }
@@ -107,10 +114,12 @@ export async function GET(request: NextRequest) {
     }
 
     // Fetch fresh data with circuit breaker protection
-    const [bse, nse] = await Promise.allSettled([
+    const [bse, nse, ...extra] = await Promise.allSettled([
       fetchBSESensex(),
       fetchNSENifty(),
+      ...INSTRUMENTS.map(([code,name]) => fetchYahooIndex(code,name)),
     ]);
+    const instruments = extra.flatMap((r,i)=> r.status==="fulfilled"&&r.value ? [{...r.value, unit: INSTRUMENTS[i][2]}] : []);
 
     // Handle circuit breaker open state
     const bseData = bse.status === "fulfilled" ? bse.value : null;
@@ -176,6 +185,9 @@ export async function GET(request: NextRequest) {
       },
       marketStatus,
       marketStatusLabel,
+      instruments,
+      source: "Yahoo Finance",
+      disclaimer: "Delayed/reference data, not for trading. Gold/crude are global futures, not Indian retail prices.",
     };
 
     // Update cache

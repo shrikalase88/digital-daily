@@ -27,7 +27,7 @@ export default function PricingPage() {
           <p className="text-xs text-zinc-600 mb-4">Early-access pricing will be confirmed at launch. Joining costs nothing and takes no card.</p>
           <WaitlistForm />
         </section>
-        <p className="mt-6 text-xs text-zinc-500">Note: paid launch is subject to publisher content-licence/rights review. Current Terms describe a non-commercial service; they will be updated before any charge.</p>
+        <p className="mt-6 text-xs text-zinc-500">Commercial-ready draft: follow/alerts/audio/ad-free preview work on this device today; cross-device sync uses a manual sync code until accounts launch. Paid launch remains subject to publisher rights review, payment/refund/GST terms and a configured email provider — no charge until then. B2B embed pilot: see /embed.</p>
       </div>
     </main>
   );

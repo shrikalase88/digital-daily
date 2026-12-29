@@ -32,7 +32,7 @@ export async function fetchWeatherFromCoordinates(
   isAuto = false
 ): Promise<WeatherData | null> {
   try {
-    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`;
+    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,weather_code&daily=temperature_2m_min,temperature_2m_max,weather_code,sunrise&forecast_days=3&timezone=auto`;
     const weatherRes = await fetch(weatherUrl, {
       headers: { "User-Agent": "DigitalDaily/1.0" },
       signal: AbortSignal.timeout(5000),
@@ -80,11 +80,21 @@ export async function fetchWeatherFromCoordinates(
       }
     }
 
+    let aqi: number | null = null;
+    try {
+      const aq = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi`, { signal: AbortSignal.timeout(3000), next:{revalidate:900} });
+      if (aq.ok) { const j = await aq.json(); aqi = typeof j.current?.us_aqi === "number" ? Math.round(j.current.us_aqi) : null; }
+    } catch { /* AQI optional */ }
+    const nowIdx = Math.max(0, (weatherData.hourly?.time || []).findIndex((t: string) => Date.parse(t) >= Date.now() - 3600000));
+    const hourly = (weatherData.hourly?.time || []).slice(nowIdx, nowIdx + 8).map((t: string, i: number) => ({ time: t, temperature: Math.round(weatherData.hourly.temperature_2m[nowIdx+i] ?? 0), condition: getWeatherCondition(weatherData.hourly.weather_code[nowIdx+i] ?? 0), icon: getWeatherIcon(weatherData.hourly.weather_code[nowIdx+i] ?? 0) }));
+    const daily = (weatherData.daily?.time || []).map((d: string, i: number) => ({ date: d, min: Math.round(weatherData.daily.temperature_2m_min[i] ?? 0), max: Math.round(weatherData.daily.temperature_2m_max[i] ?? 0), condition: getWeatherCondition(weatherData.daily.weather_code[i] ?? 0), icon: getWeatherIcon(weatherData.daily.weather_code[i] ?? 0), sunrise: weatherData.daily.sunrise?.[i] }));
+    const isDay = weatherData.current?.is_day !== 0;
     return {
+      hourly, daily, aqi, asOf: weatherData.current?.time,
       temperature: Math.round(weatherData.current?.temperature_2m ?? 0),
       feelsLike: Math.round(weatherData.current?.apparent_temperature ?? 0),
       condition,
-      icon,
+      icon: !isDay && code===0 ? "🌙" : icon,
       humidity: weatherData.current?.relative_humidity_2m ?? 0,
       windSpeed: Math.round(weatherData.current?.wind_speed_10m ?? 0),
       city: resolvedCity || "Current Location",

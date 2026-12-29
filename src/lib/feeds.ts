@@ -1,5 +1,6 @@
 import Parser from "rss-parser";
 import type { Article, Category, Region } from "./types";
+import { classifyArticle } from "./classify";
 
 interface FeedConfig {
   url: string;
@@ -354,15 +355,16 @@ async function fetchFeedWithRetry(config: FeedConfig, attempt = 1): Promise<Arti
       const rawDescription = item.contentSnippet || item.summary || item.description || "";
       const url = item.link || "";
 
+      const description = cleanHtml(rawDescription).slice(0, 300);
       return {
         id: makeArticleId(title, url),
         title,
-        description: cleanHtml(rawDescription).slice(0, 300),
+        description,
         url,
         source: config.source,
         imageUrl: extractUniversalImage(item),
         publishedAt: item.isoDate || item.pubDate || fallbackIso,
-        category: config.category,
+        category: classifyArticle({ title, description, category: config.category }),
         region: config.region,
       };
     });

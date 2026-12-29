@@ -21,6 +21,7 @@ import type { Article, Category } from "@/lib/types";
 import { getCategoryTheme } from "@/lib/themes";
 import { timeAgo, estimateReadTime } from "@/lib/utils";
 import { useBookmarks } from "@/hooks/use-bookmarks";
+import { whyItMatters, accessLabel } from "@/lib/classify";
 
 interface StoryViewerModalProps {
   isOpen: boolean;
@@ -338,6 +339,8 @@ function StoryViewerContent({
                   {currentArticle.description}
                 </p>
               )}
+              <p className="text-xs leading-relaxed text-zinc-700"><strong>Why it matters:</strong> {whyItMatters(currentArticle)}</p>
+              <p className="text-[11px] text-zinc-500">{accessLabel(currentArticle.source)} · Summary from publisher feed</p>
             </div>
 
             {/* Bottom Actions and Keyboard hints on desktop */}
