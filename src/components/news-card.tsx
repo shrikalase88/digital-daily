@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Bookmark, BookmarkCheck, Share2, Check } from "lucide-react";
 import type { Article } from "@/lib/types";
-import { timeAgo, useIsMounted } from "@/lib/utils";
+import { timeAgo, formatAbsolute, useIsMounted } from "@/lib/utils";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import type { ViewMode } from "./view-mode-toggle";
 
@@ -63,7 +63,7 @@ export default function NewsCard({
             <span className="font-medium text-zinc-700 truncate">{article.source}</span>
             <span className="text-zinc-300">·</span>
             <span className="font-mono text-zinc-500 shrink-0">
-              {mounted ? timeAgo(article.publishedAt) : "now"}
+              {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
             </span>
           </div>
           <h3 className="text-sm font-medium text-[#141413] leading-snug line-clamp-2 group-hover:text-black transition-colors">
@@ -122,7 +122,7 @@ export default function NewsCard({
             />
           </>
         ) : (
-          <div className="absolute inset-0 bg-[#1F2421]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#EFECE6] via-[#D8D2C4] to-[#B9AE97]" aria-hidden="true" />
         )}
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 z-10" />
@@ -154,7 +154,7 @@ export default function NewsCard({
 
         <div className="relative z-20 mt-auto p-4 sm:p-5 space-y-1.5 pointer-events-none">
           <span className="text-[11px] text-zinc-300 block font-medium">
-            {article.source} · {mounted ? timeAgo(article.publishedAt) : "now"}
+            {article.source} · {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
           </span>
           <h3 className="text-sm sm:text-base font-semibold text-white leading-snug line-clamp-3">
             {article.title}
@@ -216,7 +216,7 @@ export default function NewsCard({
             <span className="font-medium text-zinc-700 truncate">{article.source}</span>
             <span className="text-zinc-300">·</span>
             <span className="font-mono text-zinc-500 shrink-0">
-              {mounted ? timeAgo(article.publishedAt) : "now"}
+              {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
             </span>
           </div>
 

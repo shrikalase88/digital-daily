@@ -15,9 +15,8 @@ export default function CategorySection({
   onCategoryChange?: (cat: Category) => void;
   viewMode?: ViewMode;
 }) {
-  if (articles.length === 0) return null;
-
-  const displayArticles = articles.slice(0, 4);
+  const sorted = [...articles].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  const displayArticles = sorted.slice(0, 4);
   const theme = getCategoryTheme(category);
 
   const gridClass =
@@ -49,11 +48,15 @@ export default function CategorySection({
         </button>
       </div>
 
+      {displayArticles.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-black/10 bg-white/60 p-4 text-xs text-zinc-600">No {category} stories in this edition right now. Try All Editions for the full feed.</p>
+      ) : (
       <div className={gridClass}>
         {displayArticles.map((article, i) => (
           <NewsCard key={article.id + i} article={article} viewMode={viewMode} />
         ))}
       </div>
+      )}
     </section>
   );
 }

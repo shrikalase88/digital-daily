@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Article } from "@/lib/types";
-import { timeAgo, useIsMounted } from "@/lib/utils";
+import { timeAgo, formatAbsolute, useIsMounted } from "@/lib/utils";
 import { getCategoryTheme } from "@/lib/themes";
 
 export default function HeroSection({
@@ -57,7 +57,7 @@ export default function HeroSection({
                   </span>
                   <span className="text-zinc-300">·</span>
                   <span className="text-zinc-500 normal-case font-mono tracking-normal">
-                    {isMounted ? timeAgo(main.publishedAt) : "now"}
+                    {isMounted ? `${timeAgo(main.publishedAt)} · ${formatAbsolute(main.publishedAt)}` : "now"}
                   </span>
                 </div>
 
@@ -105,7 +105,7 @@ export default function HeroSection({
                     <span className="text-zinc-600 truncate">{article.source}</span>
                     <span className="text-zinc-300">·</span>
                     <span className="text-zinc-500 font-mono shrink-0">
-                      {isMounted ? timeAgo(article.publishedAt) : "now"}
+                      {isMounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
                     </span>
                   </div>
 

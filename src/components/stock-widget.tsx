@@ -66,7 +66,7 @@ export default function StockWidget() {
   }
 
   if (error || !stocks) {
-    return null;
+    return <div className="editorial-surface rounded-2xl p-5 text-xs text-zinc-600">Markets unavailable right now. Prices will reappear when the feed responds.</div>;
   }
 
   const isOpen = stocks.marketStatus === "open";
@@ -140,6 +140,7 @@ export default function StockWidget() {
           </div>
         )}
       </div>
+      <p className="mt-3 text-[10px] text-zinc-500">Source: Yahoo Finance (BSE/NSE indices) · As of {new Date(stocks.bse?.lastUpdated || stocks.nse?.lastUpdated || "").toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })} IST · Delayed/reference, not for trading.</p>
     </div>
   );
 }

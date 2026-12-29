@@ -37,7 +37,7 @@ export default function PulseDrawer({ isOpen, onClose }: PulseDrawerProps) {
             <div>
               <h3 className="text-sm font-semibold text-[#141413]">Live Pulse</h3>
               <p className="text-[11px] text-zinc-500">
-                Real-time markets, sports &amp; weather
+                Markets, sports &amp; weather — delayed/reference data, see as-of times
               </p>
             </div>
 

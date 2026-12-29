@@ -5,6 +5,9 @@ import {
   makeArticleId,
   normalizeImageUrl,
   dedupeAndMix,
+  canonicalUrlKey,
+  FEED_SOURCE_COUNT,
+  FEED_SOURCES,
 } from "../src/lib/feeds";
 import type { Article } from "../src/lib/types";
 
@@ -85,4 +88,7 @@ assert.equal(mixed[0].imageUrl !== null, true);
 assert.equal(mixed[1].imageUrl !== null, true);
 assert.equal(mixed[2].id, "3");
 
+assert.equal(canonicalUrlKey("https://www.Example.com/story/?utm_source=x&id=1"), canonicalUrlKey("https://example.com/story?id=1"));
+assert.equal(FEED_SOURCE_COUNT, FEED_SOURCES.length);
+assert.ok(FEED_SOURCE_COUNT >= 25);
 console.log("All feeds utility checks passed.");
