@@ -8,6 +8,8 @@ import { accessLabel } from "@/lib/classify";
 import { timeAgo, formatAbsolute, useIsMounted } from "@/lib/utils";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import type { ViewMode } from "./view-mode-toggle";
+import { motion, useReducedMotion } from "framer-motion";
+import { getCategoryTheme } from "@/lib/themes";
 
 interface NewsCardProps {
   article: Article;
@@ -20,7 +22,7 @@ export default function NewsCard({
   viewMode = "bento",
   priority = false,
 }: NewsCardProps) {
-  const mounted = useIsMounted();
+  const mounted = useIsMounted(); const reduce=useReducedMotion(); const theme=getCategoryTheme(article.category);
   const { bookmarks, toggleBookmark } = useBookmarks();
   const isBookmarked = bookmarks.includes(article.id);
   const [imgFailed, setImgFailed] = useState(false);
@@ -94,7 +96,7 @@ export default function NewsCard({
   /* ── 2. Visual Magazine Card Mode ── */
   if (viewMode === "visual") {
     return (
-      <article className="group relative flex flex-col aspect-[4/5] rounded-2xl overflow-hidden editorial-surface editorial-card">
+      <article className="group relative flex flex-col aspect-[4/5] rounded-[24px] shadow-xl overflow-hidden editorial-surface editorial-card">
         <a
           href={`/story/${article.id}`}
           className="absolute inset-0 z-0"
@@ -163,7 +165,7 @@ export default function NewsCard({
 
   /* ── 3. Default Editorial Grid Card ── */
   return (
-    <article className="editorial-surface editorial-card group relative flex flex-col w-full rounded-2xl overflow-hidden">
+    <motion.article initial={reduce?false:{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-40px"}} transition={{duration:.5,ease:[.22,1,.36,1]}} className="editorial-surface editorial-card group relative flex h-full w-full flex-col overflow-hidden rounded-[24px]">
       <a
         href={`/story/${article.id}`}
         className="absolute inset-0 z-0"
@@ -191,7 +193,7 @@ export default function NewsCard({
         </div>
       )}
 
-      <div className="relative p-4 flex flex-col flex-1 min-w-0 z-10 pointer-events-none">
+      <div className="relative p-4 flex flex-col flex-1 min-w-0 z-10 pointer-events-none"><span className={`mb-2 w-fit rounded-full bg-zinc-950/[0.05] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.14em] ${theme.accentText}`}>{theme.shortLabel}</span>
         <h3
           className={`font-semibold text-[#141413] leading-snug tracking-tight group-hover:text-black transition-colors ${
             showImage ? "text-[15px] line-clamp-3" : "text-base line-clamp-3"
@@ -243,6 +245,6 @@ export default function NewsCard({
           </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

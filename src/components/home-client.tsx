@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useTransition, useMemo, useCallback } from "react";
-import { Sparkles } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import Navbar from "@/components/navbar";
 import HeroSection from "@/components/hero-section";
 import CategorySection from "@/components/category-section";
@@ -48,7 +49,7 @@ export default function HomeClient({
   const [error, setError] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<Category | null>(initialCategory);
   const [activeRegion, setActiveRegion] = useState<Region | "All">("All");
-  const [, startTransition] = useTransition();
+  const [, startTransition] = useTransition(); const reduceMotion=useReducedMotion();
   const [lastUpdated, setLastUpdated] = useState<string | null>(initialUpdatedAt);
   const [searchQuery, setSearchQuery] = useState("");
   const [disabledSources, setDisabledSources] = useState<string[]>([]);
@@ -275,12 +276,12 @@ export default function HomeClient({
             id="main-search-bar"
           >
             {/* Editions (Clean Segmented Text Tabs) */}
-            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-black/[0.08] bg-white/70 p-1 backdrop-blur-xl">
               <button
                 onClick={() => handleRegionChange("All")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
+                className={`relative px-3.5 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 ${
                   activeRegion === "All"
-                    ? "bg-[#141413] text-white"
+                    ? "bg-zinc-950 text-white shadow-lg"
                     : "text-zinc-600 hover:text-[#141413] hover:bg-black/[0.04]"
                 }`}
               >
@@ -292,7 +293,7 @@ export default function HomeClient({
                   <button
                     key={region}
                     onClick={() => handleRegionChange(region)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
+                    className={`relative px-3.5 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 ${
                       isActive
                         ? "bg-[#141413] text-white"
                         : "text-zinc-600 hover:text-[#141413] hover:bg-black/[0.04]"
@@ -322,12 +323,12 @@ export default function HomeClient({
         )}
 
         {!loading && !activeCategory && !searchQuery.trim() && (
-          <section className="mb-4 rounded-2xl border border-black/[0.08] bg-white/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+          <section className="dd-rise relative mb-6 overflow-hidden rounded-[28px] bg-zinc-950 p-6 text-white shadow-2xl shadow-zinc-950/20 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
             <div>
-              <h1 className="font-[family-name:var(--font-editorial)] text-lg font-bold text-[#141413]">India + world, in a 5-minute daily briefing</h1>
-              <p className="text-xs text-zinc-600 mt-1">Curated headlines with source and publish time on every story. Free today — Pro waitlist for alerts, audio and cross-device saved stories.</p>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[.2em] text-cyan-300">Your smart briefing</p><h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold leading-tight">India + world, in a 5-minute daily briefing</h1>
+              <p className="text-sm text-zinc-300 mt-2 max-w-xl">Curated headlines with source and publish time on every story. Free today — Pro waitlist for alerts, audio and cross-device saved stories.</p>
             </div>
-            <a href="/pricing" className="shrink-0 rounded-lg bg-[#141413] px-3.5 py-2 text-xs font-medium text-white">Join Pro waitlist</a>
+            <a href="/pricing" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-zinc-950 transition hover:gap-2.5">Join Pro waitlist <ArrowRight size={14}/></a>
           </section>
         )}
                 {!loading && searchQuery.trim() && (
@@ -352,7 +353,7 @@ export default function HomeClient({
 
         {/* Active Category Page View */}
         {activeCategory && !loading && (
-          <div className="mb-8">
+          <motion.div key={activeCategory} initial={reduceMotion?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.45,ease:[.22,1,.36,1]}} className="mb-8">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-black/[0.08] pb-4">
               <div className="flex items-baseline gap-3">
                 <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
@@ -398,7 +399,7 @@ export default function HomeClient({
                 ))}
               </div>
             )}
-          </div>
+          </motion.div>
         )}
 
         {/* Loading Skeletons */}

@@ -10,6 +10,7 @@ import { getCategoryTheme } from "@/lib/themes";
 import { timeAgo, useIsMounted } from "@/lib/utils";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import CategoryPillList from "./CategoryPillList";
+import ThemeToggle from "./theme-toggle";
 
 interface NavbarProps {
   activeCategory?: Category | null;
@@ -47,9 +48,7 @@ export default function Navbar({
             onClick={() => onCategoryChange?.(null)}
             className="flex flex-shrink-0 items-baseline gap-2.5 group"
           >
-            <span className="font-[family-name:var(--font-editorial)] text-xl sm:text-[22px] font-bold tracking-tight text-[#141413]">
-              Digital Daily
-            </span>
+            <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-violet-700 via-fuchsia-600 to-cyan-600 font-[family-name:var(--font-editorial)] text-lg font-black text-white shadow-lg shadow-violet-600/25">D</span><span className="font-[family-name:var(--font-editorial)] text-xl sm:text-[22px] font-bold tracking-tight text-[#141413]">Digital <span className="dd-gradient-text">Daily</span></span>
             {todayLabel && (
               <span className="hidden sm:inline text-[11px] font-medium text-zinc-500">
                 {todayLabel}
@@ -75,7 +74,7 @@ export default function Navbar({
             >
               <span>Top Stories</span>
               {!activeCategory && (
-                <span className="absolute inset-x-3 -bottom-[11px] h-[2px] bg-[#141413]" />
+                <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-[11px] h-[3px] rounded-full bg-gradient-to-r from-violet-700 to-cyan-600" />
               )}
             </button>
             <CategoryPillList
@@ -86,6 +85,7 @@ export default function Navbar({
 
           {/* Right Utility Controls */}
           <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle />
             {lastUpdated && (
               <span className="hidden xl:inline text-[11px] font-mono text-zinc-500 tabular-nums">
                 Updated {mounted ? timeAgo(lastUpdated) : "now"}

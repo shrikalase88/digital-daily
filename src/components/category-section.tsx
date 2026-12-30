@@ -24,16 +24,14 @@ export default function CategorySection({
   const gridClass =
     viewMode === "compact"
       ? "news-compact-grid"
-      : viewMode === "visual"
-      ? "news-visual-grid"
-      : "news-grid";
+      : "dd-snap no-scrollbar -mx-4 px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-2 [&>*]:w-[82%] [&>*]:shrink-0 sm:[&>*]:w-auto";
 
   return (
-    <section className="border-t border-black/[0.08] pt-6 mb-10">
+    <section className="mb-12">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <span className={`h-4 w-1 rounded-full ${theme.accentBar}`} />
-          <h2 className="font-[family-name:var(--font-editorial)] text-xl font-bold tracking-tight text-[#141413]">
+          <span className={`h-7 w-1.5 rounded-full ${theme.accentBar}`} />
+          <h2 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
             {category}
           </h2>
         </div>
