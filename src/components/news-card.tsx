@@ -10,6 +10,7 @@ import { useBookmarks } from "@/hooks/use-bookmarks";
 import type { ViewMode } from "./view-mode-toggle";
 import { motion, useReducedMotion } from "framer-motion";
 import { getCategoryTheme } from "@/lib/themes";
+import ArticleThumbnail from "./article-thumbnail";
 
 interface NewsCardProps {
   article: Article;
@@ -72,6 +73,7 @@ export default function NewsCard({
           </h3>
         </div>
 
+        <ArticleThumbnail article={article} className="aspect-[4/3] w-[84px] rounded-lg min-[390px]:w-[96px]" sizes="96px" />
         <div className="flex items-center gap-1 shrink-0 z-20">
           <button
             onClick={(e) => {
@@ -79,7 +81,7 @@ export default function NewsCard({
               e.stopPropagation();
               toggleBookmark(article.id);
             }}
-            className={`p-1.5 rounded-md transition-colors ${
+            className={`grid h-11 w-11 place-items-center rounded-md transition-colors ${
               isBookmarked
                 ? "text-amber-600"
                 : "text-zinc-400 hover:text-[#1d1d1f]"
@@ -121,7 +123,7 @@ export default function NewsCard({
             />
           </>
         ) : (
-          <div className="absolute inset-0 bg-[#2c2c2e]" aria-hidden="true" />
+          <ArticleThumbnail article={article} label className="absolute inset-0 h-full w-full" sizes="(max-width:640px) 100vw, 33vw" />
         )}
 
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-black/55 [mask-image:linear-gradient(to_top,black,transparent)] z-10" />
@@ -172,38 +174,20 @@ export default function NewsCard({
         aria-label={article.title}
       />
 
-      {!showImage && <div className="relative aspect-[16/7] w-full shrink-0 bg-[#f5f5f7]" aria-hidden="true"><span className="absolute bottom-3 left-4 text-[10px] font-bold uppercase tracking-[.18em] text-zinc-500">{article.source}</span></div>}
-      {showImage && (
-        <div className="relative w-full bg-[#f5f5f7] overflow-hidden shrink-0 z-10 pointer-events-none">
-          <div className="relative aspect-[16/10] w-full">
-            {!imgLoaded && <div className="absolute inset-0 bg-[#f5f5f7] animate-pulse" />}
-            <Image
-              src={article.imageUrl!}
-              alt={article.title}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              priority={priority}
-              loading={priority ? "eager" : "lazy"}
-              className={`object-cover  ${
-                imgLoaded ? "opacity-100" : "opacity-0"
-              }`}
-              onLoad={() => setImgLoaded(true)}
-              onError={() => setImgFailed(true)}
-            />
-          </div>
-        </div>
-      )}
+      <span className="relative z-10 block shrink-0 pointer-events-none">
+        <ArticleThumbnail article={article} label priority={priority} className="aspect-[16/10] w-full" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 384px" />
+      </span>
 
       <div className="relative p-4 flex flex-col flex-1 min-w-0 z-10 pointer-events-none"><span className={`mb-2 text-[11px] font-semibold uppercase tracking-[.08em] ${theme.accentText}`}>{theme.shortLabel}</span>
         <h3
           className={`font-semibold text-[#1d1d1f] leading-snug tracking-tight group-hover:text-black transition-colors ${
-            showImage ? "text-[15px] line-clamp-3" : "text-base line-clamp-3"
+            "text-[15px] line-clamp-3"
           }`}
         >
           {article.title}
         </h3>
 
-        {!showImage && article.description && (
+        {article.description && (
           <p className="mt-2 text-xs text-zinc-600 leading-relaxed line-clamp-2">
             {article.description}
           </p>

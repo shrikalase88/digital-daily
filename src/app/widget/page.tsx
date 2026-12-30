@@ -1,4 +1,5 @@
 import { getNewsCached } from "@/lib/news-cache";
+import ArticleThumbnail from "@/components/article-thumbnail";
 export const dynamic="force-dynamic";
 const fmt=(iso:string)=>new Date(iso).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"});
 export default async function WidgetPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
@@ -11,7 +12,9 @@ export default async function WidgetPage({searchParams}:{searchParams:Promise<Re
   <h1 className="text-lg font-bold" style={{color:accent}}>{brand} briefing</h1>
   <p className="text-[11px] opacity-60">Updated {fmt(updatedAt)} IST · headlines link to publishers · source + publish time on every item</p>
   {top.length===0?<p className="mt-4 text-sm opacity-70">No stories available for this configuration right now.</p>:
-  <ol className="mt-3 space-y-3">{top.map(a=><li key={a.id} className="border-b border-black/10 pb-2">
-   <a href={a.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium leading-snug hover:underline">{a.title}</a>
-   <p className="text-[11px] opacity-60">{a.source} · {a.category} · {fmt(a.publishedAt)} IST</p></li>)}</ol>}
+  <ol className="mt-3 space-y-3">{top.map(a=><li key={a.id} className="border-b border-black/10 pb-3">
+   <a href={a.url} target="_blank" rel="noopener noreferrer" className="group flex gap-3">
+   <span className="min-w-0 flex-1"><span className="line-clamp-2 text-sm font-medium leading-snug group-hover:underline">{a.title}</span>
+   <span className="mt-1 block text-[11px] opacity-60">{a.source} · {a.category} · {fmt(a.publishedAt)} IST</span></span>
+   <ArticleThumbnail article={a} className="aspect-[4/3] w-[72px] rounded-lg" sizes="72px"/></a></li>)}</ol>}
   <p className="mt-3 text-[10px] opacity-60">Sponsored slot available · Powered by Digital Daily · Pilot subject to publisher rights</p></main>}
