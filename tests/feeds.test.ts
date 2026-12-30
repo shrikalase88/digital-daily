@@ -123,4 +123,8 @@ import { readFileSync } from "node:fs";
 const cfg=readFileSync(new URL("../next.config.ts",import.meta.url),"utf8");
 assert.ok(cfg.includes("EMBED_ALLOWED_ORIGINS")); assert.ok(cfg.includes('source: "/widget"'));
 assert.ok(cfg.includes("frame-src 'self'"));
+import { sourceInitials, thumbnailPalette } from "../src/lib/thumbnail";
+assert.equal(sourceInitials("BBC Sport"),"BS"); assert.equal(sourceInitials("Reuters"),"RE"); assert.equal(sourceInitials(""),"DD");
+const pal=thumbnailPalette({id:"x",title:"T",category:"Sports"}); assert.ok(pal[0].startsWith("#")&&pal[1].startsWith("#"));
+assert.deepEqual(pal,thumbnailPalette({id:"x",title:"T",category:"Sports"}));
 console.log("All feeds utility checks passed.");

@@ -30,9 +30,9 @@ export function SkeletonHero() {
         <div className="h-3 w-24 rounded dd-shimmer" />
         <div className="space-y-4">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="space-y-1.5 border-t border-black/[0.06] pt-3 first:border-0 first:pt-0">
-              <div className="h-2.5 w-1/3 rounded dd-shimmer" />
-              <div className="h-3.5 w-full rounded dd-shimmer" />
+            <div key={i} className="flex gap-3 border-t border-black/[0.06] pt-3 first:border-0 first:pt-0">
+              <div className="flex-1 space-y-1.5"><div className="h-2.5 w-1/3 rounded dd-shimmer" /><div className="h-3.5 w-full rounded dd-shimmer" /></div>
+              <div className="aspect-[4/3] w-[76px] shrink-0 rounded-lg dd-shimmer" />
             </div>
           ))}
         </div>
@@ -45,7 +45,7 @@ export function SkeletonGrid() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {[...Array(8)].map((_, i) => (
-        <SkeletonCard key={i} hasImage={i % 3 !== 0} />
+        <SkeletonCard key={i} hasImage />
       ))}
     </div>
   );

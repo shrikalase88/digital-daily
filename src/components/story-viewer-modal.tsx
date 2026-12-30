@@ -11,7 +11,6 @@ import {
   BookmarkCheck,
   ExternalLink,
   Share2,
-  Newspaper,
   Clock,
   Pause,
   Play,
@@ -22,6 +21,7 @@ import { getCategoryTheme } from "@/lib/themes";
 import { timeAgo, estimateReadTime } from "@/lib/utils";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import { whyItMatters, accessLabel } from "@/lib/classify";
+import ArticleThumbnail from "./article-thumbnail";
 
 interface StoryViewerModalProps {
   isOpen: boolean;
@@ -266,9 +266,7 @@ function StoryViewerContent({
                 sizes="(max-width: 768px) 100vw, 550px"
               />
             ) : (
-              <div className="absolute inset-0 bg-[#f5f5f7] flex items-center justify-center p-8">
-                <Newspaper size={42} className="text-zinc-400" />
-              </div>
+              <ArticleThumbnail article={currentArticle} label className="absolute inset-0 h-full w-full" sizes="(max-width:768px) 100vw, 550px" />
             )}
 
             {/* Tap Navigation Zones */}
@@ -344,6 +342,15 @@ function StoryViewerContent({
             </div>
 
             {/* Bottom Actions and Keyboard hints on desktop */}
+            <div className="flex gap-2 overflow-x-auto pb-3" aria-label="Briefing stories">
+              {filteredStories.map((a, idx) => (
+                <button key={a.id + idx} onClick={(e) => { e.stopPropagation(); resetProgressBar(); setCurrentIndex(idx); }}
+                  aria-label={`Story ${idx + 1}: ${a.title}`} aria-current={idx === currentIndex}
+                  className={`shrink-0 overflow-hidden rounded-lg outline-offset-2 transition-opacity ${idx === currentIndex ? "ring-2 ring-[#1d1d1f]" : "opacity-55 hover:opacity-90"}`}>
+                  <ArticleThumbnail article={a} className="aspect-[4/3] w-[64px]" sizes="64px" />
+                </button>
+              ))}
+            </div>
             <div className="pt-4 border-t border-black/[0.08] space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <a
