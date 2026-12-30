@@ -11,6 +11,8 @@ import { timeAgo, useIsMounted } from "@/lib/utils";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import CategoryPillList from "./CategoryPillList";
 import ThemeToggle from "./theme-toggle";
+import { Button } from "@astryxdesign/core/Button";
+import { Badge } from "@astryxdesign/core/Badge";
 
 interface NavbarProps {
   activeCategory?: Category | null;
@@ -102,7 +104,7 @@ export default function Navbar({
               </button>
             )}
 
-            <Link href="/pricing" className="hidden sm:inline-flex min-h-11 items-center rounded-lg bg-[#1d1d1f] px-3 text-xs font-medium text-white">Pro waitlist</Link>
+            <span className="hidden sm:inline-flex"><Button label="Pro waitlist" variant="primary" size="sm" href="/pricing" /></span>
             <Link
               href="/bookmarks"
               className="relative flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-black/[0.1] bg-white px-2.5 text-xs font-medium text-zinc-700 hover:bg-[#f5f5f7] hover:text-[#1d1d1f] transition-colors"
@@ -111,9 +113,7 @@ export default function Navbar({
               <Bookmark size={14} />
               <span className="hidden sm:inline">Saved</span>
               {mounted && bookmarks.length > 0 && (
-                <span className="rounded bg-[#1d1d1f] px-1.5 py-0.2 font-mono text-[10px] font-semibold text-white tabular-nums">
-                  {bookmarks.length}
-                </span>
+                <Badge label={String(bookmarks.length)} variant="neutral" />
               )}
             </Link>
 

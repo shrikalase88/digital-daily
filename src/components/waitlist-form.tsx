@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
 export default function WaitlistForm(){
  const [email,setEmail]=useState("");const [msg,setMsg]=useState("");const [busy,setBusy]=useState(false);
  const submit=async(e:React.FormEvent)=>{e.preventDefault();
@@ -14,6 +15,6 @@ export default function WaitlistForm(){
  return <form onSubmit={submit} className="flex flex-col sm:flex-row gap-2">
   <label className="sr-only" htmlFor="waitlist-email">Email</label>
   <input id="waitlist-email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" className="flex-1 rounded-lg border border-black/15 bg-white px-3.5 py-2.5 text-sm"/>
-  <button disabled={busy} className="rounded-lg bg-[#1d1d1f] px-4 py-2.5 text-sm font-medium text-white disabled:opacity-60">{busy?"Joining…":"Join waitlist"}</button>
+  <Button label={busy?"Joining…":"Join waitlist"} variant="primary" type="submit" isLoading={busy} isDisabled={busy} />
   {msg&&<p role="status" className="text-xs text-zinc-700 sm:self-center">{msg} No payment taken.</p>}
  </form>}
