@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const providers=readFileSync("src/app/providers.tsx","utf8");
+assert.ok(providers.includes("mode={mode}"),"Astryx Theme must receive explicit mode, not system default that removes data-theme");
+const lib=readFileSync("src/lib/theme.ts","utf8");
+assert.ok(lib.includes("localStorage.setItem")&&lib.includes("prefers-color-scheme")&&lib.includes("storage"),"persist + system + cross-tab");
+const layout=readFileSync("src/app/layout.tsx","utf8");
+assert.ok(layout.includes("next/font/google")&&layout.includes("Inter")&&layout.includes("Newsreader"),"Google fonts via next/font");
+assert.ok(layout.includes("document.documentElement.style.colorScheme"),"FOUC script sets color-scheme");
+const css=readFileSync("src/app/globals.css","utf8");
+assert.ok(css.includes("--font-family-heading:var(--font-editorial)")&&css.includes("tabular-nums"),"Astryx font override + tabular numbers");
+const toggle=readFileSync("src/components/theme-toggle.tsx","utf8");
+assert.ok(toggle.includes("aria-pressed")&&toggle.includes("toggleTheme"),"accessible toggle");
+console.log("theme + font checks passed");
