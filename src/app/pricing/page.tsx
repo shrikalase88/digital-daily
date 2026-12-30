@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ThemeToggle from "@/components/theme-toggle";
 import WaitlistForm from "@/components/waitlist-form";
+import { Card } from "@astryxdesign/core/Card";
+import { Badge } from "@astryxdesign/core/Badge";
 
 export const metadata: Metadata = { title: "Pricing — Digital Daily Pro (Waitlist)", description: "Digital Daily is free today. Join the Pro waitlist for alerts, audio briefing and cross-device saved stories." };
 
@@ -13,17 +15,15 @@ export default function PricingPage() {
         <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold">Pricing</h1>
         <p className="mt-2 text-sm text-zinc-600">Digital Daily is <strong>free today</strong>. Pro is planned, not live — no payment is taken on this page.</p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <section className="editorial-surface rounded-2xl p-6">
-            <h2 className="font-semibold">Free</h2><p className="mt-1 text-2xl font-bold">₹0</p>
-            <ul className="mt-3 space-y-1.5 text-sm text-zinc-600"><li>Daily curated feed + 12-story Briefing</li><li>Markets, weather &amp; scores Pulse</li><li>Saved stories on this device</li></ul>
-          </section>
+          <Card padding={6}><h2 className="font-semibold">Free</h2><p className="mt-1 text-2xl font-bold">₹0</p>
+            <ul className="mt-3 space-y-1.5 text-sm text-zinc-600"><li>Daily curated feed + 12-story Briefing</li><li>Markets, weather &amp; scores Pulse</li><li>Saved stories on this device</li></ul></Card>
           <section className="editorial-surface rounded-2xl p-6 border-2 border-[#1d1d1f]">
-            <h2 className="font-semibold">Pro <span className="text-xs font-medium text-zinc-500">Planned / Waitlist</span></h2>
+            <h2 className="font-semibold">Pro <Badge label="Waitlist" variant="info" /></h2>
             <p className="mt-1 text-2xl font-bold">₹149<span className="text-sm font-medium text-zinc-500">/month indicative</span></p>
             <ul className="mt-3 space-y-1.5 text-sm text-zinc-600"><li>Follow topics, tickers &amp; teams with alerts</li><li>Audio morning + evening briefing</li><li>Cross-device saved stories with folders</li><li>Ad-free, archive search, “why it matters”</li></ul>
           </section>
           <section className="editorial-surface rounded-2xl p-6">
-            <h2 className="font-semibold">B2B <span className="text-xs font-medium text-zinc-500">Pilot</span></h2>
+            <h2 className="font-semibold">B2B <Badge label="Pilot" variant="neutral" /></h2>
             <p className="mt-1 text-2xl font-bold">Custom</p>
             <ul className="mt-3 space-y-1.5 text-sm text-zinc-600"><li>Embeddable briefing widget, your brand</li><li>Custom source mix + sponsor slot</li><li>API, SLA &amp; support by contract</li><li><a className="underline" href="/developers">Developer docs</a> · <a className="underline" href="/embed">Live sample</a></li></ul>
           </section>

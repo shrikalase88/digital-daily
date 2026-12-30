@@ -1,4 +1,12 @@
-@import "tailwindcss";
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@import '@astryxdesign/theme-neutral/fonts.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+@import '@astryxdesign/core/tailwind-theme.css';
+@import 'tailwindcss/utilities.css' layer(utilities);
 
 :root {
   --background:#fbfbfd;
@@ -212,3 +220,11 @@ html[data-theme="dark"] .border-black\/\[0\.08\],html[data-theme="dark"] .border
 html[data-theme="dark"] input{background:var(--surface-muted);color:var(--foreground)}
 html[data-theme="dark"] .divide-black\/\[0\.06\]>:not([hidden])~:not([hidden]){border-color:var(--hairline)!important}
 @media(prefers-reduced-motion:reduce){.dd-shimmer{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Astryx design system (Meta, MIT) token bridge — app vars map to Astryx tokens */
+:root{--background:var(--color-background-body);--foreground:var(--color-text-primary);--secondary:var(--color-text-secondary);--surface:var(--color-background-surface);--surface-muted:var(--color-background-muted);--surface-elevated:var(--color-background-card);--hairline:var(--color-border);--hairline-strong:var(--color-border-emphasized);--accent:var(--color-accent)}
+:where(html:not([data-theme])){color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+.editorial-surface,.ios-glass,.ios-glass-elevated{border-radius:var(--radius-container);box-shadow:var(--shadow-low)}
+.editorial-card{border-radius:var(--radius-container)}
+:focus-visible{outline-color:var(--color-accent)}
