@@ -61,10 +61,10 @@ export default function NewsCard({
         />
 
         <div className="flex-1 min-w-0 z-10 pointer-events-none">
-          <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 mb-1">
-            <span className="font-medium text-zinc-700 truncate">{article.source}</span>
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-zinc-500 mb-1">
+            <span className="min-w-0 break-words font-medium text-zinc-700">{article.source}</span>
             <span className="text-zinc-300">·</span>
-            <span className="font-mono text-zinc-500 shrink-0">
+            <span className="font-mono text-zinc-500">
               {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
             </span>
           </div>
@@ -154,7 +154,7 @@ export default function NewsCard({
         </div>
 
         <div className="relative z-20 mt-auto p-4 sm:p-5 space-y-1.5 pointer-events-none">
-          <span className="text-[11px] text-zinc-300 block font-medium">
+          <span className="block break-words text-[11px] font-medium leading-relaxed text-zinc-300">
             {article.source} · {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
           </span>
           <h3 className="text-sm sm:text-base font-semibold text-white leading-snug line-clamp-3">
@@ -193,17 +193,16 @@ export default function NewsCard({
           </p>
         )}
 
-        <div className="flex items-center justify-between pt-3 mt-auto">
-          <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 min-w-0">
-            <span className="font-medium text-zinc-700 truncate">{article.source}</span>
-            <span className="text-zinc-300">·</span>
-            <span className="font-mono text-zinc-500 shrink-0">
+        <div className="mt-auto min-w-0 pt-3">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-[11px] leading-relaxed text-zinc-500">
+            <span className="min-w-0 break-words font-medium text-zinc-700">{article.source}</span>
+            <span className="ml-auto text-right text-[10px] leading-relaxed text-zinc-500">{accessLabel(article.source)}</span>
+          </div>
+          <div className="flex min-w-0 items-center justify-between gap-2">
+            <span className="min-w-0 break-words font-mono text-[11px] leading-relaxed text-zinc-500">
               {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
             </span>
-          </div>
-
-          <span className="text-[10px] text-zinc-500 shrink-0">{accessLabel(article.source)}</span>
-          <div className="flex items-center gap-1 shrink-0 relative z-20 pointer-events-auto">
+          <div className="-mr-2 relative z-20 flex shrink-0 items-center pointer-events-auto">
             <button
               onClick={handleShare}
               className="grid h-11 w-11 place-items-center text-zinc-400 hover:text-[#1d1d1f] transition-colors rounded-md sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
@@ -227,6 +226,7 @@ export default function NewsCard({
             >
               {isBookmarked ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
             </button>
+          </div>
           </div>
         </div>
       </div>

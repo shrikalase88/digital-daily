@@ -22,48 +22,48 @@ export default function MobileBottomDock({
   const isHomePage = pathname === "/";
 
   return (
-    <div className="fixed bottom-3 inset-x-0 z-50 flex justify-center px-4 pointer-events-none md:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-50 flex justify-center px-[max(1rem,env(safe-area-inset-left,0px))] md:hidden">
       <nav
         aria-label="Mobile navigation"
-        className="editorial-dock-blur pointer-events-auto flex items-center justify-between gap-1 rounded-2xl px-2 py-1.5 max-w-sm w-full"
+        className="editorial-dock-blur pointer-events-auto flex w-full min-w-0 max-w-sm items-center justify-between gap-1 rounded-2xl px-2 py-1.5"
       >
         <Link
           href="/"
-          className={`flex flex-col items-center justify-center flex-1 min-h-11 py-1 rounded-xl transition-colors ${
+          className={`flex min-w-0 flex-1 flex-col items-center justify-center min-h-11 py-1 rounded-xl transition-colors ${
             isHomePage ? "bg-[#f5f5f7] text-[#1d1d1f] font-semibold" : "text-zinc-500 hover:text-[#1d1d1f]"
           }`}
         >
           <Newspaper size={18} />
-          <span className="text-[10px] tracking-tight mt-0.5">Feed</span>
+          <span className="mt-0.5 whitespace-nowrap text-[10px] tracking-tight">Feed</span>
         </Link>
 
         <button
           onClick={onOpenStories}
-          className="flex flex-col items-center justify-center flex-1 min-h-11 py-1 rounded-xl text-zinc-500 hover:text-[#1d1d1f] transition-colors"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center min-h-11 py-1 rounded-xl text-zinc-500 hover:text-[#1d1d1f] transition-colors"
         >
           <Play size={18} />
-          <span className="text-[10px] tracking-tight mt-0.5">Briefing</span>
+          <span className="mt-0.5 whitespace-nowrap text-[10px] tracking-tight">Briefing</span>
         </button>
 
         <button
           onClick={onOpenPulse}
-          className="flex flex-col items-center justify-center flex-1 min-h-11 py-1 rounded-xl text-zinc-500 hover:text-[#1d1d1f] transition-colors"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center min-h-11 py-1 rounded-xl text-zinc-500 hover:text-[#1d1d1f] transition-colors"
         >
           <Activity size={18} />
-          <span className="text-[10px] tracking-tight mt-0.5">Pulse</span>
+          <span className="mt-0.5 whitespace-nowrap text-[10px] tracking-tight">Pulse</span>
         </button>
 
         <button
           onClick={onOpenSearch}
-          className="flex flex-col items-center justify-center flex-1 min-h-11 py-1 rounded-xl text-zinc-500 hover:text-[#1d1d1f] transition-colors"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center min-h-11 py-1 rounded-xl text-zinc-500 hover:text-[#1d1d1f] transition-colors"
         >
           <Search size={18} />
-          <span className="text-[10px] tracking-tight mt-0.5">Search</span>
+          <span className="mt-0.5 whitespace-nowrap text-[10px] tracking-tight">Search</span>
         </button>
 
         <Link
           href="/bookmarks"
-          className={`relative flex flex-col items-center justify-center flex-1 min-h-11 py-1 rounded-xl transition-colors ${
+          className={`relative flex min-w-0 flex-1 flex-col items-center justify-center min-h-11 py-1 rounded-xl transition-colors ${
             isBookmarksPage ? "bg-[#f5f5f7] text-[#1d1d1f] font-semibold" : "text-zinc-500 hover:text-[#1d1d1f]"
           }`}
         >
@@ -75,7 +75,7 @@ export default function MobileBottomDock({
               </span>
             )}
           </div>
-          <span className="text-[10px] tracking-tight mt-0.5">Saved</span>
+          <span className="mt-0.5 whitespace-nowrap text-[10px] tracking-tight">Saved</span>
         </Link>
       </nav>
     </div>

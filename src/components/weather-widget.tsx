@@ -25,8 +25,8 @@ export default function WeatherWidget({
 
   return (
     <>
-      <div className="editorial-surface rounded-2xl p-5">
-        <div className="mb-3 flex items-center justify-between pb-2.5 border-b border-black/[0.06]">
+      <div className="editorial-surface min-w-0 rounded-2xl p-4 min-[390px]:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] pb-2.5">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
             Weather
           </h3>
@@ -85,7 +85,7 @@ export default function WeatherWidget({
 
         {weather && (
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="text-3xl">{weather.icon}</span>
                 <div>
@@ -100,7 +100,7 @@ export default function WeatherWidget({
                 </div>
               </div>
 
-              <div className="text-right">
+              <div className="min-w-0 text-left min-[390px]:text-right">
                 <p className="text-xs font-medium text-[#1d1d1f]">
                   {weather.description}
                 </p>
@@ -109,7 +109,7 @@ export default function WeatherWidget({
                   className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-zinc-600 hover:text-[#1d1d1f] transition-colors"
                 >
                   <MapPin size={10} />
-                  <span className="max-w-[120px] truncate">{weather.city}</span>
+                  <span className="break-words text-left">{weather.city}</span>
                 </button>
               </div>
             </div>
@@ -120,12 +120,12 @@ export default function WeatherWidget({
               </div>)}
             {!compact && weather.daily && weather.daily.length>0 && (
               <div className="space-y-1 pt-2.5 border-t border-black/[0.06] text-[11px] text-zinc-600">
-                {weather.daily.map(d=><p key={d.date} className="flex justify-between"><span>{new Date(d.date+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})} {d.icon} {d.condition}</span><span className="font-mono">{d.min}°–{d.max}°C{d.sunrise?` · sunrise ${new Date(d.sunrise).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})}`:""}</span></p>)}
+                {weather.daily.map(d=><p key={d.date} className="flex flex-wrap justify-between gap-x-3 gap-y-0.5"><span>{new Date(d.date+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})} {d.icon} {d.condition}</span><span className="font-mono">{d.min}°–{d.max}°C{d.sunrise?` · sunrise ${new Date(d.sunrise).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})}`:""}</span></p>)}
                 {typeof weather.aqi==="number"&&<p>US AQI <strong>{weather.aqi}</strong> · Open-Meteo air quality</p>}
                 <p className="text-[10px] text-zinc-500">Source: Open-Meteo{weather.asOf?` · as of ${weather.asOf}`:""}</p>
               </div>)}
             {!compact && (
-              <div className="flex items-center justify-between pt-2.5 border-t border-black/[0.06] text-[11px] text-zinc-600">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-black/[0.06] pt-2.5 text-[11px] text-zinc-600">
                 <span className="inline-flex items-center gap-1.5">
                   <Droplets size={12} className="text-zinc-500" />
                   <span>Humidity {weather.humidity}%</span>

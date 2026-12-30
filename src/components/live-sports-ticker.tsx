@@ -38,10 +38,10 @@ export function LiveSportsTicker({
   return (
     <>
       <div className="w-full border-b border-black/[0.08] bg-[#f5f5f7] text-[#1d1d1f]">
-        <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-3 min-[390px]:px-4 sm:px-6 lg:px-8">
           <div className="flex min-h-9 items-center justify-between gap-3 py-1">
             <div
-              className="relative min-w-0 flex-1 overflow-x-auto no-scrollbar"
+              className="dd-ticker-scroll relative min-w-0 flex-1 overflow-x-auto overscroll-x-contain no-scrollbar" aria-label="Weather, markets and scores — scroll sideways for more" tabIndex={0}
             >
               {loading && matches.length === 0 && !stocks && !weather ? (
                 <div className="flex items-center gap-4 animate-pulse">
@@ -55,7 +55,7 @@ export function LiveSportsTicker({
                   <span>{sportsOnly ? "No scores available right now — check back shortly." : "Markets, weather and scores are unavailable right now — the news feed below is unaffected."}</span>
                 </div>
               ) : (
-<div className={sportsOnly?"overflow-visible":"overflow-hidden"}><div className={sportsOnly?"flex flex-col gap-2 text-[11px]":"flex items-center gap-5 text-[11px] whitespace-nowrap"}>
+<div className="min-w-max"><div className={sportsOnly?"flex flex-col gap-2 text-[11px]":"flex items-center gap-5 text-[11px] whitespace-nowrap"}>
 <div className={sportsOnly?"flex flex-col items-start gap-2 dd-score-wrap":"flex items-center gap-5 pr-5"}>
                   {/* Weather */}
                   {!sportsOnly && weather && (
@@ -76,7 +76,7 @@ export function LiveSportsTicker({
                         aria-label="Change weather city"
                       >
                         <MapPin size={10} className="shrink-0" />
-                        <span className="max-w-[95px] truncate">{weather.city}</span>
+                        <span className="whitespace-nowrap">{weather.city}</span>
                       </button>
                     </div>
                   )}
@@ -173,7 +173,7 @@ export function LiveSportsTicker({
             {onOpenPulse && !sportsOnly && (
               <button
                 onClick={onOpenPulse}
-                className="hidden sm:inline-flex items-center gap-0.5 text-[11px] font-medium text-[#0066cc] hover:underline shrink-0"
+                className="inline-flex min-h-11 items-center gap-0.5 text-[11px] font-medium text-[#0066cc] hover:underline shrink-0"
               >
                 <span>Pulse</span>
                 <ChevronRight size={12} />

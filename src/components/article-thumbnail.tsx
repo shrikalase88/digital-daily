@@ -62,7 +62,7 @@ export default function ArticleThumbnail({
             {sourceInitials(article.source)}
           </span>
           {label && (
-            <span className="max-w-full truncate text-[10px] font-medium uppercase tracking-[.12em] text-white/55">
+            <span className="max-w-full break-words text-[10px] font-medium uppercase tracking-[.12em] text-white/55">
               {article.source}
             </span>
           )}

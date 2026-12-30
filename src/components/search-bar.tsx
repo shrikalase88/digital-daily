@@ -142,7 +142,7 @@ export default function SearchBar({
                         : "text-zinc-500 hover:bg-[#fbfbfd]/60 hover:text-zinc-800"
                     }`}
                   >
-                    <span className="truncate">{source}</span>
+                    <span className="min-w-0 break-words text-left">{source}</span>
                     <span
                       className={`flex h-4 w-4 items-center justify-center rounded border text-[10px] transition-colors ${
                         isSelected

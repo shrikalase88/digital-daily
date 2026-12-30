@@ -6,7 +6,7 @@ import { CATEGORY_SLUGS } from "@/lib/classify";
 export default function Footer() {
   return (
     <footer className="mt-16 border-t border-black/[0.08] bg-[#f5f5f7]">
-      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-12 pb-[calc(3rem+env(safe-area-inset-bottom,0px))] sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <span className="font-[family-name:var(--font-editorial)] text-lg font-bold tracking-tight text-[#1d1d1f]">
@@ -40,9 +40,9 @@ export default function Footer() {
             <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Wire Sources
             </h4>
-            <ul className="grid grid-cols-2 gap-1.5 text-xs text-zinc-600">
+            <ul className="grid grid-cols-1 gap-1.5 text-xs text-zinc-600 min-[390px]:grid-cols-2">
               {FEED_SOURCES.map((s) => (
-                <li key={s} className="truncate">
+                <li key={s} className="min-w-0 break-words">
                   {s}
                 </li>
               ))}
@@ -81,7 +81,7 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-black/[0.07] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
           <p>Digital Daily &copy; 2026</p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
             <span>Weather via Open-Meteo</span>
             <span>·</span>
             <span>Markets via Yahoo Finance (BSE/NSE reference)</span>

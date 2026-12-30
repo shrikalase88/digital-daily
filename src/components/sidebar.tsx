@@ -37,14 +37,14 @@ export default function Sidebar({
                   className="group block py-3 first:pt-1 last:pb-1 transition-colors"
                 >
                   <div className="flex gap-3"><div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 text-[10px] mb-1">
+                  <div className="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] leading-relaxed">
                     <span className={`font-semibold uppercase tracking-wider ${theme.accentText}`}>
                       {theme.shortLabel}
                     </span>
                     <span className="text-zinc-300">·</span>
-                    <span className="text-zinc-600 truncate">{article.source}</span>
+                    <span className="min-w-0 break-words text-zinc-600">{article.source}</span>
                     <span className="text-zinc-300">·</span>
-                    <span className="text-zinc-500 font-mono shrink-0">
+                    <span className="font-mono text-zinc-500">
                       {isMounted ? timeAgo(article.publishedAt) : "now"}
                     </span>
                   </div>
