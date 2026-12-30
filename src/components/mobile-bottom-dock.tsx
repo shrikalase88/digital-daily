@@ -29,7 +29,7 @@ export default function MobileBottomDock({
       >
         <Link
           href="/"
-          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-2xl transition-all active:scale-95 ${
+          className={`flex flex-col items-center justify-center flex-1 min-h-11 py-1 rounded-2xl transition-all active:scale-95 ${
             isHomePage ? "bg-zinc-950 text-white font-semibold shadow-lg" : "text-zinc-500 hover:text-[#141413]"
           }`}
         >
@@ -39,7 +39,7 @@ export default function MobileBottomDock({
 
         <button
           onClick={onOpenStories}
-          className="flex flex-col items-center justify-center flex-1 py-1 rounded-2xl text-zinc-500 active:scale-95 hover:text-[#141413] transition-colors"
+          className="flex flex-col items-center justify-center flex-1 min-h-11 py-1 rounded-2xl text-zinc-500 active:scale-95 hover:text-[#141413] transition-colors"
         >
           <Play size={18} />
           <span className="text-[10px] tracking-tight mt-0.5">Briefing</span>
@@ -47,7 +47,7 @@ export default function MobileBottomDock({
 
         <button
           onClick={onOpenPulse}
-          className="flex flex-col items-center justify-center flex-1 py-1 rounded-2xl text-zinc-500 active:scale-95 hover:text-[#141413] transition-colors"
+          className="flex flex-col items-center justify-center flex-1 min-h-11 py-1 rounded-2xl text-zinc-500 active:scale-95 hover:text-[#141413] transition-colors"
         >
           <Activity size={18} />
           <span className="text-[10px] tracking-tight mt-0.5">Pulse</span>
@@ -55,7 +55,7 @@ export default function MobileBottomDock({
 
         <button
           onClick={onOpenSearch}
-          className="flex flex-col items-center justify-center flex-1 py-1 rounded-2xl text-zinc-500 active:scale-95 hover:text-[#141413] transition-colors"
+          className="flex flex-col items-center justify-center flex-1 min-h-11 py-1 rounded-2xl text-zinc-500 active:scale-95 hover:text-[#141413] transition-colors"
         >
           <Search size={18} />
           <span className="text-[10px] tracking-tight mt-0.5">Search</span>
@@ -63,7 +63,7 @@ export default function MobileBottomDock({
 
         <Link
           href="/bookmarks"
-          className={`relative flex flex-col items-center justify-center flex-1 py-1 rounded-2xl transition-all active:scale-95 ${
+          className={`relative flex flex-col items-center justify-center flex-1 min-h-11 py-1 rounded-2xl transition-all active:scale-95 ${
             isBookmarksPage ? "bg-zinc-950 text-white font-semibold shadow-lg" : "text-zinc-500 hover:text-[#141413]"
           }`}
         >

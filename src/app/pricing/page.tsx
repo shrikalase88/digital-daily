@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ThemeToggle from "@/components/theme-toggle";
 import WaitlistForm from "@/components/waitlist-form";
 
 export const metadata: Metadata = { title: "Pricing — Digital Daily Pro (Waitlist)", description: "Digital Daily is free today. Join the Pro waitlist for alerts, audio briefing and cross-device saved stories." };
 
 export default function PricingPage() {
   return (
-    <main className="min-h-screen bg-[#F7F6F2] text-[#141413]">
-      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-        <Link href="/" className="mb-8 inline-flex text-sm text-zinc-600 hover:text-[#141413]">← Back to Home</Link>
+    <main className="min-h-screen text-[#141413] dd-rise">
+      <div className="mx-auto max-w-5xl px-3 py-10 min-[390px]:px-4 sm:px-6 sm:py-16">
+        <Link href="/" className="mb-8 inline-flex text-sm text-zinc-600 hover:text-[#141413]">← Back to Home</Link><span className="float-right"><ThemeToggle/></span>
         <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold">Pricing</h1>
         <p className="mt-2 text-sm text-zinc-600">Digital Daily is <strong>free today</strong>. Pro is planned, not live — no payment is taken on this page.</p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
           <section className="editorial-surface rounded-2xl p-6">
             <h2 className="font-semibold">Free</h2><p className="mt-1 text-2xl font-bold">₹0</p>
             <ul className="mt-3 space-y-1.5 text-sm text-zinc-600"><li>Daily curated feed + 12-story Briefing</li><li>Markets, weather &amp; scores Pulse</li><li>Saved stories on this device</li></ul>

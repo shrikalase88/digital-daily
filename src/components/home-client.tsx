@@ -264,11 +264,11 @@ export default function HomeClient({
       />
 
       {/* Quiet Live Utility Strip (Weather, Markets, Sports) */}
-      <div className="sticky top-[57px] z-40">
+      <div className="sticky top-14 z-40">
         <LiveSportsTicker onOpenPulse={() => setPulseDrawerOpen(true)} />
       </div>
 
-      <main className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-3 py-5 min-[390px]:px-4 sm:px-6 lg:px-8">
         {/* Single Compact Filter & Search Utility Bar */}
         {!loading && (
           <div
@@ -328,7 +328,7 @@ export default function HomeClient({
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[.2em] text-cyan-300">Your smart briefing</p><h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold leading-tight">India + world, in a 5-minute daily briefing</h1>
               <p className="text-sm text-zinc-300 mt-2 max-w-xl">Curated headlines with source and publish time on every story. Free today — Pro waitlist for alerts, audio and cross-device saved stories.</p>
             </div>
-            <a href="/pricing" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-zinc-950 transition hover:gap-2.5">Join Pro waitlist <ArrowRight size={14}/></a>
+            <a href="/pricing" className="dd-on-dark dd-touch inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold transition hover:gap-2.5">Join Pro waitlist <ArrowRight size={14}/></a>
           </section>
         )}
                 {!loading && searchQuery.trim() && (

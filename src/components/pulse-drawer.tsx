@@ -29,7 +29,7 @@ export default function PulseDrawer({ isOpen, onClose }: PulseDrawerProps) {
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
           transition={{ type: "spring", stiffness: 320, damping: 32 }}
-          className="relative w-full max-w-lg editorial-surface border-t rounded-t-[32px] p-5 sm:p-6 max-h-[85vh] overflow-y-auto no-scrollbar shadow-2xl z-10 text-[#141413]"
+          className="relative w-full max-w-[min(32rem,100vw)] editorial-surface border-t rounded-t-[32px] p-5 sm:p-6 max-h-[85vh] overflow-y-auto no-scrollbar shadow-2xl z-10 text-[#141413]"
         >
           <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-black/15" />
 
@@ -43,7 +43,7 @@ export default function PulseDrawer({ isOpen, onClose }: PulseDrawerProps) {
 
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-white border border-black/10 text-zinc-500 hover:text-[#141413] transition-colors"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white border border-black/10 text-zinc-500 hover:text-[#141413] transition-colors"
               aria-label="Close"
             >
               <X size={15} />
@@ -62,7 +62,7 @@ export default function PulseDrawer({ isOpen, onClose }: PulseDrawerProps) {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 py-1.5 text-xs font-medium rounded-lg transition-colors ${
+                className={`flex-1 min-h-11 py-1.5 text-xs font-medium rounded-lg transition-colors ${
                   activeTab === tab.id
                     ? "bg-white text-[#141413] shadow-2xs"
                     : "text-zinc-600 hover:text-[#141413]"
