@@ -9,7 +9,7 @@ const cspHeader = `
   img-src 'self' blob: data: https:;
   font-src 'self' data:;
   connect-src 'self' ws: wss: https://api.open-meteo.com https://nominatim.openstreetmap.org https://sportscore.com https://ip-api.com https://news.google.com;
-  frame-src 'none';
+  frame-src 'self';
   media-src 'self';
   object-src 'none';
   base-uri 'self';
@@ -37,6 +37,15 @@ const productionHeaders = [
   },
 ];
 
+const embedOrigins = (process.env.EMBED_ALLOWED_ORIGINS || "*").split(",").map((s)=>s.trim()).filter(Boolean).join(" ");
+const widgetCsp = cspHeader.replace("frame-ancestors 'none';", `frame-ancestors ${embedOrigins};`).replace(/\s{2,}/g," ").trim();
+const widgetHeaders = [
+  { key: "Content-Security-Policy", value: widgetCsp },
+  // No X-Frame-Options on /widget: CSP frame-ancestors is the allowlist control.
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Cache-Control", value: "public, s-maxage=300, stale-while-revalidate=600" },
+];
 const developmentHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -67,9 +76,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:path*",
+        source: "/((?!widget$|widget/).*)",
         headers: isDev ? developmentHeaders : productionHeaders,
       },
+      { source: "/widget", headers: widgetHeaders },
       // Cache images
       {
         source: "/:path*.(jpg|jpeg|png|gif|ico|svg|webp|avif)",

@@ -8,10 +8,10 @@ interface StockData {
   change: number;
   changePercent: number;
   lastUpdated: string;
-  series?: number[];
+  series?: number[]; stale?: boolean; ageMinutes?: number; source?: string;
 }
 
-interface StocksResponse {
+interface StocksResponse { validationIssues?: string[]; validatedAt?: string;
   bse?: StockData;
   nse?: StockData;
   instruments?: (StockData & {unit?:string})[];
@@ -151,11 +151,11 @@ export default function StockWidget() {
             return <div key={inst.symbol} className="rounded-xl border border-black/[0.06] bg-white/70 p-2.5">
               <p className="text-[11px] font-medium text-zinc-600">{inst.symbol}</p>
               <p className="font-mono text-sm font-semibold tabular-nums">{inst.unit||""}{inst.price.toLocaleString("en-IN",{maximumFractionDigits:2})}</p>
-              <p className={`font-mono text-[11px] ${inst.change>=0?"text-emerald-700":"text-rose-700"}`}>{inst.change>=0?"+":""}{inst.changePercent.toFixed(2)}%</p>
+              <p className={`font-mono text-[11px] ${inst.change>=0?"text-emerald-700":"text-rose-700"}`}>{inst.change>=0?"+":""}{inst.changePercent.toFixed(2)}%</p><p className="text-[10px] text-zinc-500">{inst.stale?"Stale · ":""}{new Date(inst.lastUpdated).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"})} IST · Yahoo Finance</p>
               {s.length>1&&<svg viewBox="0 0 100 30" className="mt-1 h-6 w-full" role="img" aria-label={`${inst.symbol} intraday trend`}><polyline points={pts} fill="none" stroke={inst.change>=0?"#047857":"#be123c"} strokeWidth="2"/></svg>}
             </div>})}
         </div>)}
-      <p className="mt-3 text-[10px] text-zinc-500">{stocks.disclaimer ? stocks.disclaimer+" " : ""}Source: Yahoo Finance (BSE/NSE indices) · As of {new Date(stocks.bse?.lastUpdated || stocks.nse?.lastUpdated || "").toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })} IST · Delayed/reference, not for trading.</p>
+      <p className="mt-3 text-[10px] text-zinc-500">{(stocks.bse?.stale||stocks.nse?.stale) ? "Stale data — last market close. " : ""}{stocks.validationIssues?.length ? `Withheld ${stocks.validationIssues.length} implausible series. ` : ""}{stocks.disclaimer ? stocks.disclaimer+" " : ""}Source: Yahoo Finance (BSE/NSE indices) · As of {new Date(stocks.bse?.lastUpdated || stocks.nse?.lastUpdated || "").toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })} IST · Delayed/reference, not for trading.</p>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { Search, X, SlidersHorizontal, Check } from "lucide-react";
 
 interface SearchBarProps {
+  value?: string;
   onSearch: (query: string) => void;
   sources: string[];
   activeSources: string[];
@@ -11,12 +12,13 @@ interface SearchBarProps {
 }
 
 export default function SearchBar({
+  value,
   onSearch,
   sources,
   activeSources,
   onSourceToggle,
 }: SearchBarProps) {
-  const [query, setQuery] = useState("");
+  const [internal, setInternal] = useState(""); const query = value ?? internal; const setQuery=(v:string)=>setInternal(v);
   const [showSources, setShowSources] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);

@@ -96,7 +96,7 @@ export async function GET() {
         };
       });
 
-    return NextResponse.json({ matches });
+    return NextResponse.json({ matches, updatedAt: new Date().toISOString(), source: "ESPN/Cricbuzz scoreboards" });
   } catch {
     return NextResponse.json({ matches: [] }, { status: 500 });
   }

@@ -19,8 +19,10 @@ export default function middleware(request: NextRequest) {
   // Security headers for all responses
   const response = NextResponse.next();
 
-  // Prevent clickjacking
-  response.headers.set("X-Frame-Options", "DENY");
+  // Prevent clickjacking everywhere except the embeddable widget,
+  // where CSP frame-ancestors (EMBED_ALLOWED_ORIGINS) is the allowlist.
+  if (pathname !== "/widget") response.headers.set("X-Frame-Options", "DENY");
+  else response.headers.delete("X-Frame-Options");
   
   // Prevent MIME type sniffing
   response.headers.set("X-Content-Type-Options", "nosniff");

@@ -14,6 +14,7 @@ export interface Match {
   awayScore: string;
   status: string;
   live: boolean;
+  fetchedAt?: string;
 }
 
 export interface StockData {
@@ -82,7 +83,7 @@ async function fetchSport(url: string, sport: Match["sport"]): Promise<Match[]> 
       awayTeam: m.awayTeam,
       awayScore: m.awayScore,
       status: m.status,
-      live: Boolean(m.live),
+      live: Boolean(m.live), fetchedAt: data.updatedAt,
     }));
   } catch {
     return [];

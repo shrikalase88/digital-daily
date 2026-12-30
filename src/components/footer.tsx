@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/types";
-import { FEED_SOURCES, FEED_SOURCE_COUNT } from "@/lib/feeds";
+import { FEED_SOURCES, FEED_SOURCE_COUNT } from "@/lib/sources";
 import { CATEGORY_SLUGS } from "@/lib/classify";
 
 export default function Footer() {
@@ -58,6 +58,9 @@ export default function Footer() {
                 { label: "About & Editorial", href: "/about" },
                 { label: "Pricing / Pro Waitlist", href: "/pricing" },
                 { label: "Embed / B2B Widget", href: "/embed" },
+                { label: "Developers / API", href: "/developers" },
+                { label: "Data Methodology", href: "/methodology" },
+                { label: "Status", href: "/status" },
                 { label: "Search", href: "/search" },
                 { label: "Privacy Policy", href: "/privacy" },
                 { label: "Terms of Service", href: "/terms" },
@@ -81,7 +84,7 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <span>Weather via Open-Meteo</span>
             <span>·</span>
-            <span>Markets via BSE / NSE</span>
+            <span>Markets via Yahoo Finance (BSE/NSE reference)</span>
             <span>·</span>
             <a
               href="https://sportscore.com/"

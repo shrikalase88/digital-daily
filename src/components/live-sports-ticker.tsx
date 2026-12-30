@@ -167,7 +167,7 @@ export function LiveSportsTicker({
                           match.live ? "text-rose-700 font-semibold" : "text-zinc-500"
                         }`}
                       >
-                        ({match.status})
+                        ({match.status}{match.fetchedAt?` · ${new Date(match.fetchedAt).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"})}`:""})
                       </span>
                     </div>
                   ))}
@@ -180,7 +180,7 @@ export function LiveSportsTicker({
                 onClick={onOpenPulse}
                 className="hidden sm:inline-flex items-center gap-0.5 text-[11px] font-medium text-zinc-600 hover:text-[#141413] transition-colors shrink-0"
               >
-                <span>Live Pulse</span>
+                <span>Pulse</span>
                 <ChevronRight size={12} />
               </button>
             )}

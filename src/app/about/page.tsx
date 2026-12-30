@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FEED_SOURCES, FEED_SOURCE_COUNT } from "@/lib/feeds";
+import { FEED_SOURCES, FEED_SOURCE_COUNT } from "@/lib/sources";
 
 export const metadata: Metadata = { title: "About & Editorial — Digital Daily", description: "How Digital Daily curates news, its sources, timestamps and corrections policy." };
 

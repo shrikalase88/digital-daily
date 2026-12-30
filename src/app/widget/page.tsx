@@ -1,8 +1,17 @@
 import { getNewsCached } from "@/lib/news-cache";
 export const dynamic="force-dynamic";
-export default async function WidgetPage(){const {articles,updatedAt}=await getNewsCached().catch(()=>({articles:[],updatedAt:new Date().toISOString()}));
- const top=[...articles].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,12);
- return <main className="bg-white p-4 text-[#141413]"><h1 className="font-[family-name:var(--font-editorial)] text-lg font-bold">Digital Daily briefing</h1>
- <p className="text-[11px] text-zinc-500">Updated {new Date(updatedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})} IST · headlines link to publishers</p>
- <ol className="mt-3 space-y-3">{top.map(a=><li key={a.id} className="border-b border-black/[0.06] pb-2"><a href={a.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium leading-snug">{a.title}</a><p className="text-[11px] text-zinc-500">{a.source} · {a.category}</p></li>)}</ol>
- <p className="mt-3 text-[10px] text-zinc-500">Sponsored slot available · Powered by Digital Daily</p></main>}
+const fmt=(iso:string)=>new Date(iso).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"});
+export default async function WidgetPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
+ const sp=await searchParams; const one=(k:string,d="")=>{const v=sp[k];return (Array.isArray(v)?v[0]:v)||d};
+ const brand=one("brand","Digital Daily").slice(0,40); const accent=/^#[0-9a-fA-F]{6}$/.test(one("accent"))?one("accent"):"#141413";
+ const theme=one("theme")==="dark"; const category=one("category"); const limit=Math.min(20,Math.max(3,parseInt(one("limit","12"))||12));
+ const {articles,updatedAt}=await getNewsCached().catch(()=>({articles:[],updatedAt:new Date().toISOString()}));
+ const top=[...articles].filter(a=>!category||a.category.toLowerCase()===category.toLowerCase()).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,limit);
+ return <main className={theme?"bg-[#141413] p-4 text-white":"bg-white p-4 text-[#141413]"}>
+  <h1 className="text-lg font-bold" style={{color:accent}}>{brand} briefing</h1>
+  <p className="text-[11px] opacity-60">Updated {fmt(updatedAt)} IST · headlines link to publishers · source + publish time on every item</p>
+  {top.length===0?<p className="mt-4 text-sm opacity-70">No stories available for this configuration right now.</p>:
+  <ol className="mt-3 space-y-3">{top.map(a=><li key={a.id} className="border-b border-black/10 pb-2">
+   <a href={a.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium leading-snug hover:underline">{a.title}</a>
+   <p className="text-[11px] opacity-60">{a.source} · {a.category} · {fmt(a.publishedAt)} IST</p></li>)}</ol>}
+  <p className="mt-3 text-[10px] opacity-60">Sponsored slot available · Powered by Digital Daily · Pilot subject to publisher rights</p></main>}
