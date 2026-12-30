@@ -15,12 +15,12 @@ export default function Sidebar({
   const isMounted = useIsMounted();
 
   return (
-    <aside className="space-y-5 lg:sticky lg:top-[104px] self-start">
+    <aside className="w-full max-w-full min-w-0 space-y-5 lg:sticky lg:top-[104px] self-start">
       <WeatherWidget />
       <StockWidget />
 
       {moreStories.length > 0 && (
-        <div className="editorial-surface rounded-2xl p-5">
+        <div className="editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-5">
           <div className="pb-3 mb-2 border-b border-black/[0.06] flex items-center justify-between">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Also in the News
@@ -36,7 +36,7 @@ export default function Sidebar({
                   href={`/story/${article.id}`}
                   className="group block py-3 first:pt-1 last:pb-1 transition-colors"
                 >
-                  <div className="flex gap-3"><div className="min-w-0 flex-1">
+                  <div className="flex min-w-0 max-w-full gap-3"><div className="min-w-0 flex-1">
                   <div className="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] leading-relaxed">
                     <span className={`font-semibold uppercase tracking-wider ${theme.accentText}`}>
                       {theme.shortLabel}
@@ -52,7 +52,7 @@ export default function Sidebar({
                   <p className="line-clamp-3 text-[13px] font-medium leading-snug text-[#1d1d1f] group-hover:underline group-hover:underline-offset-4">
                     {article.title}
                   </p></div>
-                  <ArticleThumbnail article={article} className="aspect-[4/3] w-[72px] rounded-lg" sizes="72px" /></div>
+                  <ArticleThumbnail article={article} className="aspect-[4/3] w-[72px] shrink-0 rounded-lg" sizes="72px" /></div>
                 </a>
               );
             })}

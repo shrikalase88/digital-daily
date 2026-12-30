@@ -78,7 +78,7 @@ export default function BookmarksPage() {
         </div>
 
         {loading && bookmarkIds.length > 0 && (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {[...Array(4)].map((_, i) => (
               <div key={i} className="editorial-surface h-64 animate-pulse rounded-2xl" />
             ))}
@@ -126,7 +126,7 @@ export default function BookmarksPage() {
           </div>
         )}
         {!loading && articles.length > 0 && (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {articles.map((article, i) => (
               <NewsCard key={article.id + i} article={article} />
             ))}

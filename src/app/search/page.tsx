@@ -12,5 +12,5 @@ export default async function SearchPage({searchParams}:{searchParams:Promise<{q
  <p className="mt-3 flex flex-wrap gap-2 text-xs">Trending:{trending.map(t=><Link key={t} href={`/search?q=${t}`} className="rounded-full border border-black/10 bg-white px-3 py-1">{t}</Link>)}</p>
  {query&&<p className="mt-4 text-xs text-zinc-600">{list.length} result{list.length===1?"":"s"} for “{q}” in today&apos;s feed. Older stories you have seen are also searchable from the home search archive on this device.</p>}
  {query&&list.length===0&&<p className="editorial-surface mt-6 rounded-2xl p-10 text-center text-sm">No stories match “{q}”. Try a shorter term.</p>}
- <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map(a=><NewsCard key={a.id} article={a}/>)}</div>
+ <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map(a=><NewsCard key={a.id} article={a}/>)}</div>
  </main><Footer/></div>}

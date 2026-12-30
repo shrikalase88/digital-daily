@@ -17,3 +17,16 @@ assert.ok(css.includes("--glass-panel") && css.includes("backdrop-filter:blur(18
 assert.ok(css.includes("main section") && css.includes("input,select,textarea"), "glass sections + fields");
 assert.ok(css.includes("prefers-reduced-transparency") && css.includes("@supports not"), "glass fallbacks");
 console.log("layered glass checks passed");
+// Right-side truncation guards (iPhone screenshots: sections/cards/See all/weather/markets)
+assert.ok(css.includes(".grid{grid-template-columns:minmax(0,1fr)}"), "implicit grid column minmax guard");
+assert.ok(css.includes(".grid>*{min-width:0;max-width:100%}"), "grid children shrink");
+assert.ok(css.includes("main section{width:auto;max-width:100%;min-width:0}"), "section within page padding");
+const home = readFileSync("src/components/home-client.tsx", "utf8");
+assert.ok(home.includes("grid-cols-[minmax(0,1fr)]") && home.includes("min-w-0 max-w-full lg:col-span-8"), "home feed/sidebar columns shrink");
+const cat = readFileSync("src/components/category-section.tsx", "utf8");
+assert.ok(cat.includes("flex-wrap") && cat.includes("whitespace-nowrap"), "See all stays inside");
+const side = readFileSync("src/components/sidebar.tsx", "utf8");
+assert.ok(side.includes("w-full max-w-full min-w-0") && side.includes("shrink-0"), "Also in News thumbnails inside");
+const stock = readFileSync("src/components/stock-widget.tsx", "utf8");
+assert.ok(stock.includes("min-[430px]:grid-cols-2"), "instrument cards 1col on iPhone, 2col only when fits");
+console.log("mobile right-truncation checks passed");

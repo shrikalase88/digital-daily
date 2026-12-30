@@ -336,3 +336,17 @@ button[aria-pressed="true"]{box-shadow:var(--glass-highlight),0 8px 20px -12px r
 }
 
 main section.border-2{border-width:2px}
+
+/* Mobile right-truncation fix: implicit grid columns must never size to
+   max-content and push sections/cards past the iPhone viewport.
+   In @layer base so Tailwind responsive grid-cols-* utilities still win. */
+@layer base{
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  main{width:100%;max-width:100%}
+  main section{width:auto;max-width:100%;min-width:0}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid>*{min-width:0;max-width:100%}
+  .news-compact-grid,.news-compact-grid>*{width:100%;max-width:100%;min-width:0}
+  img,svg,iframe,video{max-width:100%}
+}

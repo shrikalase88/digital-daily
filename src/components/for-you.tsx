@@ -28,7 +28,7 @@ export default function ForYou({articles}:{articles:Article[]}){
       {prefs.adFree&&<button onClick={()=>update({adFree:false})} className="rounded-lg border border-black/10 bg-white px-3 py-2">Show sponsor slot again</button>}
     </div>
     {syncMsg&&<p role="status" className="mt-2 text-xs text-zinc-600">{syncMsg}</p>}
-    {matched.length>0?<div className="mt-5 grid gap-4 sm:grid-cols-2">{matched.map(a=><NewsCard key={a.id} article={a}/>)}</div>
+    {matched.length>0?<div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">{matched.map(a=><NewsCard key={a.id} article={a}/>)}</div>
     :<p className="mt-3 text-xs text-zinc-500">{prefs.follows.length?"No current stories match your follows yet — alerts will check each visit.":"Pick a topic above and your personalised stories will appear here."}</p>}
   </section>;
 }

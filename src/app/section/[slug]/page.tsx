@@ -17,6 +17,6 @@ export default async function SectionPage({params,searchParams}:{params:Promise<
  <h1 className="mt-2 font-[family-name:var(--font-editorial)] text-3xl font-bold">{cat}{sp.edition?` · ${sp.edition} edition`:""}</h1>
  <p className="mt-1 text-xs text-zinc-600">{list.length} stories · updated {new Date(updatedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})} IST · shareable URL</p>
  <nav aria-label="Editions" className="mt-4 flex flex-wrap gap-2 text-xs">{["","India","USA","Europe","Global"].map(e=><Link key={e||"all"} href={`/section/${slug}${e?`?edition=${e}`:""}`} className="rounded-full border border-black/10 bg-white px-3 py-1.5">{e||"All editions"}</Link>)}</nav>
- {list.length?<div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map(a=><NewsCard key={a.id} article={a}/>)}</div>
+ {list.length?<div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map(a=><NewsCard key={a.id} article={a}/>)}</div>
  :<p className="editorial-surface mt-6 rounded-2xl p-10 text-center text-sm text-zinc-600">No stories in this section/edition right now. <Link className="underline" href={`/section/${slug}`}>View all editions</Link></p>}
  </main><Footer/></div>}

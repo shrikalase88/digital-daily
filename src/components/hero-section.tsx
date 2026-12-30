@@ -16,7 +16,7 @@ export default function HeroSection({featured,trending}:{featured:Article[];tren
  const [lead,...secondary]=featured;
  const show=lead.imageUrl&&!failed[lead.id];
  return <section className="mb-12" aria-label="Lead stories and top briefing">
-  <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+  <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12 lg:gap-10">
    <article className="min-w-0 lg:col-span-8">
     <a href={`/story/${lead.id}`} className="group block">
      {show?<div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#f5f5f7]"><Image src={lead.imageUrl!} alt="" fill priority sizes="(max-width:1024px) 100vw, 820px" onError={()=>setFailed(f=>({...f,[lead.id]:true}))} className="object-cover"/></div>:<ArticleThumbnail article={lead} label className="aspect-[16/9] w-full rounded-2xl" sizes="(max-width:1024px) 100vw, 820px"/>}
@@ -26,7 +26,7 @@ export default function HeroSection({featured,trending}:{featured:Article[];tren
       {lead.description&&<p className="mt-3 line-clamp-3 max-w-2xl text-[15px] leading-relaxed text-zinc-600 sm:text-base">{lead.description}</p>}
      </div>
     </a>
-    {secondary.length>0&&<div className="mt-8 grid gap-6 border-t border-black/[0.08] pt-6 sm:grid-cols-3 sm:gap-5">
+    {secondary.length>0&&<div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 border-t border-black/[0.08] pt-6 sm:grid-cols-3 sm:gap-5">
      {secondary.slice(0,3).map(a=><article key={a.id} className="min-w-0"><a href={`/story/${a.id}`} className="group flex gap-3.5 sm:block"><ArticleThumbnail article={a} className="aspect-[4/3] w-[104px] rounded-xl sm:aspect-[16/10] sm:w-full" sizes="(max-width:640px) 104px, 260px"/><span className="min-w-0 sm:mt-3 sm:block"><Meta a={a} mounted={mounted}/><h2 className="mt-1.5 line-clamp-3 text-[15px] font-semibold leading-snug tracking-[-.01em] text-[#1d1d1f] group-hover:underline group-hover:underline-offset-4">{a.title}</h2></span></a></article>)}
     </div>}
    </article>

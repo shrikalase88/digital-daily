@@ -380,8 +380,8 @@ export default function HomeClient({
                   viewMode === "compact"
                     ? "news-compact-grid"
                     : viewMode === "visual"
-                    ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-                    : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                    ? "grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                    : "grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
                 }
               >
                 {filtered.map((article, i) => (
@@ -422,8 +422,8 @@ export default function HomeClient({
 
         {/* Category Feeds + Utility Sidebar */}
         {!loading && !error && !activeCategory && searchFiltered.length > 0 && (
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+          <div className="grid w-full max-w-full grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12">
+            <div className="min-w-0 max-w-full lg:col-span-8">
               {CATEGORIES.map((cat) => (
                 <CategorySection
                   key={cat}
@@ -435,7 +435,7 @@ export default function HomeClient({
               ))}
             </div>
 
-            <div className="lg:col-span-4">
+            <div className="min-w-0 max-w-full lg:col-span-4">
               <Sidebar moreStories={moreStories} />
             </div>
           </div>

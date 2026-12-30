@@ -14,7 +14,7 @@ export default function PricingPage() {
         <Link href="/" className="mb-8 inline-flex text-sm text-zinc-600 hover:text-[#1d1d1f]">← Back to Home</Link><span className="float-right"><ThemeToggle/></span>
         <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold">Pricing</h1>
         <p className="mt-2 text-sm text-zinc-600">Digital Daily is <strong>free today</strong>. Pro is planned, not live — no payment is taken on this page.</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-3">
           <Card padding={6}><h2 className="font-semibold">Free</h2><p className="mt-1 text-2xl font-bold">₹0</p>
             <ul className="mt-3 space-y-1.5 text-sm text-zinc-600"><li>Daily curated feed + 12-story Briefing</li><li>Markets, weather &amp; scores Pulse</li><li>Saved stories on this device</li></ul></Card>
           <section className="editorial-surface rounded-2xl p-6 border-2 border-[#1d1d1f]">
