@@ -28,14 +28,14 @@ export default function PulseDrawer({ isOpen, onClose }: PulseDrawerProps) {
           initial={{ y: "100%" }}
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
-          transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-          className="relative w-full max-w-lg bg-[#F7F6F2] border-t border-black/10 rounded-t-3xl p-5 sm:p-6 max-h-[85vh] overflow-y-auto no-scrollbar shadow-2xl z-10 text-[#141413]"
+          transition={{ type: "spring", stiffness: 320, damping: 32 }}
+          className="relative w-full max-w-lg editorial-surface border-t rounded-t-[32px] p-5 sm:p-6 max-h-[85vh] overflow-y-auto no-scrollbar shadow-2xl z-10 text-[#141413]"
         >
           <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-black/15" />
 
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-[#141413]">Pulse</h3>
+              <h3 className="font-[family-name:var(--font-editorial)] text-2xl font-bold text-[#141413]">Pulse</h3>
               <p className="text-[11px] text-zinc-500">
                 Markets, sports &amp; weather — delayed/reference data, see as-of times
               </p>

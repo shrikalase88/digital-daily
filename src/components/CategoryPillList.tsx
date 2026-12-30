@@ -1,6 +1,7 @@
 import { CATEGORIES } from "@/lib/types";
 import type { Category } from "@/lib/types";
 import { getCategoryTheme } from "@/lib/themes";
+import { motion } from "framer-motion";
 
 interface CategoryPillListProps {
   activeCategory?: Category | null;
@@ -30,9 +31,7 @@ export default function CategoryPillList({
           >
             <span>{theme.shortLabel}</span>
             {isActive && (
-              <span
-                className={`absolute inset-x-3 -bottom-[11px] h-[2px] ${theme.accentBar}`}
-              />
+              <motion.span layoutId="nav-underline" className={`absolute inset-x-3 -bottom-[11px] h-[3px] rounded-full ${theme.accentBar}`} />
             )}
           </button>
         );

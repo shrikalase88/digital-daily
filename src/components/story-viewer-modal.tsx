@@ -186,8 +186,8 @@ function StoryViewerContent({
         initial={{ opacity: 0, scale: 0.97, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 10 }}
-        transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-        className="relative w-full h-full sm:h-[88vh] md:h-[600px] sm:max-w-md md:max-w-4xl bg-white sm:rounded-2xl border border-black/10 overflow-hidden flex flex-col shadow-2xl text-[#141413]"
+        transition={{ type: "spring", stiffness: 300, damping: 30 }} drag="x" dragConstraints={{left:0,right:0}} dragElastic={0.18} onDragEnd={(_,info)=>{if(info.offset.x<-70)handleNext();else if(info.offset.x>70)handlePrev();}}
+        className="relative w-full h-full sm:h-[88vh] md:h-[600px] sm:max-w-md md:max-w-4xl bg-white sm:rounded-[28px] border border-black/10 overflow-hidden flex flex-col shadow-2xl text-[#141413]"
         onMouseDown={handleHoldStart}
         onMouseUp={handleHoldEnd}
         onTouchStart={handleHoldStart}

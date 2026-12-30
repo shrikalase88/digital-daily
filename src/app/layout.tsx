@@ -9,7 +9,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#F7F6F2",
+  themeColor: [{media:"(prefers-color-scheme: light)",color:"#F7F6F2"},{media:"(prefers-color-scheme: dark)",color:"#090d13"}],
 };
 
 export const metadata: Metadata = {
@@ -65,8 +65,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full bg-[#F7F6F2] font-sans text-[#141413] selection:bg-[#141413]/15 selection:text-[#141413]">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <body className="min-h-full font-sans">
+        <script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem('digital-daily-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}`}} />
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
         <div id="main-content">{children}</div>
         <PwaRegister />
