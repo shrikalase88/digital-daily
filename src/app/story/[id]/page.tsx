@@ -19,5 +19,5 @@ export default async function StoryPage({params}:{params:Promise<{id:string}>}){
  <h2 className="mt-5 text-sm font-semibold">Why it matters</h2><p className="mt-2 text-sm leading-relaxed text-zinc-700">{whyItMatters(a)}</p>
  <p className="mt-4 text-[11px] text-zinc-500">Headline/summary/image belong to {a.source}. Digital Daily does not reproduce the full article.</p>
  <a href={a.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex rounded-lg bg-[#1d1d1f] px-4 py-2.5 text-sm font-medium text-white">Read full story at {a.source} ↗</a></section>
- {rel.length>0&&<><h2 className="mt-8 font-[family-name:var(--font-editorial)] text-xl font-bold">Related stories</h2><div className="mt-4 grid gap-4 sm:grid-cols-2">{rel.map(x=><NewsCard key={x.id} article={x}/>)}</div></>}
+ {rel.length>0&&<><h2 className="mt-8 font-[family-name:var(--font-editorial)] text-xl font-bold">Related stories</h2><div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">{rel.map(x=><NewsCard key={x.id} article={x}/>)}</div></>}
  </main><Footer/></div>}

@@ -75,7 +75,7 @@ export default function StockWidget() {
   const isOpen = stocks.marketStatus === "open";
 
   return (
-    <div className="editorial-surface min-w-0 rounded-2xl p-4 min-[390px]:p-5">
+    <div className="editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] pb-2.5">
         <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
           Markets
@@ -88,7 +88,7 @@ export default function StockWidget() {
 
       <div className="divide-y divide-black/[0.06]">
         {stocks.bse && (
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 first:pt-0 last:pb-0">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 first:pt-0 last:pb-0">
             <div>
               <p className="text-xs font-medium text-zinc-600">BSE Sensex</p>
               <p className="font-mono text-base font-semibold text-[#1d1d1f] tabular-nums">
@@ -98,7 +98,7 @@ export default function StockWidget() {
                 })}
               </p>
             </div>
-            <div className="text-right font-mono tabular-nums">
+            <div className="min-w-0 shrink-0 text-right font-mono tabular-nums">
               <p
                 className={`text-xs font-semibold ${
                   stocks.bse.change >= 0 ? "text-emerald-700" : "text-rose-700"
@@ -116,7 +116,7 @@ export default function StockWidget() {
         )}
 
         {stocks.nse && (
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 first:pt-0 last:pb-0">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 first:pt-0 last:pb-0">
             <div>
               <p className="text-xs font-medium text-zinc-600">Nifty 50</p>
               <p className="font-mono text-base font-semibold text-[#1d1d1f] tabular-nums">
@@ -126,7 +126,7 @@ export default function StockWidget() {
                 })}
               </p>
             </div>
-            <div className="text-right font-mono tabular-nums">
+            <div className="min-w-0 shrink-0 text-right font-mono tabular-nums">
               <p
                 className={`text-xs font-semibold ${
                   stocks.nse.change >= 0 ? "text-emerald-700" : "text-rose-700"
@@ -144,7 +144,7 @@ export default function StockWidget() {
         )}
       </div>
       {stocks.instruments && stocks.instruments.length>0 && (
-        <div className="mt-3 grid grid-cols-1 gap-2 min-[390px]:grid-cols-2">
+        <div className="mt-3 grid w-full max-w-full grid-cols-[minmax(0,1fr)] gap-2 min-[430px]:grid-cols-2">
           {stocks.instruments.map(inst=>{
             const s=inst.series||[]; const min=Math.min(...s,inst.price), max=Math.max(...s,inst.price); const range=(max-min)||1;
             const pts=s.map((v,i)=>`${(i/Math.max(1,s.length-1))*100},${28-((v-min)/range)*24}`).join(" ");

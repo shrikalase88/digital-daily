@@ -53,7 +53,7 @@ export default function NewsCard({
   /* ── 1. Compact Wire List Mode ── */
   if (viewMode === "compact") {
     return (
-      <article className="group relative flex items-center justify-between gap-4 border-b border-black/[0.07] py-3.5 px-2 transition-colors hover:bg-white/80 rounded-lg">
+      <article className="group relative flex w-full max-w-full min-w-0 items-center justify-between gap-3 border-b border-black/[0.07] py-3.5 px-2 transition-colors hover:bg-white/80 rounded-lg">
         <a
           href={`/story/${article.id}`}
           className="absolute inset-0 z-0"
@@ -73,7 +73,7 @@ export default function NewsCard({
           </h3>
         </div>
 
-        <ArticleThumbnail article={article} className="aspect-[4/3] w-[84px] rounded-lg min-[390px]:w-[96px]" sizes="96px" />
+        <ArticleThumbnail article={article} className="aspect-[4/3] w-[76px] shrink-0 rounded-lg min-[390px]:w-[96px]" sizes="96px" />
         <div className="flex items-center gap-1 shrink-0 z-20">
           <button
             onClick={(e) => {
@@ -98,7 +98,7 @@ export default function NewsCard({
   /* ── 2. Visual Magazine Card Mode ── */
   if (viewMode === "visual") {
     return (
-      <article className="group relative flex flex-col aspect-[4/5] rounded-2xl overflow-hidden editorial-surface editorial-card">
+      <article className="group relative flex w-full max-w-full min-w-0 flex-col aspect-[4/5] rounded-2xl overflow-hidden editorial-surface editorial-card">
         <a
           href={`/story/${article.id}`}
           className="absolute inset-0 z-0"
@@ -167,7 +167,7 @@ export default function NewsCard({
 
   /* ── 3. Default Editorial Grid Card ── */
   return (
-    <motion.article initial={reduce?false:{opacity:0}} whileInView={{opacity:1}} viewport={{once:true,margin:"-40px"}} transition={{duration:.25}} className="editorial-surface editorial-card group relative flex h-full w-full flex-col overflow-hidden rounded-2xl">
+    <motion.article initial={reduce?false:{opacity:0}} whileInView={{opacity:1}} viewport={{once:true,margin:"-40px"}} transition={{duration:.25}} className="editorial-surface editorial-card group relative flex h-full w-full max-w-full min-w-0 flex-col overflow-hidden rounded-2xl">
       <a
         href={`/story/${article.id}`}
         className="absolute inset-0 z-0"

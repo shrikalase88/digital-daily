@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="mt-16 border-t border-black/[0.08] bg-[#f5f5f7]">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-12 pb-[calc(3rem+env(safe-area-inset-bottom,0px))] sm:px-6 lg:px-8">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <span className="font-[family-name:var(--font-editorial)] text-lg font-bold tracking-tight text-[#1d1d1f]">
               Digital Daily

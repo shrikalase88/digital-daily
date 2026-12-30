@@ -17,7 +17,7 @@ export function SkeletonCard({ hasImage = true }: { hasImage?: boolean }) {
 
 export function SkeletonHero() {
   return (
-    <div className="grid gap-6 lg:grid-cols-12 mb-10">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-12 mb-10">
       <div className="editorial-surface rounded-2xl overflow-hidden lg:col-span-8">
         <div className="aspect-[16/9] w-full dd-shimmer" />
         <div className="p-6 space-y-3">
@@ -43,7 +43,7 @@ export function SkeletonHero() {
 
 export function SkeletonGrid() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {[...Array(8)].map((_, i) => (
         <SkeletonCard key={i} hasImage />
       ))}

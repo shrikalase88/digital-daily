@@ -25,7 +25,7 @@ export default function WeatherWidget({
 
   return (
     <>
-      <div className="editorial-surface min-w-0 rounded-2xl p-4 min-[390px]:p-5">
+      <div className="editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] pb-2.5">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
             Weather
@@ -85,8 +85,8 @@ export default function WeatherWidget({
 
         {weather && (
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+            <div className="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <span className="text-3xl">{weather.icon}</span>
                 <div>
                   <div className="flex items-baseline gap-0.5">
@@ -115,7 +115,7 @@ export default function WeatherWidget({
             </div>
 
             {!compact && weather.hourly && weather.hourly.length>0 && (
-              <div className="flex gap-2 overflow-x-auto no-scrollbar pt-2.5 border-t border-black/[0.06]" aria-label="Hourly forecast">
+              <div className="flex max-w-full gap-2 overflow-x-auto no-scrollbar pt-2.5 border-t border-black/[0.06]" aria-label="Hourly forecast">
                 {weather.hourly.map(h=><div key={h.time} className="shrink-0 text-center rounded-lg bg-white/70 px-2 py-1.5"><p className="text-[10px] text-zinc-500">{new Date(h.time).toLocaleTimeString("en-IN",{hour:"numeric"})}</p><p aria-hidden="true">{h.icon}</p><p className="font-mono text-[11px] font-semibold">{h.temperature}°</p></div>)}
               </div>)}
             {!compact && weather.daily && weather.daily.length>0 && (
