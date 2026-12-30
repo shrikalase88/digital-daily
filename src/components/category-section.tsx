@@ -24,7 +24,7 @@ export default function CategorySection({
   const gridClass =
     viewMode === "compact"
       ? "news-compact-grid"
-      : "dd-snap no-scrollbar -mx-4 px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-2 [&>*]:w-[82%] [&>*]:shrink-0 sm:[&>*]:w-auto";
+      : "dd-snap no-scrollbar -mx-3 px-3 min-[390px]:-mx-4 min-[390px]:px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-2 [&>*]:w-[min(82vw,340px)] [&>*]:min-w-0 [&>*]:shrink-0 sm:[&>*]:w-auto";
 
   return (
     <section className="mb-12">

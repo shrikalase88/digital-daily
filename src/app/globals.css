@@ -204,3 +204,18 @@ html[data-theme="dark"] .text-zinc-700{color:#d6dce5!important}
 html[data-theme="dark"] .border-black\/\[0\.08\],html[data-theme="dark"] .border-black\/10,html[data-theme="dark"] .border-black\/\[0\.07\]{border-color:var(--hairline)!important}
 html[data-theme="dark"] input{background:var(--surface-muted);color:var(--foreground)}
 @media(prefers-reduced-motion:reduce){.dd-marquee,.dd-shimmer,.dd-rise{animation:none!important}.editorial-card:hover{transform:none}}
+
+/* Responsive polish */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip}
+img,iframe,pre{max-width:100%}
+h1,h2,h3,p,span,a,button{overflow-wrap:break-word}
+.dd-on-dark{background:#fff!important;color:#09090b!important}
+html[data-theme="dark"] .dd-on-dark{background:#fff!important;color:#09090b!important}
+.dd-touch{min-height:44px;min-width:44px}
+@media(max-width:390px){.dd-hero-title{font-size:1.65rem!important;line-height:1.08!important}}
+@media(max-width:360px){main{padding-left:.75rem!important;padding-right:.75rem!important}}
+@media(max-width:768px){button,a[role="button"]{min-height:40px}.dd-snap{scroll-padding-inline:.75rem}}
+@media(min-width:1440px){.max-w-7xl{max-width:1440px}}
+.dd-no-image{background:radial-gradient(circle at 18% 12%,rgba(124,58,237,.85),transparent 48%),radial-gradient(circle at 88% 18%,rgba(8,145,178,.8),transparent 45%),linear-gradient(145deg,#27272a,#090d13)}
+.dd-score-wrap{white-space:normal!important;overflow-wrap:anywhere}

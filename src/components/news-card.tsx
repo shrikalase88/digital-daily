@@ -121,7 +121,7 @@ export default function NewsCard({
             />
           </>
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#EFECE6] via-[#D8D2C4] to-[#B9AE97]" aria-hidden="true" />
+          <div className="absolute inset-0 dd-no-image" aria-hidden="true" />
         )}
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 z-10" />
@@ -129,7 +129,7 @@ export default function NewsCard({
         <div className="relative z-20 p-3.5 flex items-center justify-end gap-1.5">
           <button
             onClick={handleShare}
-            className="p-1.5 rounded-lg bg-black/50 backdrop-blur-sm border border-white/15 text-zinc-200 hover:text-white transition-colors"
+            className="grid h-11 w-11 place-items-center rounded-lg bg-black/50 backdrop-blur-sm border border-white/15 text-zinc-200 hover:text-white transition-colors"
             aria-label="Share"
           >
             {copied ? <Check size={13} className="text-emerald-400" /> : <Share2 size={13} />}
@@ -140,7 +140,7 @@ export default function NewsCard({
               e.stopPropagation();
               toggleBookmark(article.id);
             }}
-            className={`p-1.5 rounded-lg backdrop-blur-sm border transition-colors ${
+            className={`grid h-11 w-11 place-items-center rounded-lg backdrop-blur-sm border transition-colors ${
               isBookmarked
                 ? "bg-amber-500/25 border-amber-400/50 text-amber-300"
                 : "bg-black/50 border-white/15 text-zinc-200 hover:text-white"
@@ -172,6 +172,7 @@ export default function NewsCard({
         aria-label={article.title}
       />
 
+      {!showImage && <div className="dd-no-image relative aspect-[16/7] w-full shrink-0" aria-hidden="true"><span className="absolute bottom-3 left-4 text-[10px] font-bold uppercase tracking-[.18em] text-white/85">{article.source}</span></div>}
       {showImage && (
         <div className="relative w-full bg-[#EFECE6] overflow-hidden shrink-0 z-10 pointer-events-none">
           <div className="relative aspect-[16/10] w-full">
@@ -221,7 +222,7 @@ export default function NewsCard({
           <div className="flex items-center gap-1 shrink-0 relative z-20 pointer-events-auto">
             <button
               onClick={handleShare}
-              className="p-1.5 text-zinc-400 hover:text-[#141413] transition-colors rounded-md sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
+              className="grid h-11 w-11 place-items-center text-zinc-400 hover:text-[#141413] transition-colors rounded-md sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
               aria-label="Share story"
             >
               {copied ? <Check size={13} className="text-emerald-700" /> : <Share2 size={13} />}
@@ -233,7 +234,7 @@ export default function NewsCard({
                 e.stopPropagation();
                 toggleBookmark(article.id);
               }}
-              className={`p-1.5 rounded-md transition-all ${
+              className={`grid h-11 w-11 place-items-center rounded-md transition-all ${
                 isBookmarked
                   ? "text-amber-600 opacity-100"
                   : "text-zinc-400 hover:text-[#141413] sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"

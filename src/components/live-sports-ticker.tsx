@@ -39,7 +39,7 @@ export function LiveSportsTicker({
     <>
       <div className="w-full bg-zinc-950 text-white border-b border-white/10 shadow-lg shadow-zinc-950/10">
         <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="flex h-9 items-center justify-between gap-3">
+          <div className="flex min-h-9 items-center justify-between gap-3 py-1">
             <div
               className="dd-marquee-wrap relative flex-1 overflow-hidden"
               style={{
@@ -61,8 +61,8 @@ export function LiveSportsTicker({
                   <span>{sportsOnly ? "No scores available right now — check back shortly." : "Markets, weather and scores are unavailable right now — the news feed below is unaffected."}</span>
                 </div>
               ) : (
-<div className="overflow-hidden"><div className="dd-marquee items-center gap-5 text-[11px] whitespace-nowrap">
-<div className="flex items-center gap-5 pr-5">
+<div className={sportsOnly?"overflow-visible":"overflow-hidden"}><div className={sportsOnly?"flex flex-col gap-2 text-[11px]":"dd-marquee items-center gap-5 text-[11px] whitespace-nowrap"}>
+<div className={sportsOnly?"flex flex-col items-start gap-2 dd-score-wrap":"flex items-center gap-5 pr-5"}>
                   {/* Weather */}
                   {!sportsOnly && weather && (
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -173,7 +173,7 @@ export function LiveSportsTicker({
                     </div>
                   ))}
 </div>
-<div className="flex items-center gap-5 pr-5" aria-hidden="true" inert>
+{!sportsOnly && <div className="flex items-center gap-5 pr-5" aria-hidden="true" inert>
                   {/* Weather */}
                   {!sportsOnly && weather && (
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -283,7 +283,7 @@ export function LiveSportsTicker({
                       </span>
                     </div>
                   ))}
-</div>
+</div>}
 </div></div>
               )}
             </div>
