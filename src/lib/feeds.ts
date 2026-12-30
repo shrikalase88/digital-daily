@@ -53,8 +53,7 @@ const FEEDS: FeedConfig[] = [
   { url: "https://www.motorsport.com/rss/f1/news/", source: "Motorsport.com", category: "Sports", region: "Global", timeout: 6000 },
 ];
 
-export const FEED_SOURCES: string[] = Array.from(new Set(FEEDS.map((f) => f.source))).sort();
-export const FEED_SOURCE_COUNT = FEED_SOURCES.length;
+export { FEED_SOURCES, FEED_SOURCE_COUNT } from "./sources";
 
 export function canonicalUrlKey(raw: string): string {
   try {

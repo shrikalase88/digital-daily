@@ -20,6 +20,7 @@ import { CATEGORIES, REGIONS } from "@/lib/types";
 import { handleError } from "@/lib/utils";
 import ForYou from "@/components/for-you";
 import SponsorSlot from "@/components/sponsor-slot";
+import { FEED_SOURCES } from "@/lib/sources";
 
 const FEATURED_COUNT = 4;
 
@@ -125,10 +126,7 @@ export default function HomeClient({
     }
   }, [hasInitial, fetchNews]);
 
-  const allSources = useMemo(() => {
-    const sourceSet = new Set(articles.map((a) => a.source));
-    return Array.from(sourceSet).sort();
-  }, [articles]);
+  const allSources = useMemo(() => Array.from(new Set([...FEED_SOURCES, ...articles.map((a) => a.source)])).sort(), [articles]);
 
   const activeSources = useMemo(
     () => allSources.filter((s) => !disabledSources.includes(s)),
@@ -309,6 +307,7 @@ export default function HomeClient({
             {/* Search, Sources & View Switcher */}
             <div className="flex items-center gap-2 flex-1 md:max-w-md justify-end">
               <SearchBar
+                value={searchQuery}
                 onSearch={setSearchQuery}
                 sources={allSources}
                 activeSources={activeSources}
@@ -323,7 +322,7 @@ export default function HomeClient({
         )}
 
         {!loading && !activeCategory && !searchQuery.trim() && (
-          <section className="mb-6 rounded-2xl border border-black/[0.08] bg-white/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+          <section className="mb-4 rounded-2xl border border-black/[0.08] bg-white/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
             <div>
               <h1 className="font-[family-name:var(--font-editorial)] text-lg font-bold text-[#141413]">India + world, in a 5-minute daily briefing</h1>
               <p className="text-xs text-zinc-600 mt-1">Curated headlines with source and publish time on every story. Free today — Pro waitlist for alerts, audio and cross-device saved stories.</p>
@@ -331,14 +330,13 @@ export default function HomeClient({
             <a href="/pricing" className="shrink-0 rounded-lg bg-[#141413] px-3.5 py-2 text-xs font-medium text-white">Join Pro waitlist</a>
           </section>
         )}
-        {!loading && !activeCategory && !searchQuery.trim() && <><ForYou articles={searchFiltered} /><SponsorSlot /></>}
-        {!loading && searchQuery.trim() && (
+                {!loading && searchQuery.trim() && (
           <p className="mb-4 text-xs text-zinc-600">{searchFiltered.length} result{searchFiltered.length === 1 ? "" : "s"} for “{searchQuery.trim()}” in today&apos;s feed + your on-device archive{activeRegion !== "All" ? ` (${REGION_LABELS[activeRegion]} edition)` : ""}.</p>
         )}
         {!loading && searchQuery.trim() && searchFiltered.length === 0 && (
           <div className="editorial-surface rounded-2xl p-10 text-center mb-8">
             <p className="text-sm font-medium text-[#141413]">No stories match “{searchQuery.trim()}”</p>
-            <p className="mt-1 text-xs text-zinc-600">Search covers today&apos;s feed only. Try a shorter term, or clear search / switch to All Editions.</p>
+            <p className="mt-1 text-xs text-zinc-600">Search covers today&apos;s feed plus your on-device archive. Try a shorter term, or clear search / switch to All Editions.</p>
             <button onClick={() => { setSearchQuery(""); handleRegionChange("All"); }} className="mt-4 rounded-lg border border-black/10 bg-white px-3.5 py-1.5 text-xs">Clear search</button>
           </div>
         )}
@@ -350,6 +348,7 @@ export default function HomeClient({
         {!activeCategory && !loading && searchFiltered.length > 0 && (
           <HeroSection featured={featured} trending={topBriefing} />
         )}
+        {!loading && !activeCategory && !searchQuery.trim() && <><ForYou articles={searchFiltered} /><SponsorSlot /></>}
 
         {/* Active Category Page View */}
         {activeCategory && !loading && (

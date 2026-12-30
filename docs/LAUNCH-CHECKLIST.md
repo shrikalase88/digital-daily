@@ -32,3 +32,8 @@ sitemap/robots/OG/JSON-LD, waitlist API (`/api/waitlist`).
   `/embed`, `/widget`, `/manifest.webmanifest`, `/sitemap.xml`, `/robots.txt`
 - Waitlist with and without `WAITLIST_WEBHOOK_URL` (503 honest fallback).
 - Mobile 360–390px, keyboard focus, reduced motion, offline reload.
+
+## Meta-grade 8+ gate (code vs external)
+Code-complete: embed allowlist + customisation, validated/stale-labelled markets, single source truth, robust audio, B2B docs/status/methodology, entitlements guard (client cannot self-grant Pro).
+External before Paid/B2B >8: publisher/image licences, custom domain + business email, auth provider + DB + push, payment gateway + GST/refund, email provider + SPF/DKIM/DMARC, signed SLA/DPA, measured uptime monitoring, paying pilot proof.
+Production env: set EMBED_ALLOWED_ORIGINS to customer origins (not *), NEXT_PUBLIC_CHECKOUT_URL only after billing live.

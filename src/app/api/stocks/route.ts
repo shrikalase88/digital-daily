@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { RATE_LIMIT, getClientIP, checkRateLimit, cacheStore, CACHE_TTL } from "@/lib/middleware";
 import { circuitBreakers, CircuitState } from "@/lib/circuit-breaker";
+import { validateQuotes } from "@/lib/market-validation";
 
 export const dynamic = "force-dynamic";
 
@@ -119,11 +120,14 @@ export async function GET(request: NextRequest) {
       fetchNSENifty(),
       ...INSTRUMENTS.map(([code,name]) => fetchYahooIndex(code,name)),
     ]);
-    const instruments = extra.flatMap((r,i)=> r.status==="fulfilled"&&r.value ? [{...r.value, unit: INSTRUMENTS[i][2]}] : []);
+    const rawInstruments = extra.flatMap((r,i)=> r.status==="fulfilled"&&r.value ? [{...r.value, unit: INSTRUMENTS[i][2]}] : []);
+    const validated = validateQuotes(rawInstruments); const instruments = validated.quotes; const validationIssues = validated.issues;
 
     // Handle circuit breaker open state
-    const bseData = bse.status === "fulfilled" ? bse.value : null;
-    const nseData = nse.status === "fulfilled" ? nse.value : null;
+    const idxValidated = validateQuotes([bse,nse].flatMap(r=>r.status==="fulfilled"&&r.value?[r.value]:[]));
+    validationIssues.push(...idxValidated.issues);
+    const bseData = idxValidated.quotes.find(q=>q.symbol==="BSE Sensex") ?? null;
+    const nseData = idxValidated.quotes.find(q=>q.symbol==="NSE Nifty") ?? null;
 
     if (!bseData && !nseData) {
       // Try to serve stale cache
@@ -169,23 +173,12 @@ export async function GET(request: NextRequest) {
     }
 
     const data = {
-      bse: bseData || {
-        symbol: "BSE Sensex",
-        price: 0,
-        change: 0,
-        changePercent: 0,
-        lastUpdated: new Date().toISOString(),
-      },
-      nse: nseData || {
-        symbol: "NSE Nifty",
-        price: 0,
-        change: 0,
-        changePercent: 0,
-        lastUpdated: new Date().toISOString(),
-      },
+bse: bseData, nse: nseData,
       marketStatus,
       marketStatusLabel,
       instruments,
+      validationIssues,
+      validatedAt: new Date().toISOString(),
       source: "Yahoo Finance",
       disclaimer: "Delayed/reference data, not for trading. Gold/crude are global futures, not Indian retail prices.",
     };

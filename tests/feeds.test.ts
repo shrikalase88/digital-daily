@@ -97,4 +97,30 @@ assert.equal(classifyArticle({title:"Sensex jumps as earnings beat estimates",de
 assert.equal(classifyArticle({title:"Local council meets",description:"",category:"Politics & World"}),"Politics & World");
 assert.equal(categoryFromSlug("finance-corporate"),"Finance & Corporate");
 assert.ok(accessLabel("NY Times").includes("paywall"));
+import { validateQuotes } from "../src/lib/market-validation";
+import { resolveEntitlements } from "../src/lib/entitlements";
+import { FEED_SOURCES as SHARED_SOURCES } from "../src/lib/sources";
+assert.deepEqual(FEED_SOURCES, SHARED_SOURCES);
+assert.ok(FEED_SOURCES.includes("Yahoo Finance"));
+const now=Date.parse("2026-12-30T16:30:00Z");
+const good=validateQuotes([
+ {symbol:"USD / INR",price:89.5,change:0.1,changePercent:0.1,lastUpdated:"2026-12-30T10:00:00Z"},
+ {symbol:"EUR / INR",price:105,change:0.1,changePercent:0.1,lastUpdated:"2026-12-30T10:00:00Z"},
+ {symbol:"Bitcoin",price:90000,change:100,changePercent:0.1,lastUpdated:"2026-12-30T16:00:00Z"},
+],now);
+assert.equal(good.quotes.length,3); assert.equal(good.quotes[0].stale,true);
+const bad=validateQuotes([
+ {symbol:"USD / INR",price:93.68,change:0,changePercent:0,lastUpdated:"2026-12-30T10:00:00Z"},
+ {symbol:"EUR / INR",price:150,change:0,changePercent:0,lastUpdated:"2026-12-30T10:00:00Z"},
+ {symbol:"Bitcoin",price:48765,change:0,changePercent:60,lastUpdated:"2027-01-01T00:00:00Z"},
+ {symbol:"Gold (COMEX)",price:10,change:0,changePercent:0,lastUpdated:"2026-12-30T10:00:00Z"},
+],now);
+assert.equal(bad.quotes.length,1); assert.ok(bad.issues.length>=3);
+assert.equal(resolveEntitlements({plan:"pro",status:"active",source:"local-preview"}).plan,"free");
+assert.equal(resolveEntitlements({plan:"pro",status:"active",source:"server"}).plan,"pro");
+// Embed headers contract: widget must not inherit frame denial
+import { readFileSync } from "node:fs";
+const cfg=readFileSync(new URL("../next.config.ts",import.meta.url),"utf8");
+assert.ok(cfg.includes("EMBED_ALLOWED_ORIGINS")); assert.ok(cfg.includes('source: "/widget"'));
+assert.ok(cfg.includes("frame-src 'self'"));
 console.log("All feeds utility checks passed.");
