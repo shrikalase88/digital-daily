@@ -21,7 +21,7 @@ export default function PulseDrawer({ isOpen, onClose }: PulseDrawerProps) {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/45 backdrop-blur-xs">
+      <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/45 ">
         <div className="absolute inset-0" onClick={onClose} />
 
         <motion.div
@@ -29,13 +29,13 @@ export default function PulseDrawer({ isOpen, onClose }: PulseDrawerProps) {
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
           transition={{ type: "spring", stiffness: 320, damping: 32 }}
-          className="relative w-full max-w-[min(32rem,100vw)] editorial-surface border-t rounded-t-[32px] p-5 sm:p-6 max-h-[85vh] overflow-y-auto no-scrollbar shadow-2xl z-10 text-[#141413]"
+          className="relative w-full max-w-[min(32rem,100vw)] editorial-surface border-t rounded-t-3xl p-5 sm:p-6 max-h-[85vh] overflow-y-auto no-scrollbar shadow-xl z-10 text-[#1d1d1f]"
         >
           <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-black/15" />
 
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="font-[family-name:var(--font-editorial)] text-2xl font-bold text-[#141413]">Pulse</h3>
+              <h3 className="font-[family-name:var(--font-editorial)] text-2xl font-bold text-[#1d1d1f]">Pulse</h3>
               <p className="text-[11px] text-zinc-500">
                 Markets, sports &amp; weather — delayed/reference data, see as-of times
               </p>
@@ -43,14 +43,14 @@ export default function PulseDrawer({ isOpen, onClose }: PulseDrawerProps) {
 
             <button
               onClick={onClose}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white border border-black/10 text-zinc-500 hover:text-[#141413] transition-colors"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white border border-black/10 text-zinc-500 hover:text-[#1d1d1f] transition-colors"
               aria-label="Close"
             >
               <X size={15} />
             </button>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-[#EFECE6] rounded-xl mb-4 border border-black/[0.06]">
+          <div className="flex items-center gap-1 p-1 bg-[#f5f5f7] rounded-xl mb-4 border border-black/[0.06]">
             {(
               [
                 { id: "all", label: "Overview" },
@@ -64,8 +64,8 @@ export default function PulseDrawer({ isOpen, onClose }: PulseDrawerProps) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 min-h-11 py-1.5 text-xs font-medium rounded-lg transition-colors ${
                   activeTab === tab.id
-                    ? "bg-white text-[#141413] shadow-2xs"
-                    : "text-zinc-600 hover:text-[#141413]"
+                    ? "bg-white text-[#1d1d1f] shadow-2xs"
+                    : "text-zinc-600 hover:text-[#1d1d1f]"
                 }`}
               >
                 {tab.label}

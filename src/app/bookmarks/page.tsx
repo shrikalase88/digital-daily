@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo, useTransition } from "react";
 import Link from "next/link";
-import { Bookmark, Sparkles, ArrowLeft } from "lucide-react";
+import { Bookmark, Newspaper, ArrowLeft } from "lucide-react";
 import NewsCard from "@/components/news-card";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import type { Article } from "@/lib/types";
@@ -54,20 +54,20 @@ export default function BookmarksPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#F7F6F2] pb-mobile-dock">
+    <div className="relative min-h-screen bg-[#fbfbfd] pb-mobile-dock">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="flex h-9 w-9 items-center justify-center rounded-xl editorial-surface text-zinc-600 hover:text-[#141413] transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-xl editorial-surface text-zinc-600 hover:text-[#1d1d1f] transition-colors"
               aria-label="Back to home"
             >
               <ArrowLeft size={16} />
             </Link>
             <div>
-              <h1 className="font-[family-name:var(--font-editorial)] text-xl sm:text-2xl font-bold text-[#141413] tracking-tight flex items-center gap-2">
-                <Bookmark size={18} className="text-[#141413]" />
+              <h1 className="font-[family-name:var(--font-editorial)] text-xl sm:text-2xl font-bold text-[#1d1d1f] tracking-tight flex items-center gap-2">
+                <Bookmark size={18} className="text-[#1d1d1f]" />
                 Saved Stories
               </h1>
               <p className="text-xs text-zinc-500">
@@ -88,13 +88,13 @@ export default function BookmarksPage() {
         {bookmarkIds.length === 0 && (
           <div className="editorial-surface rounded-2xl p-12 text-center max-w-md mx-auto my-12">
             <Bookmark size={32} className="mx-auto mb-3 text-zinc-400" />
-            <h3 className="text-base font-semibold text-[#141413] mb-1">No saved stories</h3>
+            <h3 className="text-base font-semibold text-[#1d1d1f] mb-1">No saved stories</h3>
             <p className="text-xs text-zinc-600 mb-5">
               Tap the bookmark icon on any story to save it here.
             </p>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#141413] text-white text-xs font-semibold px-4 py-2 hover:bg-zinc-800 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#1d1d1f] text-white text-xs font-semibold px-4 py-2 hover:bg-zinc-800 transition-colors"
             >
               Browse Top Stories
             </Link>
@@ -103,13 +103,13 @@ export default function BookmarksPage() {
 
         {!loading && bookmarkIds.length > 0 && articles.length === 0 && (
           <div className="editorial-surface rounded-2xl p-12 text-center max-w-md mx-auto my-12">
-            <Sparkles size={28} className="mx-auto mb-3 text-zinc-400" />
+            <Newspaper size={28} className="mx-auto mb-3 text-zinc-400" />
             <p className="text-sm text-zinc-600">
               Saved articles are not in today&apos;s feed or your on-device archive yet. Open the home feed once to rebuild the archive.
             </p>
             <Link
               href="/"
-              className="mt-4 inline-block rounded-lg border border-black/10 bg-[#EFECE6] px-4 py-2 text-xs text-[#141413] hover:bg-black/10 transition-colors"
+              className="mt-4 inline-block rounded-lg border border-black/10 bg-[#f5f5f7] px-4 py-2 text-xs text-[#1d1d1f] hover:bg-black/10 transition-colors"
             >
               Back to News
             </Link>
@@ -119,7 +119,7 @@ export default function BookmarksPage() {
         {savedArticles.length > 0 && (
           <div className="mb-5 flex flex-wrap items-center gap-2 text-xs">
             {["All", "Politics & World", "Technology", "Finance & Corporate", "Sports"].map((f) => (
-              <button key={f} onClick={() => setFolder(f)} aria-pressed={folder===f} className={`rounded-full px-3 py-1.5 ${folder===f?"bg-[#141413] text-white":"border border-black/10 bg-white"}`}>{f}</button>
+              <button key={f} onClick={() => setFolder(f)} aria-pressed={folder===f} className={`rounded-full px-3 py-1.5 ${folder===f?"bg-[#1d1d1f] text-white":"border border-black/10 bg-white"}`}>{f}</button>
             ))}
             <button onClick={exportSaved} className="rounded-full border border-black/10 bg-white px-3 py-1.5">Export saved (JSON)</button>
             <span className="text-zinc-500">Folders = sections · stored on this device; use sync code on home to move devices</span>

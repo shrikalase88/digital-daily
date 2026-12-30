@@ -1,6 +1,5 @@
 import NewsCard from "@/components/news-card";
 import type { Article, Category } from "@/lib/types";
-import { getCategoryTheme } from "@/lib/themes";
 import type { ViewMode } from "./view-mode-toggle";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -19,19 +18,14 @@ export default function CategorySection({
 }) {
   const sorted = [...articles].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
   const displayArticles = sorted.slice(0, 4);
-  const theme = getCategoryTheme(category);
 
-  const gridClass =
-    viewMode === "compact"
-      ? "news-compact-grid"
-      : "dd-snap no-scrollbar -mx-3 px-3 min-[390px]:-mx-4 min-[390px]:px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-2 [&>*]:w-[min(82vw,340px)] [&>*]:min-w-0 [&>*]:shrink-0 sm:[&>*]:w-auto";
+  const gridClass = viewMode === "compact" ? "news-compact-grid" : "grid gap-4 sm:grid-cols-2";
 
   return (
     <section className="mb-12">
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex items-center justify-between border-t border-black/[0.08] pt-6">
         <div className="flex items-center gap-2.5">
-          <span className={`h-7 w-1.5 rounded-full ${theme.accentBar}`} />
-          <h2 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
+          <h2 className="font-[family-name:var(--font-editorial)] text-[22px] sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
             {category}
           </h2>
         </div>
@@ -39,7 +33,7 @@ export default function CategorySection({
         <Link
           href={`/section/${CATEGORY_SLUGS[category]}`}
           onClick={() => onCategoryChange?.(category)}
-          className="group inline-flex items-center gap-1 text-xs font-medium text-zinc-600 hover:text-[#141413] transition-colors"
+          className="group inline-flex items-center gap-1 text-xs font-medium text-zinc-600 hover:text-[#1d1d1f] transition-colors"
         >
           <span>See all ({articles.length})</span>
           <ArrowRight
@@ -50,7 +44,7 @@ export default function CategorySection({
       </div>
 
       {displayArticles.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-black/10 bg-white/60 p-4 text-xs text-zinc-600">No {category} stories in this edition right now. Try All Editions for the full feed.</p>
+        <p className="rounded-2xl border border-black/[0.08] bg-white p-4 text-xs text-zinc-600">No {category} stories in this edition right now. Try All Editions for the full feed.</p>
       ) : (
       <div className={gridClass}>
         {displayArticles.map((article, i) => (

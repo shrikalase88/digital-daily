@@ -67,7 +67,7 @@ export default function NewsCard({
               {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
             </span>
           </div>
-          <h3 className="text-sm font-medium text-[#141413] leading-snug line-clamp-2 group-hover:text-black transition-colors">
+          <h3 className="text-sm font-medium text-[#1d1d1f] leading-snug line-clamp-2 group-hover:text-black transition-colors">
             {article.title}
           </h3>
         </div>
@@ -82,7 +82,7 @@ export default function NewsCard({
             className={`p-1.5 rounded-md transition-colors ${
               isBookmarked
                 ? "text-amber-600"
-                : "text-zinc-400 hover:text-[#141413]"
+                : "text-zinc-400 hover:text-[#1d1d1f]"
             }`}
             aria-label={isBookmarked ? "Remove bookmark" : "Bookmark article"}
           >
@@ -96,7 +96,7 @@ export default function NewsCard({
   /* ── 2. Visual Magazine Card Mode ── */
   if (viewMode === "visual") {
     return (
-      <article className="group relative flex flex-col aspect-[4/5] rounded-[24px] shadow-xl overflow-hidden editorial-surface editorial-card">
+      <article className="group relative flex flex-col aspect-[4/5] rounded-2xl overflow-hidden editorial-surface editorial-card">
         <a
           href={`/story/${article.id}`}
           className="absolute inset-0 z-0"
@@ -105,7 +105,7 @@ export default function NewsCard({
 
         {showImage ? (
           <>
-            {!imgLoaded && <div className="absolute inset-0 bg-[#EFECE6] animate-pulse" />}
+            {!imgLoaded && <div className="absolute inset-0 bg-[#f5f5f7] animate-pulse" />}
             <Image
               src={article.imageUrl!}
               alt={article.title}
@@ -113,7 +113,7 @@ export default function NewsCard({
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               priority={priority}
               loading={priority ? "eager" : "lazy"}
-              className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+              className={`object-cover  ${
                 imgLoaded ? "opacity-100" : "opacity-0"
               }`}
               onLoad={() => setImgLoaded(true)}
@@ -121,15 +121,15 @@ export default function NewsCard({
             />
           </>
         ) : (
-          <div className="absolute inset-0 dd-no-image" aria-hidden="true" />
+          <div className="absolute inset-0 bg-[#2c2c2e]" aria-hidden="true" />
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 z-10" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-black/55 [mask-image:linear-gradient(to_top,black,transparent)] z-10" />
 
         <div className="relative z-20 p-3.5 flex items-center justify-end gap-1.5">
           <button
             onClick={handleShare}
-            className="grid h-11 w-11 place-items-center rounded-lg bg-black/50 backdrop-blur-sm border border-white/15 text-zinc-200 hover:text-white transition-colors"
+            className="grid h-11 w-11 place-items-center rounded-lg bg-black/60 border border-white/20 text-zinc-200 hover:text-white transition-colors"
             aria-label="Share"
           >
             {copied ? <Check size={13} className="text-emerald-400" /> : <Share2 size={13} />}
@@ -140,7 +140,7 @@ export default function NewsCard({
               e.stopPropagation();
               toggleBookmark(article.id);
             }}
-            className={`grid h-11 w-11 place-items-center rounded-lg backdrop-blur-sm border transition-colors ${
+            className={`grid h-11 w-11 place-items-center rounded-lg border transition-colors ${
               isBookmarked
                 ? "bg-amber-500/25 border-amber-400/50 text-amber-300"
                 : "bg-black/50 border-white/15 text-zinc-200 hover:text-white"
@@ -165,18 +165,18 @@ export default function NewsCard({
 
   /* ── 3. Default Editorial Grid Card ── */
   return (
-    <motion.article initial={reduce?false:{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-40px"}} transition={{duration:.5,ease:[.22,1,.36,1]}} className="editorial-surface editorial-card group relative flex h-full w-full flex-col overflow-hidden rounded-[24px]">
+    <motion.article initial={reduce?false:{opacity:0}} whileInView={{opacity:1}} viewport={{once:true,margin:"-40px"}} transition={{duration:.25}} className="editorial-surface editorial-card group relative flex h-full w-full flex-col overflow-hidden rounded-2xl">
       <a
         href={`/story/${article.id}`}
         className="absolute inset-0 z-0"
         aria-label={article.title}
       />
 
-      {!showImage && <div className="dd-no-image relative aspect-[16/7] w-full shrink-0" aria-hidden="true"><span className="absolute bottom-3 left-4 text-[10px] font-bold uppercase tracking-[.18em] text-white/85">{article.source}</span></div>}
+      {!showImage && <div className="relative aspect-[16/7] w-full shrink-0 bg-[#f5f5f7]" aria-hidden="true"><span className="absolute bottom-3 left-4 text-[10px] font-bold uppercase tracking-[.18em] text-zinc-500">{article.source}</span></div>}
       {showImage && (
-        <div className="relative w-full bg-[#EFECE6] overflow-hidden shrink-0 z-10 pointer-events-none">
+        <div className="relative w-full bg-[#f5f5f7] overflow-hidden shrink-0 z-10 pointer-events-none">
           <div className="relative aspect-[16/10] w-full">
-            {!imgLoaded && <div className="absolute inset-0 bg-[#EFECE6] animate-pulse" />}
+            {!imgLoaded && <div className="absolute inset-0 bg-[#f5f5f7] animate-pulse" />}
             <Image
               src={article.imageUrl!}
               alt={article.title}
@@ -184,7 +184,7 @@ export default function NewsCard({
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               priority={priority}
               loading={priority ? "eager" : "lazy"}
-              className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+              className={`object-cover  ${
                 imgLoaded ? "opacity-100" : "opacity-0"
               }`}
               onLoad={() => setImgLoaded(true)}
@@ -194,9 +194,9 @@ export default function NewsCard({
         </div>
       )}
 
-      <div className="relative p-4 flex flex-col flex-1 min-w-0 z-10 pointer-events-none"><span className={`mb-2 w-fit rounded-full bg-zinc-950/[0.05] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.14em] ${theme.accentText}`}>{theme.shortLabel}</span>
+      <div className="relative p-4 flex flex-col flex-1 min-w-0 z-10 pointer-events-none"><span className={`mb-2 text-[11px] font-semibold uppercase tracking-[.08em] ${theme.accentText}`}>{theme.shortLabel}</span>
         <h3
-          className={`font-semibold text-[#141413] leading-snug tracking-tight group-hover:text-black transition-colors ${
+          className={`font-semibold text-[#1d1d1f] leading-snug tracking-tight group-hover:text-black transition-colors ${
             showImage ? "text-[15px] line-clamp-3" : "text-base line-clamp-3"
           }`}
         >
@@ -222,7 +222,7 @@ export default function NewsCard({
           <div className="flex items-center gap-1 shrink-0 relative z-20 pointer-events-auto">
             <button
               onClick={handleShare}
-              className="grid h-11 w-11 place-items-center text-zinc-400 hover:text-[#141413] transition-colors rounded-md sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
+              className="grid h-11 w-11 place-items-center text-zinc-400 hover:text-[#1d1d1f] transition-colors rounded-md sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
               aria-label="Share story"
             >
               {copied ? <Check size={13} className="text-emerald-700" /> : <Share2 size={13} />}
@@ -237,7 +237,7 @@ export default function NewsCard({
               className={`grid h-11 w-11 place-items-center rounded-md transition-all ${
                 isBookmarked
                   ? "text-amber-600 opacity-100"
-                  : "text-zinc-400 hover:text-[#141413] sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
+                  : "text-zinc-400 hover:text-[#1d1d1f] sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
               }`}
               aria-label={isBookmarked ? "Remove bookmark" : "Bookmark article"}
             >

@@ -15,9 +15,9 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#F7F6F2",
+          background: "#fbfbfd",
           fontFamily: "Georgia, serif",
-          border: "16px solid #EFECE6",
+          border: "16px solid #f5f5f7",
         }}
       >
         <div
@@ -30,7 +30,7 @@ export default async function Image() {
         >
           <span
             style={{
-              color: "#141413",
+              color: "#1d1d1f",
               fontSize: 56,
               fontWeight: 700,
               letterSpacing: "-0.03em",
@@ -56,7 +56,7 @@ export default async function Image() {
             <span
               key={cat}
               style={{
-                color: "#141413",
+                color: "#1d1d1f",
                 fontSize: 15,
                 fontWeight: 600,
                 padding: "8px 18px",

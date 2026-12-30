@@ -8,11 +8,11 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[#F7F6F2] text-[#141413]">
+    <main className="min-h-screen bg-[#fbfbfd] text-[#1d1d1f]">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-600 transition-colors hover:text-[#141413]"
+          className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-600 transition-colors hover:text-[#1d1d1f]"
         >
           <span>←</span>
           <span>Back to Home</span>
@@ -20,7 +20,7 @@ export default function PrivacyPage() {
 
         <div className="editorial-surface rounded-2xl p-8 sm:p-10 space-y-8">
           <div className="space-y-2">
-            <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold tracking-tight text-[#141413]">
+            <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold tracking-tight text-[#1d1d1f]">
               Privacy Policy
             </h1>
             <p className="text-xs text-zinc-500 font-mono">
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
           </p>
 
           <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#141413]">
+            <h2 className="text-lg font-semibold text-[#1d1d1f]">
               1. No Personal Data Collection
             </h2>
             <p className="text-sm leading-relaxed text-zinc-600">
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#141413]">
+            <h2 className="text-lg font-semibold text-[#1d1d1f]">
               2. Cookies and Local Storage
             </h2>
             <p className="text-sm leading-relaxed text-zinc-600">
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#141413]">
+            <h2 className="text-lg font-semibold text-[#1d1d1f]">
               3. Third-Party Links &amp; External Sites
             </h2>
             <p className="text-sm leading-relaxed text-zinc-600">
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#141413]">
+            <h2 className="text-lg font-semibold text-[#1d1d1f]">
               4. Contact Information
             </h2>
             <p className="text-sm leading-relaxed text-zinc-600">

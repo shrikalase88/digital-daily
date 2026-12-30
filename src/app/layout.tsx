@@ -9,7 +9,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: [{media:"(prefers-color-scheme: light)",color:"#F7F6F2"},{media:"(prefers-color-scheme: dark)",color:"#090d13"}],
+  themeColor: [{media:"(prefers-color-scheme: light)",color:"#fbfbfd"},{media:"(prefers-color-scheme: dark)",color:"#000000"}],
 };
 
 export const metadata: Metadata = {

@@ -8,11 +8,11 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-[#F7F6F2] text-[#141413]">
+    <main className="min-h-screen bg-[#fbfbfd] text-[#1d1d1f]">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-600 transition-colors hover:text-[#141413]"
+          className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-600 transition-colors hover:text-[#1d1d1f]"
         >
           <span>←</span>
           <span>Back to Home</span>
@@ -20,7 +20,7 @@ export default function TermsPage() {
 
         <div className="editorial-surface rounded-2xl p-8 sm:p-10 space-y-8">
           <div className="space-y-2">
-            <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold tracking-tight text-[#141413]">
+            <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold tracking-tight text-[#1d1d1f]">
               Terms of Service
             </h1>
             <p className="text-xs text-zinc-500 font-mono">
@@ -35,7 +35,7 @@ export default function TermsPage() {
           </p>
 
           <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#141413]">
+            <h2 className="text-lg font-semibold text-[#1d1d1f]">
               1. Description of Service
             </h2>
             <p className="text-sm leading-relaxed text-zinc-600">
@@ -51,12 +51,12 @@ export default function TermsPage() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#141413]">
+            <h2 className="text-lg font-semibold text-[#1d1d1f]">
               2. Intellectual Property &amp; Fair Use
             </h2>
             <ul className="ml-4 space-y-3 text-sm text-zinc-600">
               <li>
-                <span className="font-medium text-[#141413]">
+                <span className="font-medium text-[#1d1d1f]">
                   Content Ownership:
                 </span>{" "}
                 Digital Daily does not claim ownership or copyright over any news
@@ -65,7 +65,7 @@ export default function TermsPage() {
                 publishers (e.g., BBC, NY Times, The Verge, TechCrunch).
               </li>
               <li>
-                <span className="font-medium text-[#141413]">
+                <span className="font-medium text-[#1d1d1f]">
                   Fair Use Compliance:
                 </span>{" "}
                 We display limited metadata (titles and short snippets) as an
@@ -75,7 +75,7 @@ export default function TermsPage() {
                 publisher&apos;s permission or licence.
               </li>
               <li>
-                <span className="font-medium text-[#141413]">
+                <span className="font-medium text-[#1d1d1f]">
                   Content Removal:
                 </span>{" "}
                 If you are an intellectual property holder or publisher and wish to
@@ -87,7 +87,7 @@ export default function TermsPage() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#141413]">
+            <h2 className="text-lg font-semibold text-[#1d1d1f]">
               3. Disclaimer of Liability
             </h2>
             <p className="text-sm leading-relaxed text-zinc-600">
@@ -100,7 +100,7 @@ export default function TermsPage() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#141413]">4. Paid, Sponsored &amp; Embedded Services (draft)</h2>
+            <h2 className="text-lg font-semibold text-[#1d1d1f]">4. Paid, Sponsored &amp; Embedded Services (draft)</h2>
             <p className="text-sm leading-relaxed text-zinc-600">
               Pro pricing shown on the Pricing page is indicative and waitlist-only;
               no payment is taken until checkout, refund, tax/GST and cancellation
@@ -111,7 +111,7 @@ export default function TermsPage() {
             </p>
           </div>
           <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#141413]">
+            <h2 className="text-lg font-semibold text-[#1d1d1f]">
               5. Governing Law
             </h2>
             <p className="text-sm leading-relaxed text-zinc-600">
