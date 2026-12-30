@@ -1,5 +1,6 @@
 import Parser from "rss-parser";
 import type { Article, Category, Region } from "./types";
+import { classifyArticle } from "./classify";
 
 interface FeedConfig {
   url: string;
@@ -51,6 +52,23 @@ const FEEDS: FeedConfig[] = [
   { url: "https://www.skysports.com/rss/12433", source: "Sky Sports F1", category: "Sports", region: "Europe", timeout: 6000 },
   { url: "https://www.motorsport.com/rss/f1/news/", source: "Motorsport.com", category: "Sports", region: "Global", timeout: 6000 },
 ];
+
+export const FEED_SOURCES: string[] = Array.from(new Set(FEEDS.map((f) => f.source))).sort();
+export const FEED_SOURCE_COUNT = FEED_SOURCES.length;
+
+export function canonicalUrlKey(raw: string): string {
+  try {
+    const u = new URL(raw);
+    u.hash = "";
+    for (const k of Array.from(u.searchParams.keys())) {
+      if (/^(utm_|fbclid|gclid|mc_|ref$|output$)/i.test(k)) u.searchParams.delete(k);
+    }
+    return `${u.hostname.replace(/^www\./i, "")}${u.pathname.replace(/\/$/, "")}${u.search}`.toLowerCase();
+  } catch { return raw.trim().toLowerCase(); }
+}
+export function normalizedTitleKey(title: string): string {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 120);
+}
 
 const parserCache = new Map<string, Parser>();
 
@@ -286,8 +304,8 @@ export function dedupeAndMix(all: Article[]): Article[] {
   const timestamped: Array<{ article: Article; ts: number }> = [];
 
   for (const a of all) {
-    const titleKey = a.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 80);
-    const urlKey = a.url.replace(/https?:\/\/(www\.)?/i, "").replace(/\/$/, "").slice(0, 120);
+    const titleKey = normalizedTitleKey(a.title);
+    const urlKey = a.url ? canonicalUrlKey(a.url) : "";
     if (seenTitle.has(titleKey) || (urlKey && seenUrl.has(urlKey))) continue;
     seenTitle.add(titleKey);
     if (urlKey) seenUrl.add(urlKey);
@@ -337,15 +355,16 @@ async function fetchFeedWithRetry(config: FeedConfig, attempt = 1): Promise<Arti
       const rawDescription = item.contentSnippet || item.summary || item.description || "";
       const url = item.link || "";
 
+      const description = cleanHtml(rawDescription).slice(0, 300);
       return {
         id: makeArticleId(title, url),
         title,
-        description: cleanHtml(rawDescription).slice(0, 300),
+        description,
         url,
         source: config.source,
         imageUrl: extractUniversalImage(item),
         publishedAt: item.isoDate || item.pubDate || fallbackIso,
-        category: config.category,
+        category: classifyArticle({ title, description, category: config.category }),
         region: config.region,
       };
     });

@@ -8,11 +8,14 @@ interface StockData {
   change: number;
   changePercent: number;
   lastUpdated: string;
+  series?: number[];
 }
 
 interface StocksResponse {
   bse?: StockData;
   nse?: StockData;
+  instruments?: (StockData & {unit?:string})[];
+  disclaimer?: string;
   marketStatus?: "open" | "closed" | "pre-market" | "post-market";
   marketStatusLabel?: string;
 }
@@ -66,7 +69,7 @@ export default function StockWidget() {
   }
 
   if (error || !stocks) {
-    return null;
+    return <div className="editorial-surface rounded-2xl p-5 text-xs text-zinc-600">Markets unavailable right now. Prices will reappear when the feed responds.</div>;
   }
 
   const isOpen = stocks.marketStatus === "open";
@@ -140,6 +143,19 @@ export default function StockWidget() {
           </div>
         )}
       </div>
+      {stocks.instruments && stocks.instruments.length>0 && (
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {stocks.instruments.map(inst=>{
+            const s=inst.series||[]; const min=Math.min(...s,inst.price), max=Math.max(...s,inst.price); const range=(max-min)||1;
+            const pts=s.map((v,i)=>`${(i/Math.max(1,s.length-1))*100},${28-((v-min)/range)*24}`).join(" ");
+            return <div key={inst.symbol} className="rounded-xl border border-black/[0.06] bg-white/70 p-2.5">
+              <p className="text-[11px] font-medium text-zinc-600">{inst.symbol}</p>
+              <p className="font-mono text-sm font-semibold tabular-nums">{inst.unit||""}{inst.price.toLocaleString("en-IN",{maximumFractionDigits:2})}</p>
+              <p className={`font-mono text-[11px] ${inst.change>=0?"text-emerald-700":"text-rose-700"}`}>{inst.change>=0?"+":""}{inst.changePercent.toFixed(2)}%</p>
+              {s.length>1&&<svg viewBox="0 0 100 30" className="mt-1 h-6 w-full" role="img" aria-label={`${inst.symbol} intraday trend`}><polyline points={pts} fill="none" stroke={inst.change>=0?"#047857":"#be123c"} strokeWidth="2"/></svg>}
+            </div>})}
+        </div>)}
+      <p className="mt-3 text-[10px] text-zinc-500">{stocks.disclaimer ? stocks.disclaimer+" " : ""}Source: Yahoo Finance (BSE/NSE indices) · As of {new Date(stocks.bse?.lastUpdated || stocks.nse?.lastUpdated || "").toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })} IST · Delayed/reference, not for trading.</p>
     </div>
   );
 }

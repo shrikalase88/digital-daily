@@ -3,6 +3,8 @@ import type { Article, Category } from "@/lib/types";
 import { getCategoryTheme } from "@/lib/themes";
 import type { ViewMode } from "./view-mode-toggle";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { CATEGORY_SLUGS } from "@/lib/classify";
 
 export default function CategorySection({
   category,
@@ -15,9 +17,8 @@ export default function CategorySection({
   onCategoryChange?: (cat: Category) => void;
   viewMode?: ViewMode;
 }) {
-  if (articles.length === 0) return null;
-
-  const displayArticles = articles.slice(0, 4);
+  const sorted = [...articles].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  const displayArticles = sorted.slice(0, 4);
   const theme = getCategoryTheme(category);
 
   const gridClass =
@@ -37,23 +38,28 @@ export default function CategorySection({
           </h2>
         </div>
 
-        <button
+        <Link
+          href={`/section/${CATEGORY_SLUGS[category]}`}
           onClick={() => onCategoryChange?.(category)}
           className="group inline-flex items-center gap-1 text-xs font-medium text-zinc-600 hover:text-[#141413] transition-colors"
         >
-          <span>See all</span>
+          <span>See all ({articles.length})</span>
           <ArrowRight
             size={12}
             className="transition-transform group-hover:translate-x-0.5"
           />
-        </button>
+        </Link>
       </div>
 
+      {displayArticles.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-black/10 bg-white/60 p-4 text-xs text-zinc-600">No {category} stories in this edition right now. Try All Editions for the full feed.</p>
+      ) : (
       <div className={gridClass}>
         {displayArticles.map((article, i) => (
           <NewsCard key={article.id + i} article={article} viewMode={viewMode} />
         ))}
       </div>
+      )}
     </section>
   );
 }

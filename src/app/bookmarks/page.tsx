@@ -39,10 +39,19 @@ export default function BookmarksPage() {
 
   const loading = bookmarkIds.length > 0 && !fetched;
 
-  const articles = useMemo(
-    () => allArticles.filter((a) => bookmarkIds.includes(a.id)),
-    [allArticles, bookmarkIds]
-  );
+  const [folder, setFolder] = useState<string>("All");
+  const savedArticles = useMemo(() => {
+    let archive: Article[] = [];
+    try { archive = JSON.parse(localStorage.getItem("digital-daily-archive") || "[]"); } catch { /* ignore */ }
+    const byId = new Map([...archive, ...allArticles].map((a) => [a.id, a]));
+    return bookmarkIds.map((id) => byId.get(id)).filter(Boolean) as Article[];
+  }, [allArticles, bookmarkIds]);
+  const articles = folder === "All" ? savedArticles : savedArticles.filter((a) => a.category === folder);
+  const exportSaved = () => {
+    const blob = new Blob([JSON.stringify(savedArticles, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob); const a = document.createElement("a");
+    a.href = url; a.download = "digital-daily-saved.json"; a.click(); URL.revokeObjectURL(url);
+  };
 
   return (
     <div className="relative min-h-screen bg-[#F7F6F2] pb-mobile-dock">
@@ -96,7 +105,7 @@ export default function BookmarksPage() {
           <div className="editorial-surface rounded-2xl p-12 text-center max-w-md mx-auto my-12">
             <Sparkles size={28} className="mx-auto mb-3 text-zinc-400" />
             <p className="text-sm text-zinc-600">
-              Saved articles have expired from the active feed.
+              Saved articles are not in today&apos;s feed or your on-device archive yet. Open the home feed once to rebuild the archive.
             </p>
             <Link
               href="/"
@@ -107,6 +116,15 @@ export default function BookmarksPage() {
           </div>
         )}
 
+        {savedArticles.length > 0 && (
+          <div className="mb-5 flex flex-wrap items-center gap-2 text-xs">
+            {["All", "Politics & World", "Technology", "Finance & Corporate", "Sports"].map((f) => (
+              <button key={f} onClick={() => setFolder(f)} aria-pressed={folder===f} className={`rounded-full px-3 py-1.5 ${folder===f?"bg-[#141413] text-white":"border border-black/10 bg-white"}`}>{f}</button>
+            ))}
+            <button onClick={exportSaved} className="rounded-full border border-black/10 bg-white px-3 py-1.5">Export saved (JSON)</button>
+            <span className="text-zinc-500">Folders = sections · stored on this device; use sync code on home to move devices</span>
+          </div>
+        )}
         {!loading && articles.length > 0 && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {articles.map((article, i) => (

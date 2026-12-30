@@ -102,6 +102,7 @@ export default function Navbar({
               </button>
             )}
 
+            <Link href="/pricing" className="hidden sm:inline-flex h-8 items-center rounded-lg bg-[#141413] px-3 text-xs font-medium text-white">Pro waitlist</Link>
             <Link
               href="/bookmarks"
               className="relative flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white px-2.5 text-xs font-medium text-zinc-700 hover:bg-[#EFECE6] hover:text-[#141413] transition-colors"

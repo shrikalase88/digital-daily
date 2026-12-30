@@ -55,6 +55,11 @@ export function LiveSportsTicker({
                   <div className="h-3.5 w-28 rounded bg-black/[0.08]" />
                   <div className="h-3.5 w-36 rounded bg-black/[0.08]" />
                 </div>
+              ) : (!weather && !stocks?.bse && !stocks?.nse && matches.length === 0) || (sportsOnly && matches.length === 0) ? (
+                <div className="flex items-center gap-2 text-[11px] text-zinc-600 whitespace-nowrap">
+                  <span className="font-semibold tracking-wide">PULSE</span>
+                  <span>{sportsOnly ? "No scores available right now — check back shortly." : "Markets, weather and scores are unavailable right now — the news feed below is unaffected."}</span>
+                </div>
               ) : (
                 <div className="flex items-center gap-4 overflow-x-auto no-scrollbar text-[11px] whitespace-nowrap pr-6">
                   {/* Weather */}

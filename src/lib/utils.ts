@@ -14,6 +14,11 @@ function timeAgo(dateStr: string): string {
   return `${Math.floor(diff / 86400000)}d ago`;
 }
 
+function formatAbsolute(dateStr: string): string {
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }) + " IST";
+}
 function useIsMounted(): boolean {
   return useSyncExternalStore(
     () => () => {},
@@ -32,4 +37,4 @@ function handleError(error: unknown, setError: (error: string | null) => void, e
   setError(errorMessage);
 }
 
-export { timeAgo, useIsMounted, estimateReadTime, handleError };
+export { timeAgo, formatAbsolute, useIsMounted, estimateReadTime, handleError };

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/types";
+import { FEED_SOURCES, FEED_SOURCE_COUNT } from "@/lib/feeds";
+import { CATEGORY_SLUGS } from "@/lib/classify";
 
 export default function Footer() {
   return (
@@ -11,7 +13,7 @@ export default function Footer() {
               Digital Daily
             </span>
             <p className="mt-3 text-xs leading-relaxed text-zinc-600">
-              Curated live journalism from 29 trusted sources worldwide across
+              Curated journalism from {FEED_SOURCE_COUNT} sources worldwide across
               Politics &amp; World, Technology, Finance &amp; Corporate, and Sports.
             </p>
           </div>
@@ -24,7 +26,7 @@ export default function Footer() {
               {CATEGORIES.map((cat) => (
                 <li key={cat}>
                   <Link
-                    href={`/?category=${encodeURIComponent(cat)}`}
+                    href={`/section/${CATEGORY_SLUGS[cat]}`}
                     className="text-xs text-zinc-600 transition-colors hover:text-[#141413]"
                   >
                     {cat}
@@ -39,22 +41,7 @@ export default function Footer() {
               Wire Sources
             </h4>
             <ul className="grid grid-cols-2 gap-1.5 text-xs text-zinc-600">
-              {[
-                "NY Times",
-                "BBC News",
-                "NPR",
-                "The Guardian",
-                "Indian Express",
-                "The Hindu",
-                "The Verge",
-                "Ars Technica",
-                "Wired",
-                "Yahoo Finance",
-                "Economic Times",
-                "Livemint",
-                "ESPN Cricinfo",
-                "BBC Sport",
-              ].map((s) => (
+              {FEED_SOURCES.map((s) => (
                 <li key={s} className="truncate">
                   {s}
                 </li>
@@ -68,6 +55,10 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs">
               {[
+                { label: "About & Editorial", href: "/about" },
+                { label: "Pricing / Pro Waitlist", href: "/pricing" },
+                { label: "Embed / B2B Widget", href: "/embed" },
+                { label: "Search", href: "/search" },
                 { label: "Privacy Policy", href: "/privacy" },
                 { label: "Terms of Service", href: "/terms" },
                 { label: "Contact", href: "/contact" },

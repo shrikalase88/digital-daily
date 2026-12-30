@@ -114,6 +114,16 @@ export default function WeatherWidget({
               </div>
             </div>
 
+            {!compact && weather.hourly && weather.hourly.length>0 && (
+              <div className="flex gap-2 overflow-x-auto no-scrollbar pt-2.5 border-t border-black/[0.06]" aria-label="Hourly forecast">
+                {weather.hourly.map(h=><div key={h.time} className="shrink-0 text-center rounded-lg bg-white/70 px-2 py-1.5"><p className="text-[10px] text-zinc-500">{new Date(h.time).toLocaleTimeString("en-IN",{hour:"numeric"})}</p><p aria-hidden="true">{h.icon}</p><p className="font-mono text-[11px] font-semibold">{h.temperature}°</p></div>)}
+              </div>)}
+            {!compact && weather.daily && weather.daily.length>0 && (
+              <div className="space-y-1 pt-2.5 border-t border-black/[0.06] text-[11px] text-zinc-600">
+                {weather.daily.map(d=><p key={d.date} className="flex justify-between"><span>{new Date(d.date+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})} {d.icon} {d.condition}</span><span className="font-mono">{d.min}°–{d.max}°C{d.sunrise?` · sunrise ${new Date(d.sunrise).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})}`:""}</span></p>)}
+                {typeof weather.aqi==="number"&&<p>US AQI <strong>{weather.aqi}</strong> · Open-Meteo air quality</p>}
+                <p className="text-[10px] text-zinc-500">Source: Open-Meteo{weather.asOf?` · as of ${weather.asOf}`:""}</p>
+              </div>)}
             {!compact && (
               <div className="flex items-center justify-between pt-2.5 border-t border-black/[0.06] text-[11px] text-zinc-600">
                 <span className="inline-flex items-center gap-1.5">

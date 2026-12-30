@@ -5,6 +5,9 @@ import {
   makeArticleId,
   normalizeImageUrl,
   dedupeAndMix,
+  canonicalUrlKey,
+  FEED_SOURCE_COUNT,
+  FEED_SOURCES,
 } from "../src/lib/feeds";
 import type { Article } from "../src/lib/types";
 
@@ -85,4 +88,13 @@ assert.equal(mixed[0].imageUrl !== null, true);
 assert.equal(mixed[1].imageUrl !== null, true);
 assert.equal(mixed[2].id, "3");
 
+assert.equal(canonicalUrlKey("https://www.Example.com/story/?utm_source=x&id=1"), canonicalUrlKey("https://example.com/story?id=1"));
+assert.equal(FEED_SOURCE_COUNT, FEED_SOURCES.length);
+assert.ok(FEED_SOURCE_COUNT >= 25);
+import { classifyArticle, accessLabel, categoryFromSlug } from "../src/lib/classify";
+assert.equal(classifyArticle({title:"Man City win Premier League thriller",description:"",category:"Technology"}),"Sports");
+assert.equal(classifyArticle({title:"Sensex jumps as earnings beat estimates",description:"",category:"Politics & World"}),"Finance & Corporate");
+assert.equal(classifyArticle({title:"Local council meets",description:"",category:"Politics & World"}),"Politics & World");
+assert.equal(categoryFromSlug("finance-corporate"),"Finance & Corporate");
+assert.ok(accessLabel("NY Times").includes("paywall"));
 console.log("All feeds utility checks passed.");

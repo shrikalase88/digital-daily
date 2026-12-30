@@ -26,6 +26,10 @@ export interface WeatherData {
   lat?: number;
   lon?: number;
   isAuto?: boolean;
+  hourly?: { time: string; temperature: number; condition: string; icon: string }[];
+  daily?: { date: string; min: number; max: number; condition: string; icon: string; sunrise?: string }[];
+  aqi?: number | null;
+  asOf?: string;
 }
 
 export const CATEGORIES: Category[] = [

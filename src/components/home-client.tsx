@@ -18,6 +18,8 @@ import { LiveSportsTicker } from "@/components/live-sports-ticker";
 import type { Article, Category, Region } from "@/lib/types";
 import { CATEGORIES, REGIONS } from "@/lib/types";
 import { handleError } from "@/lib/utils";
+import ForYou from "@/components/for-you";
+import SponsorSlot from "@/components/sponsor-slot";
 
 const FEATURED_COUNT = 4;
 
@@ -78,6 +80,14 @@ export default function HomeClient({
     }
   };
 
+  useEffect(() => {
+    const p = new URLSearchParams();
+    if (activeCategory) p.set("category", activeCategory);
+    if (activeRegion !== "All") p.set("edition", activeRegion);
+    if (searchQuery.trim()) p.set("q", searchQuery.trim());
+    const qs = p.toString();
+    window.history.replaceState(null, "", qs ? `/?${qs}` : "/");
+  }, [activeCategory, activeRegion, searchQuery]);
   const handleRegionChange = (region: Region | "All") => {
     setActiveRegion(region);
     try {
@@ -142,8 +152,18 @@ export default function HomeClient({
     });
   }, []);
 
+  const [archive, setArchive] = useState<Article[]>([]);
+  useEffect(() => {
+    try {
+      const prev: Article[] = JSON.parse(localStorage.getItem("digital-daily-archive") || "[]");
+      const byId = new Map([...prev, ...articles].map((a) => [a.id, a]));
+      const merged = Array.from(byId.values()).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,500);
+      localStorage.setItem("digital-daily-archive", JSON.stringify(merged));
+      setArchive(merged);
+    } catch { /* ignore */ }
+  }, [articles]);
   const searchFiltered = useMemo(() => {
-    let result = articles;
+    let result = searchQuery.trim() ? Array.from(new Map([...articles, ...archive].map(a=>[a.id,a])).values()) : articles;
     if (disabledSources.length > 0) {
       result = result.filter((a) => !disabledSources.includes(a.source));
     }
@@ -160,11 +180,11 @@ export default function HomeClient({
       );
     }
     return result;
-  }, [articles, searchQuery, disabledSources, activeRegion]);
+  }, [articles, archive, searchQuery, disabledSources, activeRegion]);
 
   const filtered = useMemo(() => {
-    if (!activeCategory) return searchFiltered;
-    return searchFiltered.filter((a) => a.category === activeCategory);
+    const base = !activeCategory ? searchFiltered : searchFiltered.filter((a) => a.category === activeCategory);
+    return [...base].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
   }, [searchFiltered, activeCategory]);
 
   const featured = useMemo(() => {
@@ -175,25 +195,47 @@ export default function HomeClient({
     return [...withImages, ...without].slice(0, FEATURED_COUNT);
   }, [searchFiltered]);
 
-  const topBriefing = useMemo(
-    () => searchFiltered.slice(0, 5),
+  const sortedFiltered = useMemo(
+    () => [...searchFiltered].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)),
     [searchFiltered]
   );
 
-  // Non-overlapping digest for sidebar ("Also in the News")
-  const moreStories = useMemo(
-    () => searchFiltered.slice(5, 10),
-    [searchFiltered]
-  );
+  // Top Briefing: exclude lead/featured, cap 2 per category so it is not all Markets
+  const topBriefing = useMemo(() => {
+    const used = new Set(featured.map((a) => a.id));
+    const perCat: Record<string, number> = {};
+    const picked: Article[] = [];
+    for (const a of sortedFiltered) {
+      if (used.has(a.id) || (perCat[a.category] ?? 0) >= 2) continue;
+      picked.push(a); perCat[a.category] = (perCat[a.category] ?? 0) + 1;
+      if (picked.length >= 5) break;
+    }
+    if (picked.length < 5) {
+      for (const a of sortedFiltered) {
+        if (used.has(a.id) || picked.some((p) => p.id === a.id)) continue;
+        picked.push(a); if (picked.length >= 5) break;
+      }
+    }
+    return picked;
+  }, [sortedFiltered, featured]);
 
+  const moreStories = useMemo(() => {
+    const used = new Set([...featured, ...topBriefing].map((a) => a.id));
+    return sortedFiltered.filter((a) => !used.has(a.id)).slice(0, 5);
+  }, [sortedFiltered, featured, topBriefing]);
+
+  // Category sections exclude stories already shown above; fall back to
+  // category stories (minus lead) if exclusion would empty a thin edition.
   const categorized = useMemo(() => {
+    const used = new Set([...featured, ...topBriefing, ...moreStories].map((a) => a.id));
     const map: Record<string, Article[]> = {};
-    for (const cat of CATEGORIES) map[cat] = [];
-    for (const a of searchFiltered) {
-      if (map[a.category]) map[a.category].push(a);
+    for (const cat of CATEGORIES) {
+      const all = sortedFiltered.filter((a) => a.category === cat);
+      const fresh = all.filter((a) => !used.has(a.id));
+      map[cat] = fresh.length >= 2 ? fresh : all.filter((a) => a.id !== featured[0]?.id);
     }
     return map;
-  }, [searchFiltered]);
+  }, [sortedFiltered, featured, topBriefing, moreStories]);
 
   const handleScrollToSearch = () => {
     const searchEl = document.getElementById("main-search-bar");
@@ -278,6 +320,30 @@ export default function HomeClient({
               />
             </div>
           </div>
+        )}
+
+        {!loading && !activeCategory && !searchQuery.trim() && (
+          <section className="mb-6 rounded-2xl border border-black/[0.08] bg-white/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+            <div>
+              <h1 className="font-[family-name:var(--font-editorial)] text-lg font-bold text-[#141413]">India + world, in a 5-minute daily briefing</h1>
+              <p className="text-xs text-zinc-600 mt-1">Curated headlines with source and publish time on every story. Free today — Pro waitlist for alerts, audio and cross-device saved stories.</p>
+            </div>
+            <a href="/pricing" className="shrink-0 rounded-lg bg-[#141413] px-3.5 py-2 text-xs font-medium text-white">Join Pro waitlist</a>
+          </section>
+        )}
+        {!loading && !activeCategory && !searchQuery.trim() && <><ForYou articles={searchFiltered} /><SponsorSlot /></>}
+        {!loading && searchQuery.trim() && (
+          <p className="mb-4 text-xs text-zinc-600">{searchFiltered.length} result{searchFiltered.length === 1 ? "" : "s"} for “{searchQuery.trim()}” in today&apos;s feed + your on-device archive{activeRegion !== "All" ? ` (${REGION_LABELS[activeRegion]} edition)` : ""}.</p>
+        )}
+        {!loading && searchQuery.trim() && searchFiltered.length === 0 && (
+          <div className="editorial-surface rounded-2xl p-10 text-center mb-8">
+            <p className="text-sm font-medium text-[#141413]">No stories match “{searchQuery.trim()}”</p>
+            <p className="mt-1 text-xs text-zinc-600">Search covers today&apos;s feed only. Try a shorter term, or clear search / switch to All Editions.</p>
+            <button onClick={() => { setSearchQuery(""); handleRegionChange("All"); }} className="mt-4 rounded-lg border border-black/10 bg-white px-3.5 py-1.5 text-xs">Clear search</button>
+          </div>
+        )}
+        {!loading && activeRegion !== "All" && !searchQuery.trim() && searchFiltered.length > 0 && (
+          <p className="mb-4 text-xs text-zinc-600">{REGION_LABELS[activeRegion]} edition: {searchFiltered.length} stories currently available. Sections with no stories in this edition are marked below — All Editions shows the full feed.</p>
         )}
 
         {/* Lead Front Page */}

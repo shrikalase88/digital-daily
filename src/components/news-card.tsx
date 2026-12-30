@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { Bookmark, BookmarkCheck, Share2, Check } from "lucide-react";
 import type { Article } from "@/lib/types";
-import { timeAgo, useIsMounted } from "@/lib/utils";
+import { accessLabel } from "@/lib/classify";
+import { timeAgo, formatAbsolute, useIsMounted } from "@/lib/utils";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import type { ViewMode } from "./view-mode-toggle";
 
@@ -34,10 +35,10 @@ export default function NewsCard({
       if (navigator.share) {
         await navigator.share({
           title: article.title,
-          url: article.url,
+          url: `${window.location.origin}/story/${article.id}`,
         });
       } else {
-        await navigator.clipboard.writeText(article.url);
+        await navigator.clipboard.writeText(`${window.location.origin}/story/${article.id}`);
         setCopied(true);
         setTimeout(() => setCopied(false), 1800);
       }
@@ -51,9 +52,7 @@ export default function NewsCard({
     return (
       <article className="group relative flex items-center justify-between gap-4 border-b border-black/[0.07] py-3.5 px-2 transition-colors hover:bg-white/80 rounded-lg">
         <a
-          href={article.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={`/story/${article.id}`}
           className="absolute inset-0 z-0"
           aria-label={article.title}
         />
@@ -63,7 +62,7 @@ export default function NewsCard({
             <span className="font-medium text-zinc-700 truncate">{article.source}</span>
             <span className="text-zinc-300">·</span>
             <span className="font-mono text-zinc-500 shrink-0">
-              {mounted ? timeAgo(article.publishedAt) : "now"}
+              {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
             </span>
           </div>
           <h3 className="text-sm font-medium text-[#141413] leading-snug line-clamp-2 group-hover:text-black transition-colors">
@@ -97,9 +96,7 @@ export default function NewsCard({
     return (
       <article className="group relative flex flex-col aspect-[4/5] rounded-2xl overflow-hidden editorial-surface editorial-card">
         <a
-          href={article.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={`/story/${article.id}`}
           className="absolute inset-0 z-0"
           aria-label={article.title}
         />
@@ -122,7 +119,7 @@ export default function NewsCard({
             />
           </>
         ) : (
-          <div className="absolute inset-0 bg-[#1F2421]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#EFECE6] via-[#D8D2C4] to-[#B9AE97]" aria-hidden="true" />
         )}
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 z-10" />
@@ -154,7 +151,7 @@ export default function NewsCard({
 
         <div className="relative z-20 mt-auto p-4 sm:p-5 space-y-1.5 pointer-events-none">
           <span className="text-[11px] text-zinc-300 block font-medium">
-            {article.source} · {mounted ? timeAgo(article.publishedAt) : "now"}
+            {article.source} · {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
           </span>
           <h3 className="text-sm sm:text-base font-semibold text-white leading-snug line-clamp-3">
             {article.title}
@@ -168,9 +165,7 @@ export default function NewsCard({
   return (
     <article className="editorial-surface editorial-card group relative flex flex-col w-full rounded-2xl overflow-hidden">
       <a
-        href={article.url}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={`/story/${article.id}`}
         className="absolute inset-0 z-0"
         aria-label={article.title}
       />
@@ -216,10 +211,11 @@ export default function NewsCard({
             <span className="font-medium text-zinc-700 truncate">{article.source}</span>
             <span className="text-zinc-300">·</span>
             <span className="font-mono text-zinc-500 shrink-0">
-              {mounted ? timeAgo(article.publishedAt) : "now"}
+              {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
             </span>
           </div>
 
+          <span className="text-[10px] text-zinc-500 shrink-0">{accessLabel(article.source)}</span>
           <div className="flex items-center gap-1 shrink-0 relative z-20 pointer-events-auto">
             <button
               onClick={handleShare}

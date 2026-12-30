@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import PwaRegister from "@/components/pwa-register";
 
-const siteUrl = "https://digital-daily.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://digital-daily.vercel.app";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Digital Daily",
   },
   description:
-    "Curated live journalism from 29 trusted sources worldwide across World, Technology, Markets, and Sports.",
+    "Curated journalism from 29 sources worldwide across World, Technology, Markets, and Sports.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "Digital Daily",
     title: "Digital Daily — Curated Global News",
     description:
-      "Curated live journalism from 29 trusted sources worldwide across World, Technology, Markets, and Sports.",
+      "Curated journalism from 29 sources worldwide across World, Technology, Markets, and Sports.",
     images: [
       {
         url: "/opengraph-image.png",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Digital Daily — Curated Global News",
-    description: "Curated live journalism from 29 trusted sources worldwide.",
+    description: "Curated journalism from 29 sources worldwide.",
     images: ["/opengraph-image.png"],
   },
   robots: {
@@ -66,7 +67,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full bg-[#F7F6F2] font-sans text-[#141413] selection:bg-[#141413]/15 selection:text-[#141413]">
-        {children}
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+        <div id="main-content">{children}</div>
+        <PwaRegister />
       </body>
     </html>
   );
