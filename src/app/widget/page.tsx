@@ -10,10 +10,10 @@ export default async function WidgetPage({searchParams}:{searchParams:Promise<Re
  const top=[...articles].filter(a=>!category||a.category.toLowerCase()===category.toLowerCase()).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,limit);
  return <main className={theme?"bg-[#1d1d1f] p-4 text-white":"bg-white p-4 text-[#1d1d1f]"}>
   <h1 className="text-lg font-bold" style={{color:accent}}>{brand} briefing</h1>
-  <p className="text-[11px] opacity-60">Updated {fmt(updatedAt)} IST · headlines link to publishers · source + publish time on every item</p>
+  <p className="text-[11px] opacity-60">Updated {fmt(updatedAt)} IST · headlines open 60-second summaries on Digital Daily · source + publish time on every item</p>
   {top.length===0?<p className="mt-4 text-sm opacity-70">No stories available for this configuration right now.</p>:
   <ol className="mt-3 space-y-3">{top.map(a=><li key={a.id} className="border-b border-black/10 pb-3">
-   <a href={a.url} target="_blank" rel="noopener noreferrer" className="group flex gap-3">
+   <a href={`/story/${a.id}`} target="_blank" rel="noopener noreferrer" className="group flex gap-3">
    <span className="min-w-0 flex-1"><span className="line-clamp-2 text-sm font-medium leading-snug group-hover:underline">{a.title}</span>
    <span className="mt-1 block text-[11px] opacity-60">{a.source} · {a.category} · {fmt(a.publishedAt)} IST</span></span>
    <ArticleThumbnail article={a} className="aspect-[4/3] w-[72px] rounded-lg" sizes="72px"/></a></li>)}</ol>}
