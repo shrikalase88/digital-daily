@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useTransition, useMemo, useCallback } from "react";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Newspaper, ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Navbar from "@/components/navbar";
 import HeroSection from "@/components/hero-section";
@@ -276,13 +276,13 @@ export default function HomeClient({
             id="main-search-bar"
           >
             {/* Editions (Clean Segmented Text Tabs) */}
-            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-black/[0.08] bg-white/70 p-1 backdrop-blur-xl">
+            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-black/[0.08] bg-[#f5f5f7] p-1">
               <button
                 onClick={() => handleRegionChange("All")}
                 className={`relative px-3.5 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 ${
                   activeRegion === "All"
-                    ? "bg-zinc-950 text-white shadow-lg"
-                    : "text-zinc-600 hover:text-[#141413] hover:bg-black/[0.04]"
+                    ? "bg-white text-[#1d1d1f] shadow-sm"
+                    : "text-zinc-600 hover:text-[#1d1d1f] hover:bg-black/[0.04]"
                 }`}
               >
                 All Editions
@@ -295,8 +295,8 @@ export default function HomeClient({
                     onClick={() => handleRegionChange(region)}
                     className={`relative px-3.5 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 ${
                       isActive
-                        ? "bg-[#141413] text-white"
-                        : "text-zinc-600 hover:text-[#141413] hover:bg-black/[0.04]"
+                        ? "bg-[#1d1d1f] text-white"
+                        : "text-zinc-600 hover:text-[#1d1d1f] hover:bg-black/[0.04]"
                     }`}
                   >
                     {REGION_LABELS[region]}
@@ -323,20 +323,14 @@ export default function HomeClient({
         )}
 
         {!loading && !activeCategory && !searchQuery.trim() && (
-          <section className="dd-rise relative mb-6 overflow-hidden rounded-[28px] bg-zinc-950 p-6 text-white shadow-2xl shadow-zinc-950/20 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-            <div>
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[.2em] text-cyan-300">Your smart briefing</p><h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold leading-tight">India + world, in a 5-minute daily briefing</h1>
-              <p className="text-sm text-zinc-300 mt-2 max-w-xl">Curated headlines with source and publish time on every story. Free today — Pro waitlist for alerts, audio and cross-device saved stories.</p>
-            </div>
-            <a href="/pricing" className="dd-on-dark dd-touch inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold transition hover:gap-2.5">Join Pro waitlist <ArrowRight size={14}/></a>
-          </section>
+          <section className="mb-8 flex flex-col gap-3 border-y border-black/[0.08] py-5 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[.12em] text-zinc-500">Daily briefing</p><h1 className="mt-1 font-[family-name:var(--font-editorial)] text-2xl font-bold tracking-[-.02em] text-[#1d1d1f]">India and the world, clearly.</h1><p className="mt-1 max-w-xl text-sm leading-relaxed text-zinc-600">Curated headlines with source and publish time on every story.</p></div><a href="/pricing" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium text-[#0066cc] hover:underline">Pro waitlist <ArrowRight size={14}/></a></section>
         )}
                 {!loading && searchQuery.trim() && (
           <p className="mb-4 text-xs text-zinc-600">{searchFiltered.length} result{searchFiltered.length === 1 ? "" : "s"} for “{searchQuery.trim()}” in today&apos;s feed + your on-device archive{activeRegion !== "All" ? ` (${REGION_LABELS[activeRegion]} edition)` : ""}.</p>
         )}
         {!loading && searchQuery.trim() && searchFiltered.length === 0 && (
           <div className="editorial-surface rounded-2xl p-10 text-center mb-8">
-            <p className="text-sm font-medium text-[#141413]">No stories match “{searchQuery.trim()}”</p>
+            <p className="text-sm font-medium text-[#1d1d1f]">No stories match “{searchQuery.trim()}”</p>
             <p className="mt-1 text-xs text-zinc-600">Search covers today&apos;s feed plus your on-device archive. Try a shorter term, or clear search / switch to All Editions.</p>
             <button onClick={() => { setSearchQuery(""); handleRegionChange("All"); }} className="mt-4 rounded-lg border border-black/10 bg-white px-3.5 py-1.5 text-xs">Clear search</button>
           </div>
@@ -353,10 +347,10 @@ export default function HomeClient({
 
         {/* Active Category Page View */}
         {activeCategory && !loading && (
-          <motion.div key={activeCategory} initial={reduceMotion?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.45,ease:[.22,1,.36,1]}} className="mb-8">
+          <motion.div key={activeCategory} initial={reduceMotion?false:{opacity:0}} animate={{opacity:1}} transition={{duration:.2}} className="mb-8">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-black/[0.08] pb-4">
               <div className="flex items-baseline gap-3">
-                <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
+                <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold text-[#1d1d1f] tracking-tight">
                   {activeCategory}
                 </h1>
                 {activeRegion !== "All" && (
@@ -367,7 +361,7 @@ export default function HomeClient({
               </div>
               <button
                 onClick={() => setActiveCategory(null)}
-                className="text-xs font-medium text-zinc-600 hover:text-[#141413] transition-colors"
+                className="text-xs font-medium text-zinc-600 hover:text-[#1d1d1f] transition-colors"
               >
                 ← Back to Top Stories
               </button>
@@ -375,7 +369,7 @@ export default function HomeClient({
 
             {filtered.length === 0 ? (
               <div className="editorial-surface rounded-2xl p-12 text-center">
-                <Sparkles size={28} className="mx-auto mb-3 text-zinc-400" />
+                <Newspaper size={28} className="mx-auto mb-3 text-zinc-400" />
                 <p className="text-sm text-zinc-600">
                   No stories match the current filters.
                 </p>
@@ -419,7 +413,7 @@ export default function HomeClient({
                 setLoading(true);
                 void fetchNews();
               }}
-              className="mt-4 rounded-lg border border-black/10 bg-[#F7F6F2] px-3.5 py-1.5 text-xs text-[#141413] hover:bg-[#EFECE6] transition-colors"
+              className="mt-4 rounded-lg border border-black/10 bg-[#fbfbfd] px-3.5 py-1.5 text-xs text-[#1d1d1f] hover:bg-[#f5f5f7] transition-colors"
             >
               Retry News Stream
             </button>

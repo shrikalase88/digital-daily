@@ -5,11 +5,11 @@ import { CATEGORY_SLUGS } from "@/lib/classify";
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-black/[0.08] bg-[#EFECE6]">
+    <footer className="mt-16 border-t border-black/[0.08] bg-[#f5f5f7]">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <span className="font-[family-name:var(--font-editorial)] text-lg font-bold tracking-tight text-[#141413]">
+            <span className="font-[family-name:var(--font-editorial)] text-lg font-bold tracking-tight text-[#1d1d1f]">
               Digital Daily
             </span>
             <p className="mt-3 text-xs leading-relaxed text-zinc-600">
@@ -27,7 +27,7 @@ export default function Footer() {
                 <li key={cat}>
                   <Link
                     href={`/section/${CATEGORY_SLUGS[cat]}`}
-                    className="text-xs text-zinc-600 transition-colors hover:text-[#141413]"
+                    className="text-xs text-zinc-600 transition-colors hover:text-[#1d1d1f]"
                   >
                     {cat}
                   </Link>
@@ -69,7 +69,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-zinc-600 transition-colors hover:text-[#141413]"
+                    className="text-zinc-600 transition-colors hover:text-[#1d1d1f]"
                   >
                     {item.label}
                   </Link>
@@ -90,7 +90,7 @@ export default function Footer() {
               href="https://sportscore.com/"
               rel="dofollow"
               title="Sports data by SportScore"
-              className="text-zinc-600 hover:text-[#141413] transition-colors"
+              className="text-zinc-600 hover:text-[#1d1d1f] transition-colors"
             >
               Sports via SportScore
             </a>

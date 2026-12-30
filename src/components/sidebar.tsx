@@ -49,7 +49,7 @@ export default function Sidebar({
                     </span>
                   </div>
 
-                  <p className="line-clamp-2 text-[13px] font-medium leading-snug text-[#141413] group-hover:text-black transition-colors">
+                  <p className="line-clamp-2 text-[13px] font-medium leading-snug text-[#1d1d1f] group-hover:text-black transition-colors">
                     {article.title}
                   </p>
                 </a>

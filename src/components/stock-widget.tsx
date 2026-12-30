@@ -91,7 +91,7 @@ export default function StockWidget() {
           <div className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-zinc-600">BSE Sensex</p>
-              <p className="font-mono text-base font-semibold text-[#141413] tabular-nums">
+              <p className="font-mono text-base font-semibold text-[#1d1d1f] tabular-nums">
                 {stocks.bse.price.toLocaleString("en-IN", {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
@@ -119,7 +119,7 @@ export default function StockWidget() {
           <div className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-zinc-600">Nifty 50</p>
-              <p className="font-mono text-base font-semibold text-[#141413] tabular-nums">
+              <p className="font-mono text-base font-semibold text-[#1d1d1f] tabular-nums">
                 {stocks.nse.price.toLocaleString("en-IN", {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,

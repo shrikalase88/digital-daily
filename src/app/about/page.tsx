@@ -6,9 +6,9 @@ export const metadata: Metadata = { title: "About & Editorial — Digital Daily"
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#F7F6F2] text-[#141413]">
+    <main className="min-h-screen bg-[#fbfbfd] text-[#1d1d1f]">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-        <Link href="/" className="mb-8 inline-flex text-sm text-zinc-600 hover:text-[#141413]">← Back to Home</Link>
+        <Link href="/" className="mb-8 inline-flex text-sm text-zinc-600 hover:text-[#1d1d1f]">← Back to Home</Link>
         <div className="editorial-surface rounded-2xl p-8 sm:p-10 space-y-6">
           <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold">About &amp; Editorial</h1>
           <p className="text-sm leading-relaxed text-zinc-600">Digital Daily is a curated news briefing: headlines and short snippets from {FEED_SOURCE_COUNT} publisher RSS feeds, each linking to the original article. We do not claim ownership of publisher content.</p>

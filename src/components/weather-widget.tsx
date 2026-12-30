@@ -34,7 +34,7 @@ export default function WeatherWidget({
           <div className="flex items-center gap-2">
             <button
               onClick={() => setLocationModalOpen(true)}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600 hover:text-[#141413] transition-colors"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600 hover:text-[#1d1d1f] transition-colors"
               aria-label="Change location"
             >
               <MapPin size={11} />
@@ -42,12 +42,12 @@ export default function WeatherWidget({
             </button>
             <button
               onClick={handleRefresh}
-              className="p-0.5 text-zinc-500 hover:text-[#141413] transition-colors"
+              className="p-0.5 text-zinc-500 hover:text-[#1d1d1f] transition-colors"
               aria-label="Refresh weather"
             >
               <RefreshCw
                 size={12}
-                className={isRefreshing ? "animate-spin text-[#141413]" : ""}
+                className={isRefreshing ? "animate-spin text-[#1d1d1f]" : ""}
               />
             </button>
           </div>
@@ -69,13 +69,13 @@ export default function WeatherWidget({
             <div className="flex items-center gap-2">
               <button
                 onClick={handleRefresh}
-                className="rounded-lg border border-black/10 bg-[#F7F6F2] px-2.5 py-1 text-xs text-[#141413] hover:bg-[#EFECE6] transition-colors"
+                className="rounded-lg border border-black/10 bg-[#fbfbfd] px-2.5 py-1 text-xs text-[#1d1d1f] hover:bg-[#f5f5f7] transition-colors"
               >
                 Retry
               </button>
               <button
                 onClick={() => setLocationModalOpen(true)}
-                className="rounded-lg border border-black/10 bg-[#F7F6F2] px-2.5 py-1 text-xs text-[#141413] hover:bg-[#EFECE6] transition-colors"
+                className="rounded-lg border border-black/10 bg-[#fbfbfd] px-2.5 py-1 text-xs text-[#1d1d1f] hover:bg-[#f5f5f7] transition-colors"
               >
                 Pick City
               </button>
@@ -90,7 +90,7 @@ export default function WeatherWidget({
                 <span className="text-3xl">{weather.icon}</span>
                 <div>
                   <div className="flex items-baseline gap-0.5">
-                    <span className="font-mono text-2xl font-semibold tracking-tight text-[#141413] tabular-nums">
+                    <span className="font-mono text-2xl font-semibold tracking-tight text-[#1d1d1f] tabular-nums">
                       {weather.temperature}°C
                     </span>
                   </div>
@@ -101,12 +101,12 @@ export default function WeatherWidget({
               </div>
 
               <div className="text-right">
-                <p className="text-xs font-medium text-[#141413]">
+                <p className="text-xs font-medium text-[#1d1d1f]">
                   {weather.description}
                 </p>
                 <button
                   onClick={() => setLocationModalOpen(true)}
-                  className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-zinc-600 hover:text-[#141413] transition-colors"
+                  className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-zinc-600 hover:text-[#1d1d1f] transition-colors"
                 >
                   <MapPin size={10} />
                   <span className="max-w-[120px] truncate">{weather.city}</span>

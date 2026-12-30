@@ -19,8 +19,8 @@ export default function ViewModeToggle({
         onClick={() => onViewModeChange("bento")}
         className={`flex h-7 items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium transition-colors ${
           viewMode === "bento"
-            ? "bg-[#141413] text-white"
-            : "text-zinc-600 hover:text-[#141413]"
+            ? "bg-[#1d1d1f] text-white"
+            : "text-zinc-600 hover:text-[#1d1d1f]"
         }`}
         title="Grid View"
         aria-label="Grid View"
@@ -33,8 +33,8 @@ export default function ViewModeToggle({
         onClick={() => onViewModeChange("compact")}
         className={`flex h-7 items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium transition-colors ${
           viewMode === "compact"
-            ? "bg-[#141413] text-white"
-            : "text-zinc-600 hover:text-[#141413]"
+            ? "bg-[#1d1d1f] text-white"
+            : "text-zinc-600 hover:text-[#1d1d1f]"
         }`}
         title="List View"
         aria-label="List View"
@@ -47,8 +47,8 @@ export default function ViewModeToggle({
         onClick={() => onViewModeChange("visual")}
         className={`flex h-7 items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium transition-colors ${
           viewMode === "visual"
-            ? "bg-[#141413] text-white"
-            : "text-zinc-600 hover:text-[#141413]"
+            ? "bg-[#1d1d1f] text-white"
+            : "text-zinc-600 hover:text-[#1d1d1f]"
         }`}
         title="Photo View"
         aria-label="Photo View"

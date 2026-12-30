@@ -11,7 +11,7 @@ import {
   BookmarkCheck,
   ExternalLink,
   Share2,
-  Sparkles,
+  Newspaper,
   Clock,
   Pause,
   Play,
@@ -181,13 +181,13 @@ function StoryViewerContent({
   if (totalStories === 0 || !currentArticle) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 sm:p-4 md:p-6 bg-black/55 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 sm:p-4 md:p-6 bg-black/55 ">
       <motion.div
         initial={{ opacity: 0, scale: 0.97, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 10 }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }} drag="x" dragConstraints={{left:0,right:0}} dragElastic={0.18} onDragEnd={(_,info)=>{if(info.offset.x<-70)handleNext();else if(info.offset.x>70)handlePrev();}}
-        className="relative w-full h-full sm:h-[88vh] md:h-[600px] sm:max-w-md md:max-w-4xl bg-white sm:rounded-[28px] border border-black/10 overflow-hidden flex flex-col shadow-2xl text-[#141413]"
+        className="relative w-full h-full sm:h-[88vh] md:h-[600px] sm:max-w-md md:max-w-4xl bg-white sm:rounded-3xl border border-black/10 overflow-hidden flex flex-col shadow-xl text-[#1d1d1f]"
         onMouseDown={handleHoldStart}
         onMouseUp={handleHoldEnd}
         onTouchStart={handleHoldStart}
@@ -211,7 +211,7 @@ function StoryViewerContent({
               >
                 <div
                   ref={isActive ? activeBarRef : undefined}
-                  className="h-full w-full bg-[#141413] md:bg-white md:mix-blend-difference origin-left rounded-full will-change-transform"
+                  className="h-full w-full bg-[#1d1d1f] md:bg-white md:mix-blend-difference origin-left rounded-full will-change-transform"
                   style={{
                     transform: isPast ? "scaleX(1)" : "scaleX(0)",
                   }}
@@ -225,7 +225,7 @@ function StoryViewerContent({
         <div className="absolute top-7 left-0 right-0 z-30 px-4 md:px-6 flex items-center justify-between pointer-events-auto">
           <div className="flex items-center gap-2.5 rounded-full bg-white/90 px-3 py-1 border border-black/10 shadow-xs">
             <div>
-              <span className="text-xs font-semibold text-[#141413] block leading-none">
+              <span className="text-xs font-semibold text-[#1d1d1f] block leading-none">
                 {currentArticle.source}
               </span>
               <span className="text-[10px] text-zinc-500 font-mono mt-0.5 block">
@@ -237,14 +237,14 @@ function StoryViewerContent({
           <div className="flex items-center gap-2">
             <button
               onClick={togglePause}
-              className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full bg-white/90 border border-black/10 text-zinc-700 hover:text-[#141413] active:scale-95 transition-all shadow-xs"
+              className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full bg-white/90 border border-black/10 text-zinc-700 hover:text-[#1d1d1f] active:scale-95 transition-all shadow-xs"
               aria-label={isPaused ? "Play" : "Pause"}
             >
               {isPaused ? <Play size={13} className="ml-0.5" /> : <Pause size={13} />}
             </button>
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 border border-black/10 text-zinc-700 hover:text-[#141413] active:scale-95 transition-all shadow-xs"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 border border-black/10 text-zinc-700 hover:text-[#1d1d1f] active:scale-95 transition-all shadow-xs"
               aria-label="Close"
             >
               <X size={16} />
@@ -255,7 +255,7 @@ function StoryViewerContent({
         {/* ── Desktop & Tablet Split View (>= md) vs Mobile Full Stack (< md) ── */}
         <div className="relative flex-1 w-full overflow-hidden flex flex-col md:flex-row pt-12 md:pt-0">
           {/* Left Column: Visual Image Cover */}
-          <div className="relative flex-1 md:w-[55%] h-[50%] md:h-full bg-[#EFECE6] overflow-hidden flex flex-col justify-end">
+          <div className="relative flex-1 md:w-[55%] h-[50%] md:h-full bg-[#f5f5f7] overflow-hidden flex flex-col justify-end">
             {currentArticle.imageUrl ? (
               <Image
                 src={currentArticle.imageUrl}
@@ -266,8 +266,8 @@ function StoryViewerContent({
                 sizes="(max-width: 768px) 100vw, 550px"
               />
             ) : (
-              <div className="absolute inset-0 bg-[#EFECE6] flex items-center justify-center p-8">
-                <Sparkles size={42} className="text-zinc-400" />
+              <div className="absolute inset-0 bg-[#f5f5f7] flex items-center justify-center p-8">
+                <Newspaper size={42} className="text-zinc-400" />
               </div>
             )}
 
@@ -294,7 +294,7 @@ function StoryViewerContent({
                 handlePrev();
               }}
               disabled={currentIndex === 0}
-              className={`absolute left-3 top-1/2 -translate-y-1/2 z-30 h-9 w-9 items-center justify-center rounded-full bg-white/90 border border-black/10 text-[#141413] shadow-sm active:scale-95 transition-all ${
+              className={`absolute left-3 top-1/2 -translate-y-1/2 z-30 h-9 w-9 items-center justify-center rounded-full bg-white/90 border border-black/10 text-[#1d1d1f] shadow-sm active:scale-95 transition-all ${
                 currentIndex === 0
                   ? "opacity-0 pointer-events-none"
                   : "opacity-90 hover:opacity-100 flex"
@@ -309,7 +309,7 @@ function StoryViewerContent({
                 e.stopPropagation();
                 handleNext();
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 h-9 w-9 items-center justify-center rounded-full bg-white/90 border border-black/10 text-[#141413] shadow-sm active:scale-95 opacity-90 hover:opacity-100 transition-all flex"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 h-9 w-9 items-center justify-center rounded-full bg-white/90 border border-black/10 text-[#1d1d1f] shadow-sm active:scale-95 opacity-90 hover:opacity-100 transition-all flex"
               aria-label="Next story"
             >
               <ChevronRight size={18} />
@@ -330,7 +330,7 @@ function StoryViewerContent({
                 </span>
               </div>
 
-              <h2 className="font-[family-name:var(--font-editorial)] text-lg sm:text-xl md:text-2xl font-bold text-[#141413] leading-snug tracking-tight">
+              <h2 className="font-[family-name:var(--font-editorial)] text-lg sm:text-xl md:text-2xl font-bold text-[#1d1d1f] leading-snug tracking-tight">
                 {currentArticle.title}
               </h2>
 
@@ -351,7 +351,7 @@ function StoryViewerContent({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#141413] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold hover:bg-zinc-800 active:scale-[0.98] transition-all"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1d1d1f] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold hover:bg-zinc-800 active:scale-[0.98] transition-all"
                 >
                   Read Full Source <ExternalLink size={14} />
                 </a>
@@ -364,7 +364,7 @@ function StoryViewerContent({
                   className={`flex h-10 w-10 items-center justify-center rounded-xl border active:scale-95 transition-all ${
                     isBookmarked
                       ? "bg-amber-50 border-amber-300 text-amber-700"
-                      : "bg-[#F7F6F2] border-black/10 text-zinc-600 hover:text-[#141413]"
+                      : "bg-[#fbfbfd] border-black/10 text-zinc-600 hover:text-[#1d1d1f]"
                   }`}
                   aria-label="Bookmark"
                 >
@@ -373,12 +373,12 @@ function StoryViewerContent({
 
                 <button
                   onClick={handleShare}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7F6F2] border border-black/10 text-zinc-600 hover:text-[#141413] active:scale-95 transition-all relative"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fbfbfd] border border-black/10 text-zinc-600 hover:text-[#1d1d1f] active:scale-95 transition-all relative"
                   aria-label="Share story"
                 >
                   {copied ? <Check size={18} className="text-emerald-700" /> : <Share2 size={18} />}
                   {copied && (
-                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded bg-[#141413] px-1.5 py-0.5 text-[9px] font-bold text-white whitespace-nowrap">
+                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded bg-[#1d1d1f] px-1.5 py-0.5 text-[9px] font-bold text-white whitespace-nowrap">
                       Copied!
                     </span>
                   )}
@@ -388,13 +388,13 @@ function StoryViewerContent({
               {/* Desktop Keyboard Hints */}
               <div className="hidden md:flex items-center justify-between text-[10px] text-zinc-500 font-mono pt-1">
                 <span>
-                  Navigate: <kbd className="rounded bg-[#F7F6F2] border border-black/10 px-1 py-0.5 text-zinc-700">←</kbd> <kbd className="rounded bg-[#F7F6F2] border border-black/10 px-1 py-0.5 text-zinc-700">→</kbd>
+                  Navigate: <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-0.5 text-zinc-700">←</kbd> <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-0.5 text-zinc-700">→</kbd>
                 </span>
                 <span>
-                  Pause: <kbd className="rounded bg-[#F7F6F2] border border-black/10 px-1 py-0.5 text-zinc-700">Space</kbd>
+                  Pause: <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-0.5 text-zinc-700">Space</kbd>
                 </span>
                 <span>
-                  Close: <kbd className="rounded bg-[#F7F6F2] border border-black/10 px-1 py-0.5 text-zinc-700">Esc</kbd>
+                  Close: <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-0.5 text-zinc-700">Esc</kbd>
                 </span>
               </div>
             </div>
