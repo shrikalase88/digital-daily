@@ -2,7 +2,7 @@ import type { Article, Category } from "./types";
 const RULES: [Category, RegExp][] = [
  ["Sports", /\b(cricket|football|soccer|tennis|formula 1|f1 grand prix|nba|baseball|wicket|goalkeeper|premier league|world cup|olympic|darts championship)\b/i],
  ["Finance & Corporate", /\b(sensex|nifty|stock market|shares? (rise|fall|jump|drop)|earnings|quarterly profit|ipo|merger|acquisition|inflation|interest rate|rupee|dollar index|oil prices?|gold prices?)\b/i],
- ["Technology", /\b(iphone|android|artificial intelligence|\bai\b|chip|semiconductor|software|app update|cybersecurity|data breach|smartphone|openai|google pixel)\b/i],
+ ["Technology", /\b(iphone|android|artificial intelligence|\bai\b|chip|semiconductor|software|app update|cybersecurity|data breach|smartphone|openai|google pixel|vulnerabilit\w*|malware|ransomware|zero-day|exploit|llm|large language model|hugging face|open-source model)\b/i],
  ["Politics & World", /\b(election|parliament|prime minister|president|war|ceasefire|summit|sanctions|supreme court|government)\b/i],
 ];
 /** Keyword guard: only override feed category on a strong, unambiguous signal. */

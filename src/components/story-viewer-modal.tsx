@@ -20,7 +20,8 @@ import type { Article, Category } from "@/lib/types";
 import { getCategoryTheme } from "@/lib/themes";
 import { timeAgo, estimateReadTime } from "@/lib/utils";
 import { useBookmarks } from "@/hooks/use-bookmarks";
-import { whyItMatters, accessLabel } from "@/lib/classify";
+import { accessLabel } from "@/lib/classify";
+import { buildSixtySecondSummary } from "@/lib/summary";
 import ArticleThumbnail from "./article-thumbnail";
 
 interface StoryViewerModalProps {
@@ -337,8 +338,14 @@ function StoryViewerContent({
                   {currentArticle.description}
                 </p>
               )}
-              <p className="text-xs leading-relaxed text-zinc-700"><strong>Why it matters:</strong> {whyItMatters(currentArticle)}</p>
-              <p className="text-[11px] text-zinc-500">{accessLabel(currentArticle.source)} · Summary from publisher feed</p>
+              {(() => { const sum = buildSixtySecondSummary(currentArticle); return (<>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">⏱ 60-second summary · ~{sum.readSeconds}s</p>
+              <p className="text-xs leading-relaxed text-zinc-700"><strong>What happened:</strong> {sum.whatHappened}</p>
+              <p className="text-xs leading-relaxed text-zinc-700"><strong>Why it matters:</strong> {sum.whyItMatters}</p>
+              <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-zinc-700">{sum.keyPoints.map((k, i) => <li key={i}>{k}</li>)}</ul>
+              <p className="text-xs leading-relaxed text-zinc-700"><strong>What next:</strong> {sum.whatNext}</p>
+              </>); })()}
+              <p className="text-[11px] text-zinc-500">{accessLabel(currentArticle.source)} · Summary built from {currentArticle.source} publisher feed</p>
             </div>
 
             {/* Bottom Actions and Keyboard hints on desktop */}
@@ -354,13 +361,21 @@ function StoryViewerContent({
             <div className="pt-4 border-t border-black/[0.08] space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <a
+                  href={`/story/${currentArticle.id}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1d1d1f] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold hover:bg-zinc-800 active:scale-[0.98] transition-all"
+                >
+                  60-second summary
+                </a>
+                <a
                   href={currentArticle.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1d1d1f] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold hover:bg-zinc-800 active:scale-[0.98] transition-all"
+                  aria-label={`Original article at ${currentArticle.source}`}
+                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-black/15 px-3 py-2.5 text-xs font-medium text-zinc-600 active:scale-[0.98] transition-all"
                 >
-                  Read Full Source <ExternalLink size={14} />
+                  Original <ExternalLink size={13} />
                 </a>
 
                 <button

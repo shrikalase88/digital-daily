@@ -32,7 +32,9 @@ const FEEDS: FeedConfig[] = [
   { url: "https://www.theverge.com/rss/index.xml", source: "The Verge", category: "Technology", region: "USA", timeout: 6000 },
   { url: "https://www.wired.com/feed/rss", source: "Wired", category: "Technology", region: "USA", timeout: 6000 },
   { url: "https://feeds.arstechnica.com/arstechnica/index", source: "Ars Technica", category: "Technology", region: "USA", timeout: 6000 },
-  { url: "https://9to5mac.com/feed/", source: "9to5Mac", category: "Technology", region: "USA", timeout: 6000 },
+  { url: "https://huggingface.co/blog/feed.xml", source: "Hugging Face", category: "Technology", region: "Global", timeout: 6000 },
+  { url: "https://www.infoworld.com/feed", source: "InfoWorld", category: "Technology", region: "USA", timeout: 6000 },
+  { url: "https://feeds.feedburner.com/TheHackersNews", source: "The Hacker News", category: "Technology", region: "Global", timeout: 6000 },
   { url: "https://www.techradar.com/rss", source: "TechRadar", category: "Technology", region: "Global", timeout: 6000 },
   { url: "https://indianexpress.com/section/technology/feed/", source: "Indian Express Tech", category: "Technology", region: "India", timeout: 6000 },
 
@@ -354,7 +356,7 @@ async function fetchFeedWithRetry(config: FeedConfig, attempt = 1): Promise<Arti
       const rawDescription = item.contentSnippet || item.summary || item.description || "";
       const url = item.link || "";
 
-      const description = cleanHtml(rawDescription).slice(0, 300);
+      const description = cleanHtml(rawDescription).slice(0, 700);
       return {
         id: makeArticleId(title, url),
         title,
