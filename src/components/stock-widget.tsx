@@ -75,8 +75,8 @@ export default function StockWidget() {
   const isOpen = stocks.marketStatus === "open";
 
   return (
-    <div className="editorial-surface rounded-2xl p-5">
-      <div className="mb-3 flex items-center justify-between pb-2.5 border-b border-black/[0.06]">
+    <div className="editorial-surface min-w-0 rounded-2xl p-4 min-[390px]:p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] pb-2.5">
         <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
           Markets
         </h3>
@@ -88,7 +88,7 @@ export default function StockWidget() {
 
       <div className="divide-y divide-black/[0.06]">
         {stocks.bse && (
-          <div className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 first:pt-0 last:pb-0">
             <div>
               <p className="text-xs font-medium text-zinc-600">BSE Sensex</p>
               <p className="font-mono text-base font-semibold text-[#1d1d1f] tabular-nums">
@@ -116,7 +116,7 @@ export default function StockWidget() {
         )}
 
         {stocks.nse && (
-          <div className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 first:pt-0 last:pb-0">
             <div>
               <p className="text-xs font-medium text-zinc-600">Nifty 50</p>
               <p className="font-mono text-base font-semibold text-[#1d1d1f] tabular-nums">
@@ -144,18 +144,18 @@ export default function StockWidget() {
         )}
       </div>
       {stocks.instruments && stocks.instruments.length>0 && (
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-1 gap-2 min-[390px]:grid-cols-2">
           {stocks.instruments.map(inst=>{
             const s=inst.series||[]; const min=Math.min(...s,inst.price), max=Math.max(...s,inst.price); const range=(max-min)||1;
             const pts=s.map((v,i)=>`${(i/Math.max(1,s.length-1))*100},${28-((v-min)/range)*24}`).join(" ");
-            return <div key={inst.symbol} className="rounded-xl border border-black/[0.06] bg-white/70 p-2.5">
+            return <div key={inst.symbol} className="min-w-0 rounded-xl border border-black/[0.06] bg-white/70 p-2.5">
               <p className="text-[11px] font-medium text-zinc-600">{inst.symbol}</p>
               <p className="font-mono text-sm font-semibold tabular-nums">{inst.unit||""}{inst.price.toLocaleString("en-IN",{maximumFractionDigits:2})}</p>
-              <p className={`font-mono text-[11px] ${inst.change>=0?"text-emerald-700":"text-rose-700"}`}>{inst.change>=0?"+":""}{inst.changePercent.toFixed(2)}%</p><p className="text-[10px] text-zinc-500">{inst.stale?"Stale · ":""}{new Date(inst.lastUpdated).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"})} IST · Yahoo Finance</p>
+              <p className={`font-mono text-[11px] ${inst.change>=0?"text-emerald-700":"text-rose-700"}`}>{inst.change>=0?"+":""}{inst.changePercent.toFixed(2)}%</p><p className="break-words text-[10px] leading-relaxed text-zinc-500">{inst.stale?"Stale · ":""}{new Date(inst.lastUpdated).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"})} IST · Yahoo Finance</p>
               {s.length>1&&<svg viewBox="0 0 100 30" className="mt-1 h-6 w-full" role="img" aria-label={`${inst.symbol} intraday trend`}><polyline points={pts} fill="none" stroke={inst.change>=0?"#047857":"#be123c"} strokeWidth="2"/></svg>}
             </div>})}
         </div>)}
-      <p className="mt-3 text-[10px] text-zinc-500">{(stocks.bse?.stale||stocks.nse?.stale) ? "Stale data — last market close. " : ""}{stocks.validationIssues?.length ? `Withheld ${stocks.validationIssues.length} implausible series. ` : ""}{stocks.disclaimer ? stocks.disclaimer+" " : ""}Source: Yahoo Finance (BSE/NSE indices) · As of {new Date(stocks.bse?.lastUpdated || stocks.nse?.lastUpdated || "").toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })} IST · Delayed/reference, not for trading.</p>
+      <p className="mt-3 break-words text-[10px] leading-relaxed text-zinc-500">{(stocks.bse?.stale||stocks.nse?.stale) ? "Stale data — last market close. " : ""}{stocks.validationIssues?.length ? `Withheld ${stocks.validationIssues.length} implausible series. ` : ""}{stocks.disclaimer ? stocks.disclaimer+" " : ""}Source: Yahoo Finance (BSE/NSE indices) · As of {new Date(stocks.bse?.lastUpdated || stocks.nse?.lastUpdated || "").toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })} IST · Delayed/reference, not for trading.</p>
     </div>
   );
 }

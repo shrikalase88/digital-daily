@@ -228,3 +228,14 @@ html[data-theme="dark"]{color-scheme:dark}
 .editorial-surface,.ios-glass,.ios-glass-elevated{border-radius:var(--radius-container);box-shadow:var(--shadow-low)}
 .editorial-card{border-radius:var(--radius-container)}
 :focus-visible{outline-color:var(--color-accent)}
+
+/* iPhone responsive safeguards (320–430px): no overlap, no truncation */
+html{-webkit-text-size-adjust:100%}
+body{min-width:0}
+.dd-ticker-scroll{scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;mask-image:linear-gradient(to right,black calc(100% - 2rem),transparent);-webkit-mask-image:linear-gradient(to right,black calc(100% - 2rem),transparent)}
+.dd-ticker-scroll::-webkit-scrollbar{display:none}
+@media(max-width:640px){
+  input,select,textarea{font-size:16px}
+  main,section,article,aside,footer,header,nav,form{min-width:0}
+  pre,table{display:block;max-width:100%;overflow-x:auto}
+}

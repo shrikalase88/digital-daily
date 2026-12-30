@@ -42,7 +42,7 @@ export default function ContactPage() {
                 <p className="text-[10px] text-zinc-500 font-mono uppercase tracking-wider">
                   Primary Email
                 </p>
-                <p className="text-sm text-[#1d1d1f] font-semibold truncate">
+                <p className="text-sm text-[#1d1d1f] break-words font-semibold">
                   shrikalase88@gmail.com
                 </p>
               </div>
