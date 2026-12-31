@@ -1,6 +1,11 @@
 import type { Article, Category } from "./types";
 const SPORTS_STRONG = /\b(cricket|football|soccer|tennis|formula 1|f1 grand prix|nba|nfl|baseball|wicket|goalkeeper|premier league|world cup|olympic|darts championship|touchdown|quarterback|texas bowl|bowl game|college football|wwe|grand slam|ipl|test match|odi|t20|goal scorer|hat-trick)\b/i;
 const WEATHER_STRONG = /\b(hurricane|tropical storm|winter storm|severe storm|storms? (hit|lash|slam|batter)|flooding|floods?|heat ?wave|wildfire|earthquake|landslide|blizzard|tornado|monsoon (rain|flood)|heavy rainfall|weather warning)\b/i;
+// Plain weather/event headlines from tech-default sources (e.g. The Verge
+// "California storms threaten Rose Parade") carry no verb from WEATHER_STRONG
+// and no tech signal — they are world news, not Technology.
+const WEATHER_TITLE = /\b(storms?|hurricane|tropical storm|winter storm|snowstorm|blizzard|heat ?wave|wildfires?|earthquakes?|flooding|floods?|tornado(?:es)?|landslides?|monsoon|heavy rain|rainfall|rose parade)\b/i;
+const TECH_TITLE = /\b(ai|iphone|android|software|chips?|semiconductors?|smartphones?|cybersecurity|data breach|malware|ransomware|openai|google|apple|microsoft|meta|nvidia|apps?|gadgets?|robots?|drones?|electric vehicles?|spacex|rockets?|satellites?|vulnerabilit\w*|llm)\b/i;
 const RULES: [Category, RegExp][] = [
  ["Sports", SPORTS_STRONG],
  ["Finance & Corporate", /\b(sensex|nifty|stock market|shares? (rise|fall|jump|drop)|earnings|quarterly profit|ipo|merger|acquisition|inflation|interest rate|rupee|dollar index|oil prices?|gold prices?)\b/i],
@@ -15,6 +20,7 @@ export function classifyArticle(a: Pick<Article,"title"|"description"|"category"
   const text = `${title} ${a.description}`;
   if (SPORTS_STRONG.test(title)) return "Sports";
   if (WEATHER_STRONG.test(title) && a.category === "Technology") return "Politics & World";
+  if (a.category === "Technology" && WEATHER_TITLE.test(title) && !TECH_TITLE.test(title)) return "Politics & World";
   const hits = RULES.filter(([,re]) => re.test(text)).map(([c])=>c);
   if (hits.length===1 && hits[0]!==a.category) return hits[0];
   if (hits.includes("Sports") && a.category === "Technology") return "Sports";

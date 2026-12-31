@@ -4,12 +4,18 @@ const EVENT = "dd-theme";
 
 export function getTheme(): ThemeMode {
   if (typeof document === "undefined") return "light";
-  const attr = document.documentElement.dataset.theme;
-  if (attr === "dark" || attr === "light") return attr;
+  // Stored preference wins over the html attribute: on a subpage reload
+  // Astryx <Theme> first mounts with the server snapshot ("light") and its
+  // layout effect overwrites the inline script's data-theme="dark" before
+  // useSyncExternalStore re-reads the snapshot. Reading the attribute first
+  // then sticks the app in light (black inline body bg, light cards, wrong
+  // toggle icon). localStorage is never clobbered that way.
   try {
     const stored = localStorage.getItem(THEME_KEY);
     if (stored === "dark" || stored === "light") return stored;
   } catch {}
+  const attr = document.documentElement.dataset.theme;
+  if (attr === "dark" || attr === "light") return attr;
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
