@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link"; import Image from "next/image"; import { notFound } from "next/navigation";
-import Navbar from "@/components/navbar"; import Footer from "@/components/footer"; import NewsCard from "@/components/news-card";
+import Navbar from "@/components/navbar"; import BackButton from "@/components/back-button"; import Footer from "@/components/footer"; import NewsCard from "@/components/news-card";
 import { getNewsCached } from "@/lib/news-cache"; import { accessLabel, relatedStories, whyItMatters, CATEGORY_SLUGS } from "@/lib/classify"; import { buildSixtySecondSummary } from "@/lib/summary";
 export const dynamic="force-dynamic";
 async function find(id:string){const {articles}=await getNewsCached().catch(()=>({articles:[]}));return {articles,a:articles.find(x=>x.id===id)}}
@@ -10,8 +10,8 @@ export default async function StoryPage({params}:{params:Promise<{id:string}>}){
  const rel=relatedStories(a,articles); const sum=buildSixtySecondSummary(a);
  const jsonLd={"@context":"https://schema.org","@type":"NewsArticle",headline:a.title,datePublished:a.publishedAt,author:{"@type":"Organization",name:a.source},publisher:{"@type":"Organization",name:"Digital Daily"},url:a.url};
  return <div className="min-h-screen pb-mobile-dock"><Navbar activeCategory={a.category}/>
- <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
- <Link href={`/section/${CATEGORY_SLUGS[a.category]}`} className="text-xs text-zinc-600">← {a.category}</Link>
+ <main className="mx-auto w-full min-w-0 max-w-3xl px-4 py-5 sm:px-6 sm:py-8"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
+ <BackButton/><Link href={`/section/${CATEGORY_SLUGS[a.category]}`} className="text-xs font-medium text-zinc-600">{a.category} · 60-second overview</Link>
  <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">{a.source} · {new Date(a.publishedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})} IST · {accessLabel(a.source)}</p>
  <h1 className="mt-2 font-[family-name:var(--font-editorial)] text-3xl font-bold leading-tight">{a.title}</h1>
  {a.imageUrl&&<div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-2xl bg-[#f5f5f7]"><Image src={a.imageUrl} alt={a.title} fill sizes="(max-width:768px) 100vw, 768px" className="object-cover"/></div>}
