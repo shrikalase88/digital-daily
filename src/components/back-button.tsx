@@ -2,6 +2,7 @@
 
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { INTERNAL_NAV_KEY, shouldUseHistoryBack } from "@/lib/navigation";
 
 export default function BackButton({ label = "Back to news" }: { label?: string }) {
   const router = useRouter();
@@ -11,8 +12,13 @@ export default function BackButton({ label = "Back to news" }: { label?: string 
         type="button"
         aria-label={label}
         onClick={() => {
-          if (window.history.length > 1) router.back();
-          else router.push("/");
+          let internalNav = false;
+          try { internalNav = sessionStorage.getItem(INTERNAL_NAV_KEY) === "1"; } catch { /* ignore */ }
+          if (shouldUseHistoryBack({ internalNav, referrer: document.referrer, origin: location.origin })) {
+            router.back();
+          } else {
+            router.push("/");
+          }
         }}
         className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1d1d1f] bg-[#1d1d1f] px-4 text-sm font-semibold text-white shadow-lg transition-transform active:scale-[0.98]"
       >

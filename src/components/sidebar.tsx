@@ -20,7 +20,7 @@ export default function Sidebar({
       <StockWidget />
 
       {moreStories.length > 0 && (
-        <div className="editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-6">
+        <div data-pastel="news" className="dd-pastel editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-6">
           <div className="pb-4 mb-2 border-b border-black/[0.06] flex items-center justify-between">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Also in the News

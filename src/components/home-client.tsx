@@ -20,6 +20,9 @@ import { CATEGORIES, REGIONS } from "@/lib/types";
 import { handleError } from "@/lib/utils";
 import ForYou from "@/components/for-you";
 import SponsorSlot from "@/components/sponsor-slot";
+import PullToRefresh from "@/components/pull-to-refresh";
+import { parseHomeState, buildHomeUrl, type CategoryPill } from "@/lib/navigation";
+import { refreshPulseAll } from "@/hooks/use-live-pulse";
 
 const FEATURED_COUNT = 4;
 
@@ -30,7 +33,6 @@ const REGION_LABELS: Record<Region, string> = {
   Global: "Global",
 };
 
-type CategoryPill = "All" | Category | "Markets";
 const CATEGORY_PILLS: { id: CategoryPill; label: string }[] = [
   { id: "All", label: "All" },
   { id: "Technology", label: "Tech" },
@@ -71,31 +73,53 @@ export default function HomeClient({
   const [storyInitialCategory, setStoryInitialCategory] = useState<Category | "All">("All");
   const [pulseDrawerOpen, setPulseDrawerOpen] = useState(false);
 
-  useEffect(() => {
-    try {
-      const storedRegion = localStorage.getItem("digital-daily-region");
-      if (storedRegion) setActiveRegion(storedRegion as Region | "All");
-    } catch {
-      /* ignore */
-    }
+  // History: pill/edition changes push a real entry so browser Back/Forward
+  // (and Back-to-news) restore category, edition, search and scroll.
+  const syncingFromHistory = useMemo(() => ({ current: false }), []);
+  const pushHomeState = useCallback((pill: CategoryPill, region: Region | "All", q: string) => {
+    window.history.pushState(null, "", buildHomeUrl({ pill, region, q }));
   }, []);
 
-
   useEffect(() => {
-    const p = new URLSearchParams();
-    if (activePill !== "All") p.set("category", activePill);
-    if (activeRegion !== "All") p.set("edition", activeRegion);
-    if (searchQuery.trim()) p.set("q", searchQuery.trim());
-    const qs = p.toString();
-    window.history.replaceState(null, "", qs ? `/?${qs}` : "/");
-  }, [activePill, activeRegion, searchQuery]);
+    // Initial state comes from the URL (shared links, Back/Forward landing).
+    const s = parseHomeState(window.location.search);
+    if (s.pill !== "All" || s.region !== "All" || s.q) {
+      syncingFromHistory.current = true;
+      setActivePill(s.pill); setActiveRegion(s.region); setSearchQuery(s.q);
+    } else {
+      try {
+        const storedRegion = localStorage.getItem("digital-daily-region");
+        if (storedRegion) setActiveRegion(storedRegion as Region | "All");
+      } catch { /* ignore */ }
+    }
+    const onPop = () => {
+      const s2 = parseHomeState(window.location.search);
+      syncingFromHistory.current = true;
+      setActivePill(s2.pill); setActiveRegion(s2.region); setSearchQuery(s2.q);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Search typing replaces (no history spam); pill/edition push.
+  useEffect(() => {
+    if (syncingFromHistory.current) { syncingFromHistory.current = false; return; }
+    const id = setTimeout(() => {
+      window.history.replaceState(null, "", buildHomeUrl({ pill: activePill, region: activeRegion, q: searchQuery }));
+    }, 400);
+    return () => clearTimeout(id);
+  }, [searchQuery, activePill, activeRegion, syncingFromHistory]);
+
+  const handlePillChange = useCallback((pill: CategoryPill) => {
+    setActivePill(pill);
+    pushHomeState(pill, activeRegion, searchQuery);
+  }, [activeRegion, searchQuery, pushHomeState]);
+
   const handleRegionChange = (region: Region | "All") => {
     setActiveRegion(region);
-    try {
-      localStorage.setItem("digital-daily-region", region);
-    } catch {
-      /* ignore */
-    }
+    pushHomeState(activePill, region, searchQuery);
+    try { localStorage.setItem("digital-daily-region", region); } catch { /* ignore */ }
   };
 
   const fetchNews = useCallback(async () => {
@@ -228,7 +252,7 @@ export default function HomeClient({
         activeCategory={activeCategory}
         lastUpdated={lastUpdated}
         onCategoryChange={(cat) => {
-          setActivePill(cat ?? "All");
+          handlePillChange(cat ?? "All");
           window.scrollTo({ top: 0, behavior: "smooth" });
         }}
         onOpenPulse={() => setPulseDrawerOpen(true)}
@@ -243,6 +267,7 @@ export default function HomeClient({
         <LiveSportsTicker onOpenPulse={() => setPulseDrawerOpen(true)} />
       </div>
 
+      <PullToRefresh onRefresh={async () => { await Promise.allSettled([fetchNews(), refreshPulseAll(null)]); }}>
       <main className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-6 min-[390px]:px-4 sm:px-6 lg:px-8">
         {/* Single Compact Filter & Search Utility Bar */}
         {!loading && (
@@ -292,7 +317,7 @@ export default function HomeClient({
               const isActive = activePill === pill.id;
               return (
                 <button key={pill.id} type="button" aria-pressed={isActive}
-                  onClick={() => setActivePill(pill.id)}
+                  onClick={() => handlePillChange(pill.id)}
                   className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors ${isActive ? "border-[#1d1d1f] bg-[#1d1d1f] text-white shadow-sm" : "border-black/[0.1] bg-white/70 text-zinc-700 hover:text-[#1d1d1f]"}`}>
                   {pill.label}
                 </button>
@@ -326,7 +351,7 @@ export default function HomeClient({
 
         {/* Active Category Page View */}
         {activePill !== "All" && !loading && (
-          <motion.div key={activePill} initial={reduceMotion?false:{opacity:0}} animate={{opacity:1}} transition={{duration:.2}} className="mb-8">
+          <motion.div data-pastel={activePill === "Markets" ? "markets" : activePill === "Technology" ? "technology" : activePill === "Sports" ? "sports" : activePill === "Finance & Corporate" ? "finance-corporate" : "politics-world"} key={activePill} initial={reduceMotion?false:{opacity:0}} animate={{opacity:1}} transition={{duration:.2}} className="mb-8">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4 border-b border-black/[0.08] pb-4">
               <div className="flex items-baseline gap-4">
                 <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold text-[#1d1d1f] tracking-tight">
@@ -339,7 +364,7 @@ export default function HomeClient({
                 )}
               </div>
               <button
-                onClick={() => setActivePill("All")}
+                onClick={() => handlePillChange("All")}
                 className="text-xs font-medium text-zinc-600 hover:text-[#1d1d1f] transition-colors"
               >
                 ← Back to Top Stories
@@ -401,7 +426,7 @@ className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl
                   key={cat}
                   category={cat}
                   articles={categorized[cat] || []}
-                  onCategoryChange={(cat) => setActivePill(cat ?? "All")}
+                  onCategoryChange={(cat) => handlePillChange(cat ?? "All")}
                 />
               ))}
             </div>
@@ -412,6 +437,7 @@ className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl
           </div>
         )}
       </main>
+      </PullToRefresh>
 
       <Footer />
 

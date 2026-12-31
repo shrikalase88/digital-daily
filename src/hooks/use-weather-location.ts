@@ -8,10 +8,14 @@ export interface UserLocation {
   lat?: number;
   lon?: number;
   isAuto: boolean;
+  /** ip = permissionless IP lookup on visit, gps = explicit browser geolocation, manual = user picked */
+  source?: "ip" | "gps" | "manual";
+  detectedAt?: number;
 }
 
 const STORAGE_KEY = "digital-daily-weather-location";
 const EVENT_NAME = "weather-location-changed";
+let autoDetectStarted = false; // one IP lookup per page load, however many widgets mount
 
 function getInitialLocation(): UserLocation | null {
   if (typeof window === "undefined") return null;
@@ -40,7 +44,8 @@ export function useWeatherLocation() {
     };
   }, []);
 
-  const setLocation = useCallback((newLoc: UserLocation) => {
+  const setLocation = useCallback((loc: UserLocation) => {
+    const newLoc: UserLocation = { ...loc, source: loc.source ?? (loc.isAuto ? "ip" : "manual"), detectedAt: loc.detectedAt ?? Date.now() };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(newLoc));
     } catch {
@@ -87,7 +92,7 @@ export function useWeatherLocation() {
             country: data.country || "",
             lat,
             lon,
-            isAuto: true,
+            isAuto: true, source: "gps",
           };
           setLocation(newLoc);
           setIsDetecting(false);
@@ -108,7 +113,7 @@ export function useWeatherLocation() {
           country: data.country || "",
           lat: data.lat,
           lon: data.lon,
-          isAuto: true,
+          isAuto: true, source: "ip",
         };
         setLocation(newLoc);
         setIsDetecting(false);
@@ -122,6 +127,30 @@ export function useWeatherLocation() {
     setIsDetecting(false);
     return null;
   }, [setLocation]);
+
+  // On visit: auto-detect from IP (no permission prompt). Manual choice is
+  // never overridden; an auto location older than 6h is refreshed.
+  useEffect(() => {
+    const stored = getInitialLocation();
+    if (stored && !stored.isAuto) return;
+    if (stored?.detectedAt && Date.now() - stored.detectedAt < 6 * 60 * 60 * 1000) return;
+    if (autoDetectStarted) return;
+    autoDetectStarted = true;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/weather/fallback");
+        if (!res.ok || cancelled) return;
+        const data = await res.json();
+        if (cancelled || !data.city) return;
+        const current = getInitialLocation();
+        if (current && !current.isAuto) return; // user picked meanwhile
+        setLocation({ city: data.city, country: data.country || "", lat: data.lat, lon: data.lon, isAuto: true, source: "ip" });
+      } catch { /* fallback weather still loads via pulse */ }
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return {
     location,

@@ -470,3 +470,35 @@ button:active,a:active{transform:scale(.98)}
   body{background:var(--background)}
 }
 @media(prefers-reduced-motion:reduce){button:active,a:active{transform:none}}
+
+/* ═══ Nav / marquee / pull-refresh / pastel grading ═══ */
+body{overscroll-behavior-y:contain}
+/* Premium slow marquee: two identical tracks, -50% loop, pause on
+   hover / focus / touch-press; static scrollable strip if reduced motion. */
+.dd-marquee{display:flex;width:max-content;max-width:none;animation:dd-marquee 75s linear infinite;will-change:transform}
+.dd-marquee-track{flex-shrink:0}
+@keyframes dd-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.dd-ticker:hover .dd-marquee,.dd-ticker:focus-within .dd-marquee,.dd-ticker:active .dd-marquee{animation-play-state:paused}
+.dd-ticker{mask-image:linear-gradient(to right,transparent,black 1.5rem,black calc(100% - 1.5rem),transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 1.5rem,black calc(100% - 1.5rem),transparent)}
+@media(prefers-reduced-motion:reduce){
+  .dd-marquee{animation:none;width:auto;overflow-x:auto;scrollbar-width:none}
+  .dd-marquee-track[aria-hidden="true"]{display:none}
+}
+/* Pastel section grading: unique light tint per section over liquid glass.
+   Tint mixes into the glass panel so text contrast stays on near-white. */
+.dd-pastel{--pastel:transparent;background:var(--glass-sheen),linear-gradient(160deg,color-mix(in srgb,var(--pastel) 55%,transparent),transparent 65%),var(--glass-panel)!important}
+[data-pastel="technology"]{--pastel:#dbeafe}        /* soft sky */
+[data-pastel="politics-world"]{--pastel:#ffe4e6}    /* soft rose */
+[data-pastel="finance-corporate"]{--pastel:#d1fae5} /* soft mint */
+[data-pastel="markets"]{--pastel:#fef3c7}           /* soft amber */
+[data-pastel="sports"]{--pastel:#ffedd5}            /* soft peach */
+[data-pastel="weather"]{--pastel:#e0f2fe}           /* soft azure */
+[data-pastel="news"]{--pastel:#ede9fe}              /* soft lavender */
+html[data-theme="dark"] [data-pastel="technology"]{--pastel:#172554}
+html[data-theme="dark"] [data-pastel="politics-world"]{--pastel:#4c0519}
+html[data-theme="dark"] [data-pastel="finance-corporate"]{--pastel:#022c22}
+html[data-theme="dark"] [data-pastel="markets"]{--pastel:#451a03}
+html[data-theme="dark"] [data-pastel="sports"]{--pastel:#431407}
+html[data-theme="dark"] [data-pastel="weather"]{--pastel:#082f49}
+html[data-theme="dark"] [data-pastel="news"]{--pastel:#2e1065}
+@media(prefers-reduced-transparency:reduce){.dd-pastel{background:color-mix(in srgb,var(--pastel) 35%,var(--color-background-card))!important}}
