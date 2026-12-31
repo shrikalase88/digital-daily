@@ -8,12 +8,11 @@ import { CATEGORY_SLUGS } from "@/lib/classify";
 export default function CategorySection({
   category,
   articles,
-  onCategoryChange,
   viewMode = "bento",
 }: {
   category: Category;
   articles: Article[];
-  onCategoryChange?: (cat: Category) => void;
+  onCategoryChange?: (cat: Category) => void; // retained for callers; See-all is a real route
   viewMode?: ViewMode;
 }) {
   const sorted = [...articles].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
@@ -22,7 +21,7 @@ export default function CategorySection({
   const gridClass = viewMode === "compact" ? "news-compact-grid" : "grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2";
 
   return (
-    <section className="mb-12 w-full max-w-full min-w-0">
+    <section data-pastel={CATEGORY_SLUGS[category]} className="dd-pastel mb-12 w-full max-w-full min-w-0">
       <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-black/[0.08] pt-6">
         <div className="flex min-w-0 items-center gap-2">
           <h2 className="font-[family-name:var(--font-editorial)] text-[22px] sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
@@ -32,7 +31,6 @@ export default function CategorySection({
 
         <Link
           href={`/section/${CATEGORY_SLUGS[category]}`}
-          onClick={() => onCategoryChange?.(category)}
           className="group inline-flex min-w-0 shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-zinc-600 hover:text-[#1d1d1f] transition-colors"
         >
           <span>See all ({articles.length})</span>

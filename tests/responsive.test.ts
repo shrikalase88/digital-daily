@@ -5,7 +5,7 @@ const card = readFileSync("src/components/news-card.tsx", "utf8");
 assert.ok(card.includes("flex-wrap items-baseline"), "card meta wraps");
 assert.ok(!card.includes("truncate"), "card meta must not truncate");
 const ticker = readFileSync("src/components/live-sports-ticker.tsx", "utf8");
-assert.ok(ticker.includes("dd-ticker-scroll") && ticker.includes("overflow-x-auto"), "ticker scrolls");
+assert.ok(ticker.includes("dd-marquee") && ticker.includes("overflow-hidden"), "ticker premium marquee, no truncation");
 assert.ok(!ticker.includes('"overflow-hidden"'), "ticker must not clip");
 const dock = readFileSync("src/components/mobile-bottom-dock.tsx", "utf8");
 assert.ok(dock.includes("safe-area-inset-bottom"), "dock safe-area");
@@ -37,7 +37,7 @@ assert.ok(home.includes("CATEGORY_PILLS") && home.includes('label: "Tech"') && h
 assert.ok(home.includes('aria-label="News categories"') && home.includes("overflow-x-auto") && home.includes("aria-pressed"), "scrollable pills with active state");
 assert.ok(!home.includes("ViewModeToggle") && !home.includes("disabledSources"), "view options + source filter gone from home");
 const back = readFileSync("src/components/back-button.tsx", "utf8");
-assert.ok(back.includes("sticky") && back.includes("router.back()") && back.includes("min-h-11"), "highlighted sticky back button returns previous");
+assert.ok(back.includes("sticky") && back.includes("router.back()") && back.includes("min-h-11") && back.includes("shouldUseHistoryBack"), "highlighted sticky back button, internal-nav aware");
 const story = readFileSync("src/app/story/[id]/page.tsx", "utf8");
 assert.ok(story.includes("<BackButton/>") && story.includes("60-second summary"), "story detail back + 60s overview");
 console.log("category pills + back button checks passed");

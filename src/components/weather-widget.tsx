@@ -25,7 +25,7 @@ export default function WeatherWidget({
 
   return (
     <>
-      <div className="editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-6">
+      <div data-pastel="weather" className="dd-pastel editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] pb-2">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
             Weather
@@ -38,7 +38,7 @@ export default function WeatherWidget({
               aria-label="Change location"
             >
               <MapPin size={11} />
-              <span>{location && !location.isAuto ? "Custom" : "Edit"}</span>
+              <span>{location && !location.isAuto ? "Custom" : location?.source === "gps" ? "Auto · GPS" : "Auto · IP"}</span>
             </button>
             <button
               onClick={handleRefresh}

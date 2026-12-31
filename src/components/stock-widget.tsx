@@ -58,7 +58,7 @@ export default function StockWidget() {
 
   if (loading) {
     return (
-      <div className="editorial-surface rounded-2xl p-6 animate-pulse">
+      <div data-pastel="markets" className="dd-pastel editorial-surface rounded-2xl p-6 animate-pulse">
         <div className="mb-4 h-3 w-20 rounded bg-black/[0.06]" />
         <div className="space-y-4">
           <div className="h-11 w-full rounded-lg bg-black/[0.04]" />
@@ -69,13 +69,13 @@ export default function StockWidget() {
   }
 
   if (error || !stocks) {
-    return <div className="editorial-surface rounded-2xl p-6 text-xs text-zinc-600">Markets unavailable right now. Prices will reappear when the feed responds.</div>;
+    return <div data-pastel="markets" className="dd-pastel editorial-surface rounded-2xl p-6 text-xs text-zinc-600">Markets unavailable right now. Prices will reappear when the feed responds.</div>;
   }
 
   const isOpen = stocks.marketStatus === "open";
 
   return (
-    <div className="editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-6">
+    <div data-pastel="markets" className="dd-pastel editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] pb-2">
         <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
           Markets
