@@ -43,12 +43,12 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-50 editorial-header-blur border-b border-black/[0.08]">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <div className="flex min-h-14 items-center justify-between gap-2 sm:gap-4">
+        <div className="flex min-h-16 items-center justify-between gap-2 sm:gap-4">
           {/* Masthead Brand */}
           <Link
             href="/"
             onClick={() => onCategoryChange?.(null)}
-            className="flex flex-shrink-0 items-baseline gap-2.5 group"
+            className="flex flex-shrink-0 items-baseline gap-2 group"
           >
             <span className="font-[family-name:var(--font-editorial)] text-xl sm:text-[22px] whitespace-nowrap font-bold tracking-[-.02em] text-[#1d1d1f]">Digital Daily</span>
             {todayLabel && (
@@ -68,7 +68,7 @@ export default function Navbar({
               role="tab"
               aria-selected={activeCategory === null}
               onClick={() => onCategoryChange?.(null)}
-              className={`relative px-3 py-1.5 text-[13px] font-medium transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d1d1f]/30 ${
+              className={`relative px-4 py-2 text-[13px] font-medium transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d1d1f]/30 ${
                 !activeCategory
                   ? "text-[#1d1d1f] font-semibold"
                   : "text-zinc-600 hover:text-[#1d1d1f]"
@@ -76,7 +76,7 @@ export default function Navbar({
             >
               <span>Top Stories</span>
               {!activeCategory && (
-                <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-[11px] h-0.5 bg-[#1d1d1f]" />
+                <motion.span layoutId="nav-underline" className="absolute inset-x-4 -bottom-2 h-0.5 bg-[#1d1d1f]" />
               )}
             </button>
             <CategoryPillList
@@ -86,7 +86,7 @@ export default function Navbar({
           </nav>
 
           {/* Right Utility Controls */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-4">
             <ThemeToggle />
             {lastUpdated && (
               <span className="hidden xl:inline text-[11px] font-mono text-zinc-500 tabular-nums">
@@ -97,7 +97,7 @@ export default function Navbar({
             {onOpenStories && (
               <button
                 onClick={onOpenStories}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white px-3 py-1.5 text-xs font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] transition-colors active:scale-[0.98]"
+                className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-black/[0.1] bg-white px-4 py-2 text-xs font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] transition-colors active:scale-[0.98]"
               >
                 <Play size={11} className="fill-current" />
                 <span>Briefing</span>
@@ -107,7 +107,7 @@ export default function Navbar({
             <span className="hidden sm:inline-flex"><Button label="Pro waitlist" variant="primary" size="sm" href="/pricing" /></span>
             <Link
               href="/bookmarks"
-              className="relative flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-black/[0.1] bg-white px-2.5 text-xs font-medium text-zinc-700 hover:bg-[#f5f5f7] hover:text-[#1d1d1f] transition-colors"
+              className="relative flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-black/[0.1] bg-white px-2 text-xs font-medium text-zinc-700 hover:bg-[#f5f5f7] hover:text-[#1d1d1f] transition-colors"
               aria-label="Saved bookmarks"
             >
               <Bookmark size={14} />
@@ -137,7 +137,7 @@ export default function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-            className="border-t border-black/[0.08] bg-white px-4 py-3 lg:hidden "
+            className="border-t border-black/[0.08] bg-white px-4 py-4 lg:hidden "
           >
             <div className="space-y-1">
               <button
@@ -145,7 +145,7 @@ export default function Navbar({
                   onCategoryChange?.(null);
                   setMenuOpen(false);
                 }}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
+                className={`flex w-full items-center justify-between rounded-lg px-4 py-2 text-left text-sm font-medium transition-colors ${
                   !activeCategory
                     ? "bg-[#f5f5f7] text-[#1d1d1f] font-semibold"
                     : "text-zinc-600 hover:bg-[#fbfbfd] hover:text-[#1d1d1f]"
@@ -163,7 +163,7 @@ export default function Navbar({
                       onCategoryChange?.(cat);
                       setMenuOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-lg px-4 py-2 text-left text-sm font-medium transition-colors ${
                       isActive
                         ? "bg-[#f5f5f7] text-[#1d1d1f] font-semibold"
                         : "text-zinc-600 hover:bg-[#fbfbfd] hover:text-[#1d1d1f]"

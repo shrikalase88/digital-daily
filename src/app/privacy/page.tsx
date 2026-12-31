@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           <span>Back to Home</span>
         </Link>
 
-        <div className="editorial-surface rounded-2xl p-8 sm:p-10 space-y-8">
+        <div className="editorial-surface rounded-2xl p-8 sm:p-12 space-y-8">
           <div className="space-y-2">
             <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold tracking-tight text-[#1d1d1f]">
               Privacy Policy

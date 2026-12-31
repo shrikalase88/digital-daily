@@ -22,10 +22,10 @@ export default function MobileBottomDock({
   const isHomePage = pathname === "/";
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-50 flex justify-center px-[max(1rem,env(safe-area-inset-left,0px))] md:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-50 flex justify-center px-[max(1rem,env(safe-area-inset-left,0px))] md:hidden">
       <nav
         aria-label="Mobile navigation"
-        className="editorial-dock-blur pointer-events-auto flex w-full min-w-0 max-w-sm items-center justify-between gap-1 rounded-2xl px-2 py-1.5"
+        className="editorial-dock-blur pointer-events-auto flex w-full min-w-0 max-w-sm items-center justify-between gap-1 rounded-2xl px-2 py-2"
       >
         <Link
           href="/"
@@ -34,7 +34,7 @@ export default function MobileBottomDock({
           }`}
         >
           <Newspaper size={18} />
-          <span className="mt-0.5 whitespace-nowrap text-[10px] tracking-tight">Feed</span>
+          <span className="mt-1 whitespace-nowrap text-[10px] tracking-tight">Feed</span>
         </Link>
 
         <button
@@ -42,7 +42,7 @@ export default function MobileBottomDock({
           className="flex min-w-0 flex-1 flex-col items-center justify-center min-h-11 py-1 rounded-xl text-zinc-500 hover:text-[#1d1d1f] transition-colors"
         >
           <Play size={18} />
-          <span className="mt-0.5 whitespace-nowrap text-[10px] tracking-tight">Briefing</span>
+          <span className="mt-1 whitespace-nowrap text-[10px] tracking-tight">Briefing</span>
         </button>
 
         <button
@@ -50,7 +50,7 @@ export default function MobileBottomDock({
           className="flex min-w-0 flex-1 flex-col items-center justify-center min-h-11 py-1 rounded-xl text-zinc-500 hover:text-[#1d1d1f] transition-colors"
         >
           <Activity size={18} />
-          <span className="mt-0.5 whitespace-nowrap text-[10px] tracking-tight">Pulse</span>
+          <span className="mt-1 whitespace-nowrap text-[10px] tracking-tight">Pulse</span>
         </button>
 
         <button
@@ -58,7 +58,7 @@ export default function MobileBottomDock({
           className="flex min-w-0 flex-1 flex-col items-center justify-center min-h-11 py-1 rounded-xl text-zinc-500 hover:text-[#1d1d1f] transition-colors"
         >
           <Search size={18} />
-          <span className="mt-0.5 whitespace-nowrap text-[10px] tracking-tight">Search</span>
+          <span className="mt-1 whitespace-nowrap text-[10px] tracking-tight">Search</span>
         </button>
 
         <Link
@@ -75,7 +75,7 @@ export default function MobileBottomDock({
               </span>
             )}
           </div>
-          <span className="mt-0.5 whitespace-nowrap text-[10px] tracking-tight">Saved</span>
+          <span className="mt-1 whitespace-nowrap text-[10px] tracking-tight">Saved</span>
         </Link>
       </nav>
     </div>

@@ -19,7 +19,7 @@ export default function ContactPage() {
           <span>Back to Home</span>
         </Link>
 
-        <div className="editorial-surface rounded-2xl p-8 sm:p-10 space-y-8">
+        <div className="editorial-surface rounded-2xl p-8 sm:p-12 space-y-8">
           <div className="space-y-2">
             <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold tracking-tight text-[#1d1d1f]">
               Get in Touch
@@ -64,9 +64,9 @@ export default function ContactPage() {
           </div>
 
           <div className="flex gap-4 items-start rounded-xl border border-black/[0.08] bg-[#fbfbfd] p-4">
-            <ShieldCheck className="h-5 w-5 shrink-0 mt-0.5 text-zinc-700" />
+            <ShieldCheck className="h-5 w-5 shrink-0 mt-1 text-zinc-700" />
             <div className="text-xs text-zinc-600 leading-relaxed">
-              <span className="mb-0.5 block font-semibold text-[#1d1d1f]">
+              <span className="mb-1 block font-semibold text-[#1d1d1f]">
                 RSS Aggregator Transparency
               </span>
               Digital Daily acts solely as an indexing platform. We do not modify

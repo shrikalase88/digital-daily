@@ -12,14 +12,14 @@ export default function Footer() {
             <span className="font-[family-name:var(--font-editorial)] text-lg font-bold tracking-tight text-[#1d1d1f]">
               Digital Daily
             </span>
-            <p className="mt-3 text-xs leading-relaxed text-zinc-600">
+            <p className="mt-4 text-xs leading-relaxed text-zinc-600">
               Curated journalism from {FEED_SOURCE_COUNT} sources worldwide across
               Politics &amp; World, Technology, Finance &amp; Corporate, and Sports.
             </p>
           </div>
 
           <div>
-            <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+            <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Sections
             </h4>
             <ul className="space-y-2">
@@ -37,10 +37,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+            <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Wire Sources
             </h4>
-            <ul className="grid grid-cols-1 gap-1.5 text-xs text-zinc-600 min-[390px]:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-2 text-xs text-zinc-600 min-[390px]:grid-cols-2">
               {FEED_SOURCES.map((s) => (
                 <li key={s} className="min-w-0 break-words">
                   {s}
@@ -50,7 +50,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+            <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               About
             </h4>
             <ul className="space-y-2 text-xs">
@@ -79,9 +79,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-black/[0.07] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
+        <div className="mt-12 border-t border-black/[0.07] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-zinc-500">
           <p>Digital Daily &copy; 2026</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center">
             <span>Weather via Open-Meteo</span>
             <span>·</span>
             <span>Markets via Yahoo Finance (BSE/NSE reference)</span>

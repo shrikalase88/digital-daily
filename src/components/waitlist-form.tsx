@@ -14,7 +14,7 @@ export default function WaitlistForm(){
   setBusy(false);};
  return <form onSubmit={submit} className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap">
   <label className="sr-only" htmlFor="waitlist-email">Email</label>
-  <input id="waitlist-email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" className="min-h-11 w-full min-w-0 flex-1 rounded-lg border border-black/15 bg-white px-3.5 py-2.5 text-base sm:text-sm"/>
+  <input id="waitlist-email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" className="min-h-11 w-full min-w-0 flex-1 rounded-lg border border-black/15 bg-white px-4 py-2 text-base sm:text-sm"/>
   <Button label={busy?"Joining…":"Join waitlist"} variant="primary" type="submit" isLoading={busy} isDisabled={busy} />
   {msg&&<p role="status" className="min-w-0 break-words text-xs leading-relaxed text-zinc-700 sm:basis-full">{msg} No payment taken.</p>}
  </form>}

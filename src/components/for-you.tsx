@@ -15,20 +15,20 @@ export default function ForYou({articles}:{articles:Article[]}){
   },[matched,prefs.alertsEnabled]);
   const enableAlerts=async()=>{ if(!("Notification" in window)){setSyncMsg("Browser notifications are not supported here.");return;}
     const p=await Notification.requestPermission(); update({alertsEnabled:p==="granted"}); setSyncMsg(p==="granted"?"Alerts on for followed topics while this browser allows notifications. Background push needs a push provider account.":"Notification permission was not granted."); };
-  return <section aria-label="For you" className="editorial-surface mb-10 overflow-hidden rounded-2xl p-5 sm:p-6">
-    <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-[family-name:var(--font-editorial)] text-2xl font-bold">For You</h2>
+  return <section aria-label="For you" className="editorial-surface mb-12 overflow-hidden rounded-2xl p-6 sm:p-6">
+    <div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="font-[family-name:var(--font-editorial)] text-2xl font-bold">For You</h2>
     <p className="text-xs text-zinc-600">Follow topics/tickers/teams on this device. No account yet — use a sync code to move preferences + saved stories.</p></div>
     <AudioBriefing articles={matched.length?matched:articles}/></div>
-    <div className="mt-3 flex flex-wrap gap-1.5">{FOLLOW_SUGGESTIONS.map(t=><button key={t} aria-pressed={prefs.follows.includes(t)} onClick={()=>toggleFollow(t)} className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${prefs.follows.includes(t)?"bg-[#1d1d1f] text-white":"border border-black/10 bg-white"}`}>{t}</button>)}
-    <form onSubmit={e=>{e.preventDefault();if(custom.trim()){toggleFollow(custom.trim());setCustom("")}}} className="flex gap-1"><label className="sr-only" htmlFor="follow-custom">Follow a topic</label><input id="follow-custom" value={custom} onChange={e=>setCustom(e.target.value)} placeholder="Add topic/ticker/team" className="rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs"/><button className="rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs">Follow</button></form></div>
-    <div className="mt-3 flex flex-wrap gap-2 text-xs">
-      <button onClick={enableAlerts} className="rounded-lg border border-black/10 bg-white px-3 py-2">{prefs.alertsEnabled?"Alerts on":"Enable follow alerts"}</button>
-      <button onClick={async()=>{await navigator.clipboard.writeText(exportSyncCode());setSyncMsg("Sync code copied. Paste it on another device to import preferences + saved stories.")}} className="rounded-lg border border-black/10 bg-white px-3 py-2">Copy sync code</button>
-      <button onClick={()=>{const c=prompt("Paste sync code");if(c)setSyncMsg(importSyncCode(c)?"Imported. Reload to see saved stories.":"That sync code was not valid.")}} className="rounded-lg border border-black/10 bg-white px-3 py-2">Import sync code</button>
-      {prefs.adFree&&<button onClick={()=>update({adFree:false})} className="rounded-lg border border-black/10 bg-white px-3 py-2">Show sponsor slot again</button>}
+    <div className="mt-4 flex flex-wrap gap-2">{FOLLOW_SUGGESTIONS.map(t=><button key={t} aria-pressed={prefs.follows.includes(t)} onClick={()=>toggleFollow(t)} className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${prefs.follows.includes(t)?"bg-[#1d1d1f] text-white":"border border-black/10 bg-white"}`}>{t}</button>)}
+    <form onSubmit={e=>{e.preventDefault();if(custom.trim()){toggleFollow(custom.trim());setCustom("")}}} className="flex gap-1"><label className="sr-only" htmlFor="follow-custom">Follow a topic</label><input id="follow-custom" value={custom} onChange={e=>setCustom(e.target.value)} placeholder="Add topic/ticker/team" className="rounded-full border border-black/10 bg-white px-4 py-2 text-xs"/><button className="rounded-full border border-black/10 bg-white px-4 py-2 text-xs">Follow</button></form></div>
+    <div className="mt-4 flex flex-wrap gap-2 text-xs">
+      <button onClick={enableAlerts} className="rounded-lg border border-black/10 bg-white px-4 py-2">{prefs.alertsEnabled?"Alerts on":"Enable follow alerts"}</button>
+      <button onClick={async()=>{await navigator.clipboard.writeText(exportSyncCode());setSyncMsg("Sync code copied. Paste it on another device to import preferences + saved stories.")}} className="rounded-lg border border-black/10 bg-white px-4 py-2">Copy sync code</button>
+      <button onClick={()=>{const c=prompt("Paste sync code");if(c)setSyncMsg(importSyncCode(c)?"Imported. Reload to see saved stories.":"That sync code was not valid.")}} className="rounded-lg border border-black/10 bg-white px-4 py-2">Import sync code</button>
+      {prefs.adFree&&<button onClick={()=>update({adFree:false})} className="rounded-lg border border-black/10 bg-white px-4 py-2">Show sponsor slot again</button>}
     </div>
     {syncMsg&&<p role="status" className="mt-2 text-xs text-zinc-600">{syncMsg}</p>}
-    {matched.length>0?<div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">{matched.map(a=><NewsCard key={a.id} article={a}/>)}</div>
-    :<p className="mt-3 text-xs text-zinc-500">{prefs.follows.length?"No current stories match your follows yet — alerts will check each visit.":"Pick a topic above and your personalised stories will appear here."}</p>}
+    {matched.length>0?<div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">{matched.map(a=><NewsCard key={a.id} article={a}/>)}</div>
+    :<p className="mt-4 text-xs text-zinc-500">{prefs.follows.length?"No current stories match your follows yet — alerts will check each visit.":"Pick a topic above and your personalised stories will appear here."}</p>}
   </section>;
 }

@@ -57,7 +57,7 @@ export default function BookmarksPage() {
     <div className="relative min-h-screen bg-[#fbfbfd] pb-mobile-dock">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <Link
               href="/"
               className="flex h-9 w-9 items-center justify-center rounded-xl editorial-surface text-zinc-600 hover:text-[#1d1d1f] transition-colors"
@@ -87,9 +87,9 @@ export default function BookmarksPage() {
 
         {bookmarkIds.length === 0 && (
           <div className="editorial-surface rounded-2xl p-12 text-center max-w-md mx-auto my-12">
-            <Bookmark size={32} className="mx-auto mb-3 text-zinc-400" />
+            <Bookmark size={32} className="mx-auto mb-4 text-zinc-400" />
             <h3 className="text-base font-semibold text-[#1d1d1f] mb-1">No saved stories</h3>
-            <p className="text-xs text-zinc-600 mb-5">
+            <p className="text-xs text-zinc-600 mb-6">
               Tap the bookmark icon on any story to save it here.
             </p>
             <Link
@@ -103,7 +103,7 @@ export default function BookmarksPage() {
 
         {!loading && bookmarkIds.length > 0 && articles.length === 0 && (
           <div className="editorial-surface rounded-2xl p-12 text-center max-w-md mx-auto my-12">
-            <Newspaper size={28} className="mx-auto mb-3 text-zinc-400" />
+            <Newspaper size={28} className="mx-auto mb-4 text-zinc-400" />
             <p className="text-sm text-zinc-600">
               Saved articles are not in today&apos;s feed or your on-device archive yet. Open the home feed once to rebuild the archive.
             </p>
@@ -117,11 +117,11 @@ export default function BookmarksPage() {
         )}
 
         {savedArticles.length > 0 && (
-          <div className="mb-5 flex flex-wrap items-center gap-2 text-xs">
+          <div className="mb-6 flex flex-wrap items-center gap-2 text-xs">
             {["All", "Politics & World", "Technology", "Finance & Corporate", "Sports"].map((f) => (
-              <button key={f} onClick={() => setFolder(f)} aria-pressed={folder===f} className={`rounded-full px-3 py-1.5 ${folder===f?"bg-[#1d1d1f] text-white":"border border-black/10 bg-white"}`}>{f}</button>
+              <button key={f} onClick={() => setFolder(f)} aria-pressed={folder===f} className={`rounded-full px-4 py-2 ${folder===f?"bg-[#1d1d1f] text-white":"border border-black/10 bg-white"}`}>{f}</button>
             ))}
-            <button onClick={exportSaved} className="rounded-full border border-black/10 bg-white px-3 py-1.5">Export saved (JSON)</button>
+            <button onClick={exportSaved} className="rounded-full border border-black/10 bg-white px-4 py-2">Export saved (JSON)</button>
             <span className="text-zinc-500">Folders = sections · stored on this device; use sync code on home to move devices</span>
           </div>
         )}

@@ -35,7 +35,7 @@ export default function SearchBar({ value, onSearch }: SearchBarProps) {
     >
       <Search
         size={15}
-        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
+        className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400"
       />
       <input
         ref={inputRef}
@@ -47,9 +47,9 @@ export default function SearchBar({ value, onSearch }: SearchBarProps) {
         }}
         placeholder="Search headlines..."
         aria-label="Search headlines"
-        className="min-h-11 w-full min-w-0 rounded-full bg-white py-2 pl-10 pr-12 text-[16px] text-[#1d1d1f] placeholder:text-zinc-400 outline-none border border-black/[0.1] transition-colors focus:border-[#1d1d1f]/40 shadow-2xs sm:text-sm"
+        className="min-h-11 w-full min-w-0 rounded-full bg-white py-2 pl-12 pr-12 text-[16px] text-[#1d1d1f] placeholder:text-zinc-400 outline-none border border-black/[0.1] transition-colors focus:border-[#1d1d1f]/40 shadow-2xs sm:text-sm"
       />
-      <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center">
+      <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center">
         {query ? (
           <button
             type="button"
@@ -64,7 +64,7 @@ export default function SearchBar({ value, onSearch }: SearchBarProps) {
             <X size={15} />
           </button>
         ) : (
-          <kbd className="hidden sm:inline-flex items-center rounded bg-[#fbfbfd] px-1.5 py-0.5 text-[10px] font-mono text-zinc-500 border border-black/[0.08]">
+          <kbd className="hidden sm:inline-flex items-center rounded bg-[#fbfbfd] px-2 py-1 text-[10px] font-mono text-zinc-500 border border-black/[0.08]">
             ⌘K
           </kbd>
         )}

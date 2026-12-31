@@ -25,9 +25,9 @@ export default function AudioBriefing({articles}:{articles:Article[]}){
    setState("playing"); speakNext(0); };
  const stop=()=>{window.speechSynthesis.cancel();setState("idle");setIdx(0);setMsg("Audio stopped.");};
  return <div className="flex flex-wrap items-center gap-2">
-  <button onClick={play} aria-label="Listen to briefing" className="inline-flex items-center gap-1.5 rounded-lg bg-[#1d1d1f] px-3 py-2 text-xs font-medium text-white"><Play size={13}/> {state==="paused"?"Resume audio briefing":"Listen to briefing"}</button>
-  {state==="playing"&&<button onClick={()=>{window.speechSynthesis.pause();setState("paused")}} className="inline-flex items-center gap-1 rounded-lg border border-black/10 bg-white px-3 py-2 text-xs"><Pause size={12}/> Pause</button>}
-  {state!=="idle"&&state!=="error"&&<button onClick={stop} className="inline-flex items-center gap-1 rounded-lg border border-black/10 bg-white px-3 py-2 text-xs"><Square size={12}/> Stop</button>}
+  <button onClick={play} aria-label="Listen to briefing" className="inline-flex items-center gap-2 rounded-lg bg-[#1d1d1f] px-4 py-2 text-xs font-medium text-white"><Play size={13}/> {state==="paused"?"Resume audio briefing":"Listen to briefing"}</button>
+  {state==="playing"&&<button onClick={()=>{window.speechSynthesis.pause();setState("paused")}} className="inline-flex items-center gap-1 rounded-lg border border-black/10 bg-white px-4 py-2 text-xs"><Pause size={12}/> Pause</button>}
+  {state!=="idle"&&state!=="error"&&<button onClick={stop} className="inline-flex items-center gap-1 rounded-lg border border-black/10 bg-white px-4 py-2 text-xs"><Square size={12}/> Stop</button>}
   {(state==="playing"||state==="paused")&&<span className="text-xs text-zinc-600" role="status">Playing story {Math.max(1,idx)} of {total}</span>}
   <span className="sr-only" aria-live="polite">{msg}</span>{msg&&<span className="text-xs text-zinc-600">{msg}</span>}
  </div>;

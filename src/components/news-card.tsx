@@ -53,7 +53,7 @@ export default function NewsCard({
   /* ── 1. Compact Wire List Mode ── */
   if (viewMode === "compact") {
     return (
-      <article className="group relative flex w-full max-w-full min-w-0 items-center justify-between gap-3 border-b border-black/[0.07] py-3.5 px-2 transition-colors hover:bg-white/80 rounded-lg">
+      <article className="group relative flex w-full max-w-full min-w-0 items-center justify-between gap-4 border-b border-black/[0.07] py-4 px-2 transition-colors hover:bg-white/80 rounded-lg">
         <a
           href={`/story/${article.id}`}
           className="absolute inset-0 z-0"
@@ -61,7 +61,7 @@ export default function NewsCard({
         />
 
         <div className="flex-1 min-w-0 z-10 pointer-events-none">
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-zinc-500 mb-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-500 mb-1">
             <span className="min-w-0 break-words font-medium text-zinc-700">{article.source}</span>
             <span className="text-zinc-300">·</span>
             <span className="font-mono text-zinc-500">
@@ -128,7 +128,7 @@ export default function NewsCard({
 
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-black/55 [mask-image:linear-gradient(to_top,black,transparent)] z-10" />
 
-        <div className="relative z-20 p-3.5 flex items-center justify-end gap-1.5">
+        <div className="relative z-20 p-4 flex items-center justify-end gap-2">
           <button
             onClick={handleShare}
             className="grid h-11 w-11 place-items-center rounded-lg bg-black/60 border border-white/20 text-zinc-200 hover:text-white transition-colors"
@@ -153,7 +153,7 @@ export default function NewsCard({
           </button>
         </div>
 
-        <div className="relative z-20 mt-auto p-4 sm:p-5 space-y-1.5 pointer-events-none">
+        <div className="relative z-20 mt-auto p-4 sm:p-6 space-y-2 pointer-events-none">
           <span className="block break-words text-[11px] font-medium leading-relaxed text-zinc-300">
             {article.source} · {mounted ? `${timeAgo(article.publishedAt)} · ${formatAbsolute(article.publishedAt)}` : "now"}
           </span>
@@ -193,7 +193,7 @@ export default function NewsCard({
           </p>
         )}
 
-        <div className="mt-auto min-w-0 pt-3">
+        <div className="mt-auto min-w-0 pt-4">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-[11px] leading-relaxed text-zinc-500">
             <span className="min-w-0 break-words font-medium text-zinc-700">{article.source}</span>
             <span className="ml-auto text-right text-[10px] leading-relaxed text-zinc-500">{accessLabel(article.source)}</span>

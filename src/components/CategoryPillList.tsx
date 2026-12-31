@@ -23,7 +23,7 @@ export default function CategoryPillList({
             role="tab"
             aria-selected={isActive}
             onClick={() => onCategoryChange?.(cat)}
-            className={`relative px-3 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d1d1f]/30 ${
+            className={`relative px-4 py-2 text-[13px] font-medium transition-colors whitespace-nowrap rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d1d1f]/30 ${
               isActive
                 ? "text-[#1d1d1f] font-semibold"
                 : "text-zinc-600 hover:text-[#1d1d1f]"
@@ -31,7 +31,7 @@ export default function CategoryPillList({
           >
             <span>{theme.shortLabel}</span>
             {isActive && (
-              <motion.span layoutId="nav-underline" className={`absolute inset-x-3 -bottom-[11px] h-[3px] rounded-full ${theme.accentBar}`} />
+              <motion.span layoutId="nav-underline" className={`absolute inset-x-4 -bottom-2 h-[3px] rounded-full ${theme.accentBar}`} />
             )}
           </button>
         );

@@ -9,7 +9,7 @@ export default function AboutPage() {
     <main className="min-h-screen bg-[#fbfbfd] text-[#1d1d1f]">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <Link href="/" className="mb-8 inline-flex text-sm text-zinc-600 hover:text-[#1d1d1f]">← Back to Home</Link>
-        <div className="editorial-surface rounded-2xl p-8 sm:p-10 space-y-6">
+        <div className="editorial-surface rounded-2xl p-8 sm:p-12 space-y-6">
           <h1 className="font-[family-name:var(--font-editorial)] text-3xl font-bold">About &amp; Editorial</h1>
           <p className="text-sm leading-relaxed text-zinc-600">Digital Daily is a curated news briefing: headlines and short snippets from {FEED_SOURCE_COUNT} publisher RSS feeds, each opening a 60-second summary on Digital Daily, with the original article linked secondarily. We do not claim ownership of publisher content.</p>
           <section><h2 className="font-semibold mb-2">How curation works</h2><p className="text-sm text-zinc-600 leading-relaxed">Stories are deduplicated by canonical URL and normalised title, sorted by publish time, and balanced across sources and sections. Every card shows its source and publish time (relative + IST). Market and weather data are delayed/reference values with as-of times, not live trading data.</p></section>

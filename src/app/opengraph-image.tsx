@@ -51,7 +51,7 @@ export default async function Image() {
         >
           Curated journalism from 29 sources worldwide
         </p>
-        <div style={{ display: "flex", gap: 16, marginTop: 36, fontFamily: "system-ui, sans-serif" }}>
+        <div style={{ display: "flex", gap: 16, marginTop: 32, fontFamily: "system-ui, sans-serif" }}>
           {["World", "Technology", "Markets", "Sports"].map((cat) => (
             <span
               key={cat}

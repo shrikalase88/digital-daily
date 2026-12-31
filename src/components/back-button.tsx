@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 export default function BackButton({ label = "Back to news" }: { label?: string }) {
   const router = useRouter();
   return (
-    <div className="sticky top-[4.25rem] z-40 -mx-1 mb-2 flex justify-start py-2">
+    <div className="sticky top-16 z-40 -mx-1 mb-2 flex justify-start py-2">
       <button
         type="button"
         aria-label={label}
