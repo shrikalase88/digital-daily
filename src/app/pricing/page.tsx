@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ThemeToggle from "@/components/theme-toggle";
 import WaitlistForm from "@/components/waitlist-form";
+import ProPreview from "@/components/pro-preview";
 import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@astryxdesign/core/Badge";
 
@@ -28,6 +29,7 @@ export default function PricingPage() {
             <ul className="mt-4 space-y-2 text-sm text-zinc-600"><li>Embeddable briefing widget, your brand</li><li>Custom source mix + sponsor slot</li><li>API, SLA &amp; support by contract</li><li><a className="underline" href="/developers">Developer docs</a> · <a className="underline" href="/embed">Live sample</a></li></ul>
           </section>
         </div>
+        <ProPreview />
         <section className="editorial-surface rounded-2xl p-6 mt-6">
           <h2 className="font-semibold mb-1">Join the Pro waitlist</h2>
           <p className="text-xs text-zinc-600 mb-4">Early-access pricing will be confirmed at launch. Joining costs nothing and takes no card.</p>

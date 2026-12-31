@@ -23,6 +23,7 @@ export function LiveSportsTicker({
   sportsOnly?: boolean;
 }) {
   const [locationModalOpen, setLocationModalOpen] = useState(false);
+  const [tickerPaused, setTickerPaused] = useState(false);
   const { location } = useWeatherLocation();
   const { matches, stocks, weather, loading, refetchWeather } = useLivePulse(location);
 
@@ -41,7 +42,7 @@ export function LiveSportsTicker({
         <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 min-[390px]:px-4 sm:px-6 lg:px-8">
           <div className="flex min-h-9 items-center justify-between gap-4 py-1">
             <div
-              className="dd-ticker relative min-w-0 flex-1 overflow-hidden" aria-label="Weather, markets and scores"
+              className={`dd-ticker relative min-w-0 flex-1 overflow-hidden ${tickerPaused ? "dd-ticker-paused" : ""}`} aria-label="Weather, markets and scores"
             >
               {loading && matches.length === 0 && !stocks && !weather ? (
                 <div className="flex items-center gap-4 animate-pulse">
@@ -72,11 +73,11 @@ export function LiveSportsTicker({
                       <button
                         onClick={handleLocationClick}
                         className="inline-flex items-center gap-1 text-zinc-600 hover:text-[#1d1d1f] transition-colors"
-                        title={location?.isAuto ? "Auto-detected from your IP — tap to change city" : "Change weather city"}
+                        title={location?.isAuto ? "Approximate location from your IP — tap to change city" : "Change weather city"}
                         aria-label="Change weather city"
                       >
                         <MapPin size={10} className="shrink-0" />
-                        <span className="whitespace-nowrap">{weather.city}{location?.isAuto ? " · Auto" : ""}</span>
+                        <span className="whitespace-nowrap">{weather.city}{location?.isAuto ? " · Auto (approx.)" : ""}</span>
                       </button>
                     </div>
                   )}
@@ -191,11 +192,11 @@ export function LiveSportsTicker({
                       <button
                         onClick={handleLocationClick}
                         className="inline-flex items-center gap-1 text-zinc-600 hover:text-[#1d1d1f] transition-colors"
-                        title={location?.isAuto ? "Auto-detected from your IP — tap to change city" : "Change weather city"}
+                        title={location?.isAuto ? "Approximate location from your IP — tap to change city" : "Change weather city"}
                         aria-label="Change weather city"
                       >
                         <MapPin size={10} className="shrink-0" />
-                        <span className="whitespace-nowrap">{weather.city}{location?.isAuto ? " · Auto" : ""}</span>
+                        <span className="whitespace-nowrap">{weather.city}{location?.isAuto ? " · Auto (approx.)" : ""}</span>
                       </button>
                     </div>
                   )}
@@ -292,6 +293,13 @@ export function LiveSportsTicker({
               )}
             </div>
 
+            {!sportsOnly && (
+              <button type="button" onClick={() => setTickerPaused(v => !v)} aria-pressed={tickerPaused}
+                aria-label={tickerPaused ? "Resume ticker" : "Pause ticker to read"}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-black/10 bg-white/70 px-2 text-[11px] font-semibold">
+                {tickerPaused ? "▶" : "⏸"}
+              </button>
+            )}
             {onOpenPulse && !sportsOnly && (
               <button
                 onClick={onOpenPulse}

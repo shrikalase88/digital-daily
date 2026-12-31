@@ -1,16 +1,37 @@
 import type { Article, Category } from "./types";
+const SPORTS_STRONG = /\b(cricket|football|soccer|tennis|formula 1|f1 grand prix|nba|nfl|baseball|wicket|goalkeeper|premier league|world cup|olympic|darts championship|touchdown|quarterback|texas bowl|bowl game|college football|wwe|grand slam|ipl|test match|odi|t20|goal scorer|hat-trick)\b/i;
+const WEATHER_STRONG = /\b(hurricane|tropical storm|winter storm|severe storm|storms? (hit|lash|slam|batter)|flooding|floods?|heat ?wave|wildfire|earthquake|landslide|blizzard|tornado|monsoon (rain|flood)|heavy rainfall|weather warning)\b/i;
 const RULES: [Category, RegExp][] = [
- ["Sports", /\b(cricket|football|soccer|tennis|formula 1|f1 grand prix|nba|baseball|wicket|goalkeeper|premier league|world cup|olympic|darts championship)\b/i],
+ ["Sports", SPORTS_STRONG],
  ["Finance & Corporate", /\b(sensex|nifty|stock market|shares? (rise|fall|jump|drop)|earnings|quarterly profit|ipo|merger|acquisition|inflation|interest rate|rupee|dollar index|oil prices?|gold prices?)\b/i],
  ["Technology", /\b(iphone|android|artificial intelligence|\bai\b|chip|semiconductor|software|app update|cybersecurity|data breach|smartphone|openai|google pixel|vulnerabilit\w*|malware|ransomware|zero-day|exploit|llm|large language model|hugging face|open-source model)\b/i],
  ["Politics & World", /\b(election|parliament|prime minister|president|war|ceasefire|summit|sanctions|supreme court|government)\b/i],
 ];
-/** Keyword guard: only override feed category on a strong, unambiguous signal. */
+/** Keyword guard: strong sports/weather signals always win (football and
+ *  storms must never sit in Technology); otherwise override only on a
+ *  single unambiguous signal. */
 export function classifyArticle(a: Pick<Article,"title"|"description"|"category">): Category {
-  const text = `${a.title} ${a.description}`;
+  const title = a.title || "";
+  const text = `${title} ${a.description}`;
+  if (SPORTS_STRONG.test(title)) return "Sports";
+  if (WEATHER_STRONG.test(title) && a.category === "Technology") return "Politics & World";
   const hits = RULES.filter(([,re]) => re.test(text)).map(([c])=>c);
   if (hits.length===1 && hits[0]!==a.category) return hits[0];
+  if (hits.includes("Sports") && a.category === "Technology") return "Sports";
   return a.category;
+}
+const PROFANITY = /\b(fuck\w*|shit\w*|bitch\w*|bastard|asshole|dickhead|motherfucker)\b/i;
+const CLICKBAIT = /(you won'?t believe|shocking truth|fans (rip|slam|blast)|inferiority complex|this is a joke|breaks silence|drops bombshell|goes viral|netizens|trolls? (slam|rip)|watch:|in pics|here'?s why|what happens next will)/i;
+/** Editorial quality gate for Most Read / Top Briefing / B2B widget:
+ *  no profanity or clickbait framing in promoted slots. */
+export function isQualityStory(a: Pick<Article,"title">): boolean {
+  return !PROFANITY.test(a.title) && !CLICKBAIT.test(a.title);
+}
+export const MAX_ARTICLE_AGE_MS = 96 * 60 * 60 * 1000; // 4 days, freshness-first
+export function isFreshArticle(a: Pick<Article,"publishedAt">, now = Date.now()): boolean {
+  const ts = Date.parse(a.publishedAt);
+  if (!Number.isFinite(ts)) return false;
+  return ts <= now + 60 * 60 * 1000 && now - ts <= MAX_ARTICLE_AGE_MS;
 }
 export const PAYWALLED_SOURCES = new Set(["NY Times","MarketWatch","Fortune","Seeking Alpha"]);
 export function accessLabel(source:string){ return PAYWALLED_SOURCES.has(source) ? "Publisher may paywall" : "Free to read at publisher"; }

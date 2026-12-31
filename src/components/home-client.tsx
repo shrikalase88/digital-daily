@@ -24,6 +24,7 @@ import PullToRefresh from "@/components/pull-to-refresh";
 import RetryScreen from "@/components/retry-screen";
 import { parseHomeState, buildHomeUrl, type CategoryPill } from "@/lib/navigation";
 import { refreshPulseAll } from "@/hooks/use-live-pulse";
+import { isQualityStory } from "@/lib/classify";
 
 const FEATURED_COUNT = 4;
 
@@ -187,10 +188,11 @@ export default function HomeClient({
   }, [searchFiltered, activePill]);
 
   const featured = useMemo(() => {
-    const withImages = searchFiltered.filter((a) => a.imageUrl);
+    const quality = searchFiltered.filter(isQualityStory);
+    const withImages = quality.filter((a) => a.imageUrl);
     if (withImages.length >= FEATURED_COUNT)
       return withImages.slice(0, FEATURED_COUNT);
-    const without = searchFiltered.filter((a) => !a.imageUrl);
+    const without = quality.filter((a) => !a.imageUrl);
     return [...withImages, ...without].slice(0, FEATURED_COUNT);
   }, [searchFiltered]);
 
@@ -220,7 +222,7 @@ export default function HomeClient({
 
   const moreStories = useMemo(() => {
     const used = new Set([...featured, ...topBriefing].map((a) => a.id));
-    return sortedFiltered.filter((a) => !used.has(a.id)).slice(0, 5);
+    return sortedFiltered.filter((a) => !used.has(a.id) && isQualityStory(a)).slice(0, 5);
   }, [sortedFiltered, featured, topBriefing]);
 
   // Category sections exclude stories already shown above; fall back to
@@ -282,7 +284,7 @@ export default function HomeClient({
                 onClick={() => handleRegionChange("All")}
                 className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 ${
                   activeRegion === "All"
-                    ? "bg-white text-[#1d1d1f] shadow-sm"
+                    ? "dd-pill-active bg-white text-[#1d1d1f] shadow-sm"
                     : "text-zinc-600 hover:text-[#1d1d1f] hover:bg-black/[0.04]"
                 }`}
               >
@@ -296,7 +298,7 @@ export default function HomeClient({
                     onClick={() => handleRegionChange(region)}
                     className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 ${
                       isActive
-                        ? "bg-[#1d1d1f] text-white"
+                        ? "dd-pill-active bg-[#1d1d1f] text-white"
                         : "text-zinc-600 hover:text-[#1d1d1f] hover:bg-black/[0.04]"
                     }`}
                   >
@@ -319,7 +321,7 @@ export default function HomeClient({
               return (
                 <button key={pill.id} type="button" aria-pressed={isActive}
                   onClick={() => handlePillChange(pill.id)}
-                  className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors ${isActive ? "border-[#1d1d1f] bg-[#1d1d1f] text-white shadow-sm" : "border-black/[0.1] bg-white/70 text-zinc-700 hover:text-[#1d1d1f]"}`}>
+                  className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors ${isActive ? "dd-pill-active border-[#1d1d1f] bg-[#1d1d1f] text-white shadow-sm" : "dd-pill border-black/[0.1] bg-white/70 text-zinc-700 hover:text-[#1d1d1f]"}`}>
                   {pill.label}
                 </button>
               );
