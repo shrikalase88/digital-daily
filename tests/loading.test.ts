@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";import {readFileSync} from "node:fs";
+const read=(p:string)=>readFileSync(p,"utf8");
+assert.match(read("src/app/loading.tsx"),/AppShellSkeleton/);
+assert.match(read("src/components/app-shell-skeleton.tsx"),/Loading today/);
+assert.match(read("src/app/layout.tsx"),/html\[data-theme=dark\]/);
+assert.match(read("src/lib/feeds.ts"),/FEED_DEADLINE_MS = 4500/);
+assert.match(read("src/components/home-client.tsx"),/AbortSignal\.timeout\(12000\)/);
+assert.match(read("src/components/retry-screen.tsx"),/>Retry</);
+assert.match(read("src/app/error.tsx"),/RetryScreen/);
+assert.doesNotMatch(read("public/sw.js"),/addAll\(\["\/"/);
+console.log("loading tests pass");

@@ -502,3 +502,7 @@ html[data-theme="dark"] [data-pastel="sports"]{--pastel:#431407}
 html[data-theme="dark"] [data-pastel="weather"]{--pastel:#082f49}
 html[data-theme="dark"] [data-pastel="news"]{--pastel:#2e1065}
 @media(prefers-reduced-transparency:reduce){.dd-pastel{background:color-mix(in srgb,var(--pastel) 35%,var(--color-background-card))!important}}
+
+/* Visible loading skeleton in light + dark (never black-on-black) */
+.dd-shimmer{background:color-mix(in srgb,var(--foreground) 12%,var(--surface));animation:dd-pulse 1.4s ease-in-out infinite}
+html[data-theme="dark"] .dd-shimmer{background:rgba(255,255,255,.16)}

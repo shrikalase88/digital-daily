@@ -13,7 +13,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: [{media:"(prefers-color-scheme: light)",color:"#fbfbfd"},{media:"(prefers-color-scheme: dark)",color:"#000000"}],
+  themeColor: [{media:"(prefers-color-scheme: light)",color:"#fbfbfd"},{media:"(prefers-color-scheme: dark)",color:"#111113"}],
 };
 
 export const metadata: Metadata = {
@@ -70,8 +70,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`h-full antialiased ${inter.variable} ${newsreader.variable}`} suppressHydrationWarning>
-      <body className="min-h-full font-sans">
-        <script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem('digital-daily-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){document.documentElement.dataset.theme='light'}`}} />
+      <body className="min-h-full font-sans" style={{background:"#fbfbfd"}}>
+        <style dangerouslySetInnerHTML={{__html:`html,body{background:#fbfbfd}html[data-theme=dark],html[data-theme=dark] body{background:#111113}@media(prefers-color-scheme:dark){html:not([data-theme]),html:not([data-theme]) body{background:#111113}}`}} /><script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem('digital-daily-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;document.documentElement.style.background=t==='dark'?'#111113':'#fbfbfd';document.body.style.background=document.documentElement.style.background}catch(e){document.documentElement.dataset.theme='light'}`}} />
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm">Skip to content</a>
         <Providers><div id="main-content">{children}</div></Providers>
         <PwaRegister />
