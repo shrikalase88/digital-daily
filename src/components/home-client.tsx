@@ -21,6 +21,7 @@ import { handleError } from "@/lib/utils";
 import ForYou from "@/components/for-you";
 import SponsorSlot from "@/components/sponsor-slot";
 import PullToRefresh from "@/components/pull-to-refresh";
+import RetryScreen from "@/components/retry-screen";
 import { parseHomeState, buildHomeUrl, type CategoryPill } from "@/lib/navigation";
 import { refreshPulseAll } from "@/hooks/use-live-pulse";
 
@@ -124,7 +125,7 @@ export default function HomeClient({
 
   const fetchNews = useCallback(async () => {
     try {
-      const res = await fetch("/api/news");
+      const res = await fetch("/api/news", { signal: AbortSignal.timeout(12000) });
       if (!res.ok) throw new Error("Failed");
       const data = await res.json();
       startTransition(() => {
@@ -135,7 +136,7 @@ export default function HomeClient({
       });
     } catch (err) {
       startTransition(() => {
-        handleError(err, setError, "Could not load news.");
+        handleError(err, setError, navigator.onLine ? "News service timed out. Please retry." : "You are offline. Check connection and retry.");
         setLoading(false);
       });
     }
@@ -401,24 +402,10 @@ className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl
           </div>
         )}
 
-        {/* Error Display */}
-        {error && (
-          <div className="editorial-surface rounded-2xl p-8 text-center border-rose-700/20">
-            <p className="text-sm text-rose-700">{error}</p>
-            <button
-              onClick={() => {
-                setLoading(true);
-                void fetchNews();
-              }}
-              className="mt-4 rounded-lg border border-black/10 bg-[#fbfbfd] px-4 py-2 text-xs text-[#1d1d1f] hover:bg-[#f5f5f7] transition-colors"
-            >
-              Retry News Stream
-            </button>
-          </div>
-        )}
-
+        {error && articles.length === 0 && <RetryScreen message={error} onRetry={() => { setLoading(true); void fetchNews(); }} />}
+        {error && articles.length > 0 && <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-600/30 bg-amber-50 p-4 text-sm text-amber-900"><span>Showing saved feed — refresh failed.</span><button onClick={() => void fetchNews()} className="min-h-11 rounded-full bg-[#1d1d1f] px-4 font-semibold text-white">Retry</button></div>}
         {/* Category Feeds + Utility Sidebar */}
-        {!loading && !error && activePill === "All" && searchFiltered.length > 0 && (
+        {!loading && activePill === "All" && searchFiltered.length > 0 && (
           <div className="grid w-full max-w-full grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12">
             <div className="min-w-0 max-w-full lg:col-span-8">
               {CATEGORIES.map((cat) => (

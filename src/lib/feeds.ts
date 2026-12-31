@@ -14,45 +14,45 @@ interface FeedConfig {
 // Curated global & regional news sources
 const FEEDS: FeedConfig[] = [
   // ── Politics & World (India, USA, Europe & Global) ──
-  { url: "https://indianexpress.com/section/world/feed/", source: "Indian Express", category: "Politics & World", region: "India", timeout: 6000 },
-  { url: "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml", source: "Hindustan Times", category: "Politics & World", region: "India", timeout: 6000 },
-  { url: "https://www.thehindu.com/news/national/feeder/default.rss", source: "The Hindu", category: "Politics & World", region: "India", timeout: 6000 },
-  { url: "https://feeds.feedburner.com/ndtvnews-top-stories", source: "NDTV", category: "Politics & World", region: "India", timeout: 6000 },
+  { url: "https://indianexpress.com/section/world/feed/", source: "Indian Express", category: "Politics & World", region: "India", timeout: 4000 },
+  { url: "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml", source: "Hindustan Times", category: "Politics & World", region: "India", timeout: 4000 },
+  { url: "https://www.thehindu.com/news/national/feeder/default.rss", source: "The Hindu", category: "Politics & World", region: "India", timeout: 4000 },
+  { url: "https://feeds.feedburner.com/ndtvnews-top-stories", source: "NDTV", category: "Politics & World", region: "India", timeout: 4000 },
 
-  { url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", source: "NY Times", category: "Politics & World", region: "USA", timeout: 6000 },
-  { url: "https://www.theguardian.com/us-news/rss", source: "The Guardian US", category: "Politics & World", region: "USA", timeout: 6000 },
-  { url: "https://rss.politico.com/politics-news.xml", source: "Politico", category: "Politics & World", region: "USA", timeout: 6000 },
-  { url: "https://feeds.npr.org/1001/rss.xml", source: "NPR", category: "Politics & World", region: "USA", timeout: 6000 },
+  { url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", source: "NY Times", category: "Politics & World", region: "USA", timeout: 4000 },
+  { url: "https://www.theguardian.com/us-news/rss", source: "The Guardian US", category: "Politics & World", region: "USA", timeout: 4000 },
+  { url: "https://rss.politico.com/politics-news.xml", source: "Politico", category: "Politics & World", region: "USA", timeout: 4000 },
+  { url: "https://feeds.npr.org/1001/rss.xml", source: "NPR", category: "Politics & World", region: "USA", timeout: 4000 },
 
-  { url: "https://feeds.bbci.co.uk/news/world/rss.xml", source: "BBC News", category: "Politics & World", region: "Europe", timeout: 6000 },
-  { url: "https://www.theguardian.com/world/rss", source: "The Guardian", category: "Politics & World", region: "Europe", timeout: 6000 },
-  { url: "https://www.france24.com/en/rss", source: "France 24", category: "Politics & World", region: "Europe", timeout: 6000 },
+  { url: "https://feeds.bbci.co.uk/news/world/rss.xml", source: "BBC News", category: "Politics & World", region: "Europe", timeout: 4000 },
+  { url: "https://www.theguardian.com/world/rss", source: "The Guardian", category: "Politics & World", region: "Europe", timeout: 4000 },
+  { url: "https://www.france24.com/en/rss", source: "France 24", category: "Politics & World", region: "Europe", timeout: 4000 },
 
   // ── Technology (USA, Global & India) ──
-  { url: "https://www.theverge.com/rss/index.xml", source: "The Verge", category: "Technology", region: "USA", timeout: 6000 },
-  { url: "https://www.wired.com/feed/rss", source: "Wired", category: "Technology", region: "USA", timeout: 6000 },
-  { url: "https://feeds.arstechnica.com/arstechnica/index", source: "Ars Technica", category: "Technology", region: "USA", timeout: 6000 },
-  { url: "https://huggingface.co/blog/feed.xml", source: "Hugging Face", category: "Technology", region: "Global", timeout: 6000 },
-  { url: "https://www.infoworld.com/feed", source: "InfoWorld", category: "Technology", region: "USA", timeout: 6000 },
-  { url: "https://feeds.feedburner.com/TheHackersNews", source: "The Hacker News", category: "Technology", region: "Global", timeout: 6000 },
-  { url: "https://www.techradar.com/rss", source: "TechRadar", category: "Technology", region: "Global", timeout: 6000 },
-  { url: "https://indianexpress.com/section/technology/feed/", source: "Indian Express Tech", category: "Technology", region: "India", timeout: 6000 },
+  { url: "https://www.theverge.com/rss/index.xml", source: "The Verge", category: "Technology", region: "USA", timeout: 4000 },
+  { url: "https://www.wired.com/feed/rss", source: "Wired", category: "Technology", region: "USA", timeout: 4000 },
+  { url: "https://feeds.arstechnica.com/arstechnica/index", source: "Ars Technica", category: "Technology", region: "USA", timeout: 4000 },
+  { url: "https://huggingface.co/blog/feed.xml", source: "Hugging Face", category: "Technology", region: "Global", timeout: 4000 },
+  { url: "https://www.infoworld.com/feed", source: "InfoWorld", category: "Technology", region: "USA", timeout: 4000 },
+  { url: "https://feeds.feedburner.com/TheHackersNews", source: "The Hacker News", category: "Technology", region: "Global", timeout: 4000 },
+  { url: "https://www.techradar.com/rss", source: "TechRadar", category: "Technology", region: "Global", timeout: 4000 },
+  { url: "https://indianexpress.com/section/technology/feed/", source: "Indian Express Tech", category: "Technology", region: "India", timeout: 4000 },
 
   // ── Finance & Corporate (USA, Europe & India) ──
-  { url: "https://www.livemint.com/rss/markets", source: "Livemint", category: "Finance & Corporate", region: "India", timeout: 6000 },
-  { url: "https://economictimes.indiatimes.com/news/rssfeeds/1715249553.cms", source: "Economic Times", category: "Finance & Corporate", region: "India", timeout: 6000 },
-  { url: "https://finance.yahoo.com/news/rssindex", source: "Yahoo Finance", category: "Finance & Corporate", region: "USA", timeout: 6000 },
-  { url: "https://feeds.content.dowjones.io/public/rss/mw_topstories", source: "MarketWatch", category: "Finance & Corporate", region: "USA", timeout: 6000 },
-  { url: "https://fortune.com/feed/", source: "Fortune", category: "Finance & Corporate", region: "USA", timeout: 6000 },
-  { url: "https://seekingalpha.com/feed.xml", source: "Seeking Alpha", category: "Finance & Corporate", region: "Global", timeout: 6000 },
+  { url: "https://www.livemint.com/rss/markets", source: "Livemint", category: "Finance & Corporate", region: "India", timeout: 4000 },
+  { url: "https://economictimes.indiatimes.com/news/rssfeeds/1715249553.cms", source: "Economic Times", category: "Finance & Corporate", region: "India", timeout: 4000 },
+  { url: "https://finance.yahoo.com/news/rssindex", source: "Yahoo Finance", category: "Finance & Corporate", region: "USA", timeout: 4000 },
+  { url: "https://feeds.content.dowjones.io/public/rss/mw_topstories", source: "MarketWatch", category: "Finance & Corporate", region: "USA", timeout: 4000 },
+  { url: "https://fortune.com/feed/", source: "Fortune", category: "Finance & Corporate", region: "USA", timeout: 4000 },
+  { url: "https://seekingalpha.com/feed.xml", source: "Seeking Alpha", category: "Finance & Corporate", region: "Global", timeout: 4000 },
 
   // ── Sports (Cricket, Football, F1 & Global) ──
-  { url: "https://www.espncricinfo.com/rss/content/story/feeds/0.xml", source: "ESPN Cricinfo", category: "Sports", region: "India", timeout: 6000 },
-  { url: "https://www.sportskeeda.com/feed/cricket", source: "Sportskeeda", category: "Sports", region: "India", timeout: 6000 },
-  { url: "https://feeds.bbci.co.uk/sport/rss.xml", source: "BBC Sport", category: "Sports", region: "Europe", timeout: 6000 },
-  { url: "https://www.skysports.com/rss/12040", source: "Sky Sports Football", category: "Sports", region: "Europe", timeout: 6000 },
-  { url: "https://www.skysports.com/rss/12433", source: "Sky Sports F1", category: "Sports", region: "Europe", timeout: 6000 },
-  { url: "https://www.motorsport.com/rss/f1/news/", source: "Motorsport.com", category: "Sports", region: "Global", timeout: 6000 },
+  { url: "https://www.espncricinfo.com/rss/content/story/feeds/0.xml", source: "ESPN Cricinfo", category: "Sports", region: "India", timeout: 4000 },
+  { url: "https://www.sportskeeda.com/feed/cricket", source: "Sportskeeda", category: "Sports", region: "India", timeout: 4000 },
+  { url: "https://feeds.bbci.co.uk/sport/rss.xml", source: "BBC Sport", category: "Sports", region: "Europe", timeout: 4000 },
+  { url: "https://www.skysports.com/rss/12040", source: "Sky Sports Football", category: "Sports", region: "Europe", timeout: 4000 },
+  { url: "https://www.skysports.com/rss/12433", source: "Sky Sports F1", category: "Sports", region: "Europe", timeout: 4000 },
+  { url: "https://www.motorsport.com/rss/f1/news/", source: "Motorsport.com", category: "Sports", region: "Global", timeout: 4000 },
 ];
 
 export { FEED_SOURCES, FEED_SOURCE_COUNT } from "./sources";
@@ -342,8 +342,8 @@ export function dedupeAndMix(all: Article[]): Article[] {
 }
 
 async function fetchFeedWithRetry(config: FeedConfig, attempt = 1): Promise<Article[]> {
-  const timeout = config.timeout || 6000;
-  const maxRetries = config.retries ?? 2;
+  const timeout = config.timeout || 4000;
+  const maxRetries = config.retries ?? 1;
 
   try {
     const parser = getParser(timeout);
@@ -383,13 +383,18 @@ async function fetchFeedWithRetry(config: FeedConfig, attempt = 1): Promise<Arti
   }
 }
 
-export async function aggregateNews(): Promise<Article[]> {
-  const results = await Promise.allSettled(FEEDS.map((f) => fetchFeedWithRetry(f)));
-
-  const all: Article[] = [];
-  for (const r of results) {
-    if (r.status === "fulfilled") all.push(...r.value);
-  }
-
-  return dedupeAndMix(all);
+export const FEED_DEADLINE_MS = 4500;
+export async function aggregateNews(deadlineMs = FEED_DEADLINE_MS): Promise<Article[]> {
+  // Partial results at deadline: one slow publisher must not black-screen launch.
+  const collected: Article[] = [];
+  let settled = 0;
+  await new Promise<void>((resolve) => {
+    const timer = setTimeout(resolve, deadlineMs);
+    for (const f of FEEDS) {
+      fetchFeedWithRetry(f).then((a) => collected.push(...a)).catch(() => {}).finally(() => {
+        if (++settled === FEEDS.length) { clearTimeout(timer); resolve(); }
+      });
+    }
+  });
+  return dedupeAndMix(collected);
 }

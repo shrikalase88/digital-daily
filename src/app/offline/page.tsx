@@ -1,2 +1,2 @@
-import Link from "next/link";
-export default function OfflinePage(){return <main className="min-h-screen bg-[#fbfbfd] p-8 text-center"><h1 className="text-2xl font-bold">You are offline</h1><p className="mt-2 text-sm text-zinc-600">Saved stories and your archive on this device may still open.</p><Link href="/bookmarks" className="mt-4 inline-block rounded-lg bg-[#1d1d1f] px-4 py-2 text-sm text-white">Open saved stories</Link></main>}
+import RetryScreen from "@/components/retry-screen";
+export default function OfflinePage(){return <RetryScreen title="You're offline" message="Check your connection, then retry. Saved stories may still open."/>}
