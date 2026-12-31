@@ -72,7 +72,7 @@ export default function RootLayout({
     <html lang="en" className={`h-full antialiased ${inter.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <body className="min-h-full font-sans">
         <script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem('digital-daily-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){document.documentElement.dataset.theme='light'}`}} />
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm">Skip to content</a>
         <Providers><div id="main-content">{children}</div></Providers>
         <PwaRegister />
       </body>

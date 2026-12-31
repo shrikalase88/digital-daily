@@ -239,22 +239,22 @@ export default function HomeClient({
       />
 
       {/* Quiet Live Utility Strip (Weather, Markets, Sports) */}
-      <div className="sticky top-14 z-40">
+      <div className="sticky top-16 z-40">
         <LiveSportsTicker onOpenPulse={() => setPulseDrawerOpen(true)} />
       </div>
 
-      <main className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-3 py-5 min-[390px]:px-4 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-6 min-[390px]:px-4 sm:px-6 lg:px-8">
         {/* Single Compact Filter & Search Utility Bar */}
         {!loading && (
           <div
-            className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3"
+            className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
             id="main-search-bar"
           >
             {/* Editions (Clean Segmented Text Tabs) */}
             <div className="flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-black/[0.08] bg-[#f5f5f7] p-1">
               <button
                 onClick={() => handleRegionChange("All")}
-                className={`relative px-3.5 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 ${
+                className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 ${
                   activeRegion === "All"
                     ? "bg-white text-[#1d1d1f] shadow-sm"
                     : "text-zinc-600 hover:text-[#1d1d1f] hover:bg-black/[0.04]"
@@ -268,7 +268,7 @@ export default function HomeClient({
                   <button
                     key={region}
                     onClick={() => handleRegionChange(region)}
-                    className={`relative px-3.5 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 ${
+                    className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 ${
                       isActive
                         ? "bg-[#1d1d1f] text-white"
                         : "text-zinc-600 hover:text-[#1d1d1f] hover:bg-black/[0.04]"
@@ -287,7 +287,7 @@ export default function HomeClient({
           </div>
         )}
         {!loading && (
-          <nav aria-label="News categories" className="-mx-3 mb-6 flex gap-2 overflow-x-auto px-3 pb-1 no-scrollbar min-[390px]:-mx-4 min-[390px]:px-4 sm:mx-0 sm:px-0">
+          <nav aria-label="News categories" className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar min-[390px]:-mx-4 min-[390px]:px-4 sm:mx-0 sm:px-0">
             {CATEGORY_PILLS.map((pill) => {
               const isActive = activePill === pill.id;
               return (
@@ -302,16 +302,16 @@ export default function HomeClient({
         )}
 
         {!loading && activePill === "All" && !searchQuery.trim() && (
-          <section className="mb-8 flex flex-col gap-3 border-y border-black/[0.08] py-5 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[.12em] text-zinc-500">Daily briefing</p><h1 className="mt-1 font-[family-name:var(--font-editorial)] text-2xl font-bold tracking-[-.02em] text-[#1d1d1f]">India and the world, clearly.</h1><p className="mt-1 max-w-xl text-sm leading-relaxed text-zinc-600">Curated headlines with source and publish time on every story.</p></div><a href="/pricing" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium text-[#0066cc] hover:underline">Pro waitlist <ArrowRight size={14}/></a></section>
+          <section className="mb-8 flex flex-col gap-4 border-y border-black/[0.08] py-6 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[.12em] text-zinc-500">Daily briefing</p><h1 className="mt-1 font-[family-name:var(--font-editorial)] text-2xl font-bold tracking-[-.02em] text-[#1d1d1f]">India and the world, clearly.</h1><p className="mt-1 max-w-xl text-sm leading-relaxed text-zinc-600">Curated headlines with source and publish time on every story.</p></div><a href="/pricing" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium text-[#0066cc] hover:underline">Pro waitlist <ArrowRight size={14}/></a></section>
         )}
                 {!loading && searchQuery.trim() && (
           <p className="mb-4 text-xs text-zinc-600">{searchFiltered.length} result{searchFiltered.length === 1 ? "" : "s"} for “{searchQuery.trim()}” in today&apos;s feed + your on-device archive{activeRegion !== "All" ? ` (${REGION_LABELS[activeRegion]} edition)` : ""}.</p>
         )}
         {!loading && searchQuery.trim() && searchFiltered.length === 0 && (
-          <div className="editorial-surface rounded-2xl p-10 text-center mb-8">
+          <div className="editorial-surface rounded-2xl p-12 text-center mb-8">
             <p className="text-sm font-medium text-[#1d1d1f]">No stories match “{searchQuery.trim()}”</p>
             <p className="mt-1 text-xs text-zinc-600">Search covers today&apos;s feed plus your on-device archive. Try a shorter term, or clear search / switch to All Editions.</p>
-            <button onClick={() => { setSearchQuery(""); handleRegionChange("All"); }} className="mt-4 rounded-lg border border-black/10 bg-white px-3.5 py-1.5 text-xs">Clear search</button>
+            <button onClick={() => { setSearchQuery(""); handleRegionChange("All"); }} className="mt-4 rounded-lg border border-black/10 bg-white px-4 py-2 text-xs">Clear search</button>
           </div>
         )}
         {!loading && activeRegion !== "All" && !searchQuery.trim() && searchFiltered.length > 0 && (
@@ -327,8 +327,8 @@ export default function HomeClient({
         {/* Active Category Page View */}
         {activePill !== "All" && !loading && (
           <motion.div key={activePill} initial={reduceMotion?false:{opacity:0}} animate={{opacity:1}} transition={{duration:.2}} className="mb-8">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-black/[0.08] pb-4">
-              <div className="flex items-baseline gap-3">
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4 border-b border-black/[0.08] pb-4">
+              <div className="flex items-baseline gap-4">
                 <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold text-[#1d1d1f] tracking-tight">
                   {CATEGORY_PILLS.find((p) => p.id === activePill)?.label ?? activePill}
                 </h1>
@@ -348,7 +348,7 @@ export default function HomeClient({
 
             {filtered.length === 0 ? (
               <div className="editorial-surface rounded-2xl p-12 text-center">
-                <Newspaper size={28} className="mx-auto mb-3 text-zinc-400" />
+                <Newspaper size={28} className="mx-auto mb-4 text-zinc-400" />
                 <p className="text-sm text-zinc-600">
                   No stories match the current filters.
                 </p>
@@ -385,7 +385,7 @@ className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl
                 setLoading(true);
                 void fetchNews();
               }}
-              className="mt-4 rounded-lg border border-black/10 bg-[#fbfbfd] px-3.5 py-1.5 text-xs text-[#1d1d1f] hover:bg-[#f5f5f7] transition-colors"
+              className="mt-4 rounded-lg border border-black/10 bg-[#fbfbfd] px-4 py-2 text-xs text-[#1d1d1f] hover:bg-[#f5f5f7] transition-colors"
             >
               Retry News Stream
             </button>

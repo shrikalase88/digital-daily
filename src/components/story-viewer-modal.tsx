@@ -195,7 +195,7 @@ function StoryViewerContent({
         onTouchEnd={handleHoldEnd}
       >
         {/* Top Story Progress Bars */}
-        <div className="absolute top-3 left-0 right-0 z-30 px-4 flex gap-1.5">
+        <div className="absolute top-4 left-0 right-0 z-30 px-4 flex gap-2">
           {filteredStories.map((_, idx) => {
             const isPast = idx < currentIndex;
             const isActive = idx === currentIndex;
@@ -223,13 +223,13 @@ function StoryViewerContent({
         </div>
 
         {/* Top Bar Header Controls */}
-        <div className="absolute top-7 left-0 right-0 z-30 px-4 md:px-6 flex items-center justify-between pointer-events-auto">
-          <div className="flex items-center gap-2.5 rounded-full bg-white/90 px-3 py-1 border border-black/10 shadow-xs">
+        <div className="absolute top-8 left-0 right-0 z-30 px-4 md:px-6 flex items-center justify-between pointer-events-auto">
+          <div className="flex items-center gap-2 rounded-full bg-white/90 px-4 py-1 border border-black/10 shadow-xs">
             <div>
               <span className="text-xs font-semibold text-[#1d1d1f] block leading-none">
                 {currentArticle.source}
               </span>
-              <span className="text-[10px] text-zinc-500 font-mono mt-0.5 block">
+              <span className="text-[10px] text-zinc-500 font-mono mt-1 block">
                 {timeAgo(currentArticle.publishedAt)} · {currentIndex + 1}/{totalStories}
               </span>
             </div>
@@ -241,7 +241,7 @@ function StoryViewerContent({
               className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full bg-white/90 border border-black/10 text-zinc-700 hover:text-[#1d1d1f] active:scale-95 transition-all shadow-xs"
               aria-label={isPaused ? "Play" : "Pause"}
             >
-              {isPaused ? <Play size={13} className="ml-0.5" /> : <Pause size={13} />}
+              {isPaused ? <Play size={13} className="ml-1" /> : <Pause size={13} />}
             </button>
             <button
               onClick={onClose}
@@ -293,7 +293,7 @@ function StoryViewerContent({
                 handlePrev();
               }}
               disabled={currentIndex === 0}
-              className={`absolute left-3 top-1/2 -translate-y-1/2 z-30 h-9 w-9 items-center justify-center rounded-full bg-white/90 border border-black/10 text-[#1d1d1f] shadow-sm active:scale-95 transition-all ${
+              className={`absolute left-4 top-1/2 -translate-y-1/2 z-30 h-9 w-9 items-center justify-center rounded-full bg-white/90 border border-black/10 text-[#1d1d1f] shadow-sm active:scale-95 transition-all ${
                 currentIndex === 0
                   ? "opacity-0 pointer-events-none"
                   : "opacity-90 hover:opacity-100 flex"
@@ -308,7 +308,7 @@ function StoryViewerContent({
                 e.stopPropagation();
                 handleNext();
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 h-9 w-9 items-center justify-center rounded-full bg-white/90 border border-black/10 text-[#1d1d1f] shadow-sm active:scale-95 opacity-90 hover:opacity-100 transition-all flex"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-30 h-9 w-9 items-center justify-center rounded-full bg-white/90 border border-black/10 text-[#1d1d1f] shadow-sm active:scale-95 opacity-90 hover:opacity-100 transition-all flex"
               aria-label="Next story"
             >
               <ChevronRight size={18} />
@@ -316,8 +316,8 @@ function StoryViewerContent({
           </div>
 
           {/* Right Column: Details & Actions */}
-          <div className="relative z-30 flex-1 md:w-[45%] p-5 md:p-8 md:pt-16 flex flex-col justify-between overflow-y-auto no-scrollbar pointer-events-auto bg-white">
-            <div className="space-y-3.5">
+          <div className="relative z-30 flex-1 md:w-[45%] p-6 md:p-8 md:pt-16 flex flex-col justify-between overflow-y-auto no-scrollbar pointer-events-auto bg-white">
+            <div className="space-y-4">
               <div className="flex items-center gap-2 text-[11px]">
                 <span className={`font-semibold uppercase tracking-wider ${theme?.accentText || "text-zinc-600"}`}>
                   {currentArticle.category}
@@ -349,7 +349,7 @@ function StoryViewerContent({
             </div>
 
             {/* Bottom Actions and Keyboard hints on desktop */}
-            <div className="flex gap-2 overflow-x-auto pb-3" aria-label="Briefing stories">
+            <div className="flex gap-2 overflow-x-auto pb-4" aria-label="Briefing stories">
               {filteredStories.map((a, idx) => (
                 <button key={a.id + idx} onClick={(e) => { e.stopPropagation(); resetProgressBar(); setCurrentIndex(idx); }}
                   aria-label={`Story ${idx + 1}: ${a.title}`} aria-current={idx === currentIndex}
@@ -358,12 +358,12 @@ function StoryViewerContent({
                 </button>
               ))}
             </div>
-            <div className="pt-4 border-t border-black/[0.08] space-y-3">
-              <div className="flex items-center justify-between gap-3">
+            <div className="pt-4 border-t border-black/[0.08] space-y-4">
+              <div className="flex items-center justify-between gap-4">
                 <a
                   href={`/story/${currentArticle.id}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1d1d1f] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold hover:bg-zinc-800 active:scale-[0.98] transition-all"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1d1d1f] text-white px-4 py-2 text-xs sm:text-sm font-semibold hover:bg-zinc-800 active:scale-[0.98] transition-all"
                 >
                   60-second summary
                 </a>
@@ -373,7 +373,7 @@ function StoryViewerContent({
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
                   aria-label={`Original article at ${currentArticle.source}`}
-                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-black/15 px-3 py-2.5 text-xs font-medium text-zinc-600 active:scale-[0.98] transition-all"
+                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-black/15 px-4 py-2 text-xs font-medium text-zinc-600 active:scale-[0.98] transition-all"
                 >
                   Original <ExternalLink size={13} />
                 </a>
@@ -400,7 +400,7 @@ function StoryViewerContent({
                 >
                   {copied ? <Check size={18} className="text-emerald-700" /> : <Share2 size={18} />}
                   {copied && (
-                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded bg-[#1d1d1f] px-1.5 py-0.5 text-[9px] font-bold text-white whitespace-nowrap">
+                    <span className="absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1d1d1f] px-2 py-1 text-[9px] font-bold text-white whitespace-nowrap">
                       Copied!
                     </span>
                   )}
@@ -410,13 +410,13 @@ function StoryViewerContent({
               {/* Desktop Keyboard Hints */}
               <div className="hidden md:flex items-center justify-between text-[10px] text-zinc-500 font-mono pt-1">
                 <span>
-                  Navigate: <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-0.5 text-zinc-700">←</kbd> <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-0.5 text-zinc-700">→</kbd>
+                  Navigate: <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-1 text-zinc-700">←</kbd> <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-1 text-zinc-700">→</kbd>
                 </span>
                 <span>
-                  Pause: <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-0.5 text-zinc-700">Space</kbd>
+                  Pause: <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-1 text-zinc-700">Space</kbd>
                 </span>
                 <span>
-                  Close: <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-0.5 text-zinc-700">Esc</kbd>
+                  Close: <kbd className="rounded bg-[#fbfbfd] border border-black/10 px-1 py-1 text-zinc-700">Esc</kbd>
                 </span>
               </div>
             </div>

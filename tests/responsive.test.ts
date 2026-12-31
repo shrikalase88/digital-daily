@@ -13,7 +13,7 @@ const css = readFileSync("src/app/globals.css", "utf8");
 assert.ok(css.includes("mask-image") && css.includes("font-size:16px"), "fade hint + iOS input zoom guard");
 console.log("responsive checks passed");
 // Layered glass guards
-assert.ok(css.includes("--glass-panel") && css.includes("backdrop-filter:blur(18px) saturate(1.35)"), "glass blur/saturate");
+assert.ok(css.includes("--glass-panel") && css.includes("backdrop-filter:blur(24px) saturate(1.6)"), "glass blur/saturate");
 assert.ok(css.includes("main section") && css.includes("input,select,textarea"), "glass sections + fields");
 assert.ok(css.includes("prefers-reduced-transparency") && css.includes("@supports not"), "glass fallbacks");
 console.log("layered glass checks passed");

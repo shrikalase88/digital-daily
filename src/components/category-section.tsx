@@ -23,8 +23,8 @@ export default function CategorySection({
 
   return (
     <section className="mb-12 w-full max-w-full min-w-0">
-      <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-black/[0.08] pt-6">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-black/[0.08] pt-6">
+        <div className="flex min-w-0 items-center gap-2">
           <h2 className="font-[family-name:var(--font-editorial)] text-[22px] sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
             {category}
           </h2>

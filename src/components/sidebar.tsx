@@ -15,13 +15,13 @@ export default function Sidebar({
   const isMounted = useIsMounted();
 
   return (
-    <aside className="w-full max-w-full min-w-0 space-y-5 lg:sticky lg:top-[104px] self-start">
+    <aside className="w-full max-w-full min-w-0 space-y-6 lg:sticky lg:top-[104px] self-start">
       <WeatherWidget />
       <StockWidget />
 
       {moreStories.length > 0 && (
-        <div className="editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-5">
-          <div className="pb-3 mb-2 border-b border-black/[0.06] flex items-center justify-between">
+        <div className="editorial-surface w-full max-w-full min-w-0 rounded-2xl p-4 min-[390px]:p-6">
+          <div className="pb-4 mb-2 border-b border-black/[0.06] flex items-center justify-between">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Also in the News
             </h3>
@@ -34,10 +34,10 @@ export default function Sidebar({
                 <a
                   key={article.id + i}
                   href={`/story/${article.id}`}
-                  className="group block py-3 first:pt-1 last:pb-1 transition-colors"
+                  className="group block py-4 first:pt-1 last:pb-1 transition-colors"
                 >
-                  <div className="flex min-w-0 max-w-full gap-3"><div className="min-w-0 flex-1">
-                  <div className="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] leading-relaxed">
+                  <div className="flex min-w-0 max-w-full gap-4"><div className="min-w-0 flex-1">
+                  <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] leading-relaxed">
                     <span className={`font-semibold uppercase tracking-wider ${theme.accentText}`}>
                       {theme.shortLabel}
                     </span>

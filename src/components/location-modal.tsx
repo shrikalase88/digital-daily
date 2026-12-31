@@ -171,11 +171,11 @@ export default function LocationModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.97, y: 8 }}
           transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-black/10 bg-white p-5 sm:p-6 shadow-xl z-10 text-[#1d1d1f]"
+          className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-black/10 bg-white p-6 sm:p-6 shadow-xl z-10 text-[#1d1d1f]"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b border-black/[0.08]">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#fbfbfd] text-[#1d1d1f] border border-black/[0.08]">
                 <MapPin size={16} />
               </div>
@@ -203,11 +203,11 @@ export default function LocationModal({
           </div>
 
           {/* Auto-Detect Action Row */}
-          <div className="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 rounded-xl bg-[#fbfbfd] p-3 border border-black/[0.07]">
+          <div className="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 rounded-xl bg-[#fbfbfd] p-4 border border-black/[0.07]">
             <button
               onClick={handleAutoDetect}
               disabled={isDetecting}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1d1d1f] px-3.5 py-2 text-xs font-semibold text-white hover:bg-zinc-800 active:scale-[0.98] transition-all disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1d1d1f] px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800 active:scale-[0.98] transition-all disabled:opacity-50"
             >
               {isDetecting ? (
                 <Loader2 size={14} className="animate-spin text-white" />
@@ -220,7 +220,7 @@ export default function LocationModal({
             {location && !location.isAuto && (
               <button
                 onClick={handleResetToAuto}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white border border-black/10 px-3 py-2 text-xs font-medium text-zinc-700 hover:text-[#1d1d1f] hover:bg-[#f5f5f7] active:scale-[0.98] transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-black/10 px-4 py-2 text-xs font-medium text-zinc-700 hover:text-[#1d1d1f] hover:bg-[#f5f5f7] active:scale-[0.98] transition-all"
               >
                 <RotateCcw size={13} />
                 <span>Reset to Auto</span>
@@ -238,7 +238,7 @@ export default function LocationModal({
           <div className="relative mt-4">
             <Search
               size={15}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400"
             />
             <input
               ref={inputRef}
@@ -246,19 +246,19 @@ export default function LocationModal({
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
               placeholder="Search any city or country (e.g. London, Mumbai, Tokyo)..."
-              className="w-full rounded-xl bg-[#fbfbfd] border border-black/10 py-2.5 pl-10 pr-10 text-[16px] sm:text-sm text-[#1d1d1f] placeholder:text-zinc-400 outline-none transition-colors focus:border-[#1d1d1f]/40 focus:bg-white"
+              className="w-full rounded-xl bg-[#fbfbfd] border border-black/10 py-2 pl-12 pr-12 text-[16px] sm:text-sm text-[#1d1d1f] placeholder:text-zinc-400 outline-none transition-colors focus:border-[#1d1d1f]/40 focus:bg-white"
             />
             {isSearching && (
               <Loader2
                 size={14}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 animate-spin text-zinc-500"
+                className="absolute right-4 top-1/2 -translate-y-1/2 animate-spin text-zinc-500"
               />
             )}
             {query && !isSearching && (
               <button
                 type="button"
                 onClick={() => handleQueryChange("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-[#1d1d1f]"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-[#1d1d1f]"
               >
                 <X size={14} />
               </button>
@@ -267,7 +267,7 @@ export default function LocationModal({
 
           {/* Search Autocomplete Results */}
           {results.length > 0 && (
-            <div className="mt-3 max-h-48 overflow-y-auto space-y-1 rounded-xl border border-black/10 bg-[#fbfbfd] p-1.5 no-scrollbar">
+            <div className="mt-4 max-h-48 overflow-y-auto space-y-1 rounded-xl border border-black/10 bg-[#fbfbfd] p-2 no-scrollbar">
               {results.map((item) => (
                 <button
                   key={`${item.id}-${item.latitude}`}
@@ -279,11 +279,11 @@ export default function LocationModal({
                       lon: item.longitude,
                     })
                   }
-                  className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-zinc-700 hover:bg-white hover:text-[#1d1d1f] transition-colors group"
+                  className="flex w-full items-center justify-between rounded-lg px-4 py-2 text-left text-xs text-zinc-700 hover:bg-white hover:text-[#1d1d1f] transition-colors group"
                 >
                   <div className="min-w-0 flex-1">
                     <span className="font-semibold text-[#1d1d1f]">{item.name}</span>
-                    <span className="ml-1.5 text-zinc-500">
+                    <span className="ml-2 text-zinc-500">
                       {[item.admin1, item.country].filter(Boolean).join(", ")}
                     </span>
                   </div>
@@ -296,11 +296,11 @@ export default function LocationModal({
           )}
 
           {/* Popular Cities Chips */}
-          <div className="mt-5">
+          <div className="mt-6">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
               Popular Hubs
             </span>
-            <div className="mt-2 flex flex-wrap gap-1.5 max-h-32 overflow-y-auto no-scrollbar">
+            <div className="mt-2 flex flex-wrap gap-2 max-h-32 overflow-y-auto no-scrollbar">
               {POPULAR_CITIES.map((c) => {
                 const isSelected =
                   location?.city?.toLowerCase() === c.name.toLowerCase();
@@ -308,7 +308,7 @@ export default function LocationModal({
                   <button
                     key={c.name}
                     onClick={() => handleSelectCity(c)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium border transition-colors ${
+                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-1 text-xs font-medium border transition-colors ${
                       isSelected
                         ? "bg-[#1d1d1f] border-[#1d1d1f] text-white"
                         : "bg-[#fbfbfd] border-black/[0.08] text-zinc-700 hover:bg-[#f5f5f7] hover:text-[#1d1d1f]"
