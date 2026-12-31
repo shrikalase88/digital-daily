@@ -13,7 +13,6 @@ import SearchBar from "@/components/search-bar";
 import StoryViewerModal from "@/components/story-viewer-modal";
 import PulseDrawer from "@/components/pulse-drawer";
 import MobileBottomDock from "@/components/mobile-bottom-dock";
-import ViewModeToggle, { type ViewMode } from "@/components/view-mode-toggle";
 import { SkeletonHero, SkeletonGrid } from "@/components/skeleton-card";
 import { LiveSportsTicker } from "@/components/live-sports-ticker";
 import type { Article, Category, Region } from "@/lib/types";
@@ -21,7 +20,6 @@ import { CATEGORIES, REGIONS } from "@/lib/types";
 import { handleError } from "@/lib/utils";
 import ForYou from "@/components/for-you";
 import SponsorSlot from "@/components/sponsor-slot";
-import { FEED_SOURCES } from "@/lib/sources";
 
 const FEATURED_COUNT = 4;
 
@@ -31,6 +29,20 @@ const REGION_LABELS: Record<Region, string> = {
   Europe: "Europe",
   Global: "Global",
 };
+
+type CategoryPill = "All" | Category | "Markets";
+const CATEGORY_PILLS: { id: CategoryPill; label: string }[] = [
+  { id: "All", label: "All" },
+  { id: "Technology", label: "Tech" },
+  { id: "Politics & World", label: "Politics & World" },
+  { id: "Finance & Corporate", label: "Finance" },
+  { id: "Markets", label: "Markets" },
+  { id: "Sports", label: "Sports" },
+];
+const MARKET_RE = /\b(nifty|sensex|stock|stocks|share|shares|market|markets|index|indices|ipo|earnings|investor|trading|rupee|dollar|gold|crude|bitcoin|crypto|bond|yield|sebi|rbi|bank|banking)\b/i;
+const isMarketStory = (a: Article) =>
+  a.category === "Finance & Corporate" &&
+  (MARKET_RE.test(`${a.title} ${a.description}`) || /seeking alpha|marketwatch/i.test(a.source));
 
 interface HomeClientProps {
   initialArticles: Article[];
@@ -47,13 +59,12 @@ export default function HomeClient({
   const [articles, setArticles] = useState<Article[]>(initialArticles);
   const [loading, setLoading] = useState(!hasInitial);
   const [error, setError] = useState<string | null>(null);
-  const [activeCategory, setActiveCategory] = useState<Category | null>(initialCategory);
+  const [activePill, setActivePill] = useState<CategoryPill>(initialCategory ?? "All");
+  const activeCategory: Category | null = activePill === "All" || activePill === "Markets" ? null : activePill;
   const [activeRegion, setActiveRegion] = useState<Region | "All">("All");
   const [, startTransition] = useTransition(); const reduceMotion=useReducedMotion();
   const [lastUpdated, setLastUpdated] = useState<string | null>(initialUpdatedAt);
   const [searchQuery, setSearchQuery] = useState("");
-  const [disabledSources, setDisabledSources] = useState<string[]>([]);
-  const [viewMode, setViewMode] = useState<ViewMode>("bento");
 
   // Interactive Modal & Drawer States
   const [storyModalOpen, setStoryModalOpen] = useState(false);
@@ -62,10 +73,6 @@ export default function HomeClient({
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem("digital-daily-disabled-sources");
-      if (stored) setDisabledSources(JSON.parse(stored));
-      const storedView = localStorage.getItem("digital-daily-view-mode");
-      if (storedView) setViewMode(storedView as ViewMode);
       const storedRegion = localStorage.getItem("digital-daily-region");
       if (storedRegion) setActiveRegion(storedRegion as Region | "All");
     } catch {
@@ -73,23 +80,15 @@ export default function HomeClient({
     }
   }, []);
 
-  const handleViewModeChange = (mode: ViewMode) => {
-    setViewMode(mode);
-    try {
-      localStorage.setItem("digital-daily-view-mode", mode);
-    } catch {
-      /* ignore */
-    }
-  };
 
   useEffect(() => {
     const p = new URLSearchParams();
-    if (activeCategory) p.set("category", activeCategory);
+    if (activePill !== "All") p.set("category", activePill);
     if (activeRegion !== "All") p.set("edition", activeRegion);
     if (searchQuery.trim()) p.set("q", searchQuery.trim());
     const qs = p.toString();
     window.history.replaceState(null, "", qs ? `/?${qs}` : "/");
-  }, [activeCategory, activeRegion, searchQuery]);
+  }, [activePill, activeRegion, searchQuery]);
   const handleRegionChange = (region: Region | "All") => {
     setActiveRegion(region);
     try {
@@ -127,29 +126,6 @@ export default function HomeClient({
     }
   }, [hasInitial, fetchNews]);
 
-  const allSources = useMemo(() => Array.from(new Set([...FEED_SOURCES, ...articles.map((a) => a.source)])).sort(), [articles]);
-
-  const activeSources = useMemo(
-    () => allSources.filter((s) => !disabledSources.includes(s)),
-    [allSources, disabledSources]
-  );
-
-  const handleSourceToggle = useCallback((source: string) => {
-    setDisabledSources((prev) => {
-      const next = prev.includes(source)
-        ? prev.filter((s) => s !== source)
-        : [...prev, source];
-      try {
-        localStorage.setItem(
-          "digital-daily-disabled-sources",
-          JSON.stringify(next)
-        );
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
-  }, []);
 
   const [archive, setArchive] = useState<Article[]>([]);
   useEffect(() => {
@@ -163,9 +139,6 @@ export default function HomeClient({
   }, [articles]);
   const searchFiltered = useMemo(() => {
     let result = searchQuery.trim() ? Array.from(new Map([...articles, ...archive].map(a=>[a.id,a])).values()) : articles;
-    if (disabledSources.length > 0) {
-      result = result.filter((a) => !disabledSources.includes(a.source));
-    }
     if (activeRegion !== "All") {
       result = result.filter((a) => a.region === activeRegion);
     }
@@ -179,12 +152,14 @@ export default function HomeClient({
       );
     }
     return result;
-  }, [articles, archive, searchQuery, disabledSources, activeRegion]);
+  }, [articles, archive, searchQuery, activeRegion]);
 
   const filtered = useMemo(() => {
-    const base = !activeCategory ? searchFiltered : searchFiltered.filter((a) => a.category === activeCategory);
+    const base = activePill === "All" ? searchFiltered
+      : activePill === "Markets" ? searchFiltered.filter(isMarketStory)
+      : searchFiltered.filter((a) => a.category === activePill);
     return [...base].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-  }, [searchFiltered, activeCategory]);
+  }, [searchFiltered, activePill]);
 
   const featured = useMemo(() => {
     const withImages = searchFiltered.filter((a) => a.imageUrl);
@@ -253,7 +228,7 @@ export default function HomeClient({
         activeCategory={activeCategory}
         lastUpdated={lastUpdated}
         onCategoryChange={(cat) => {
-          setActiveCategory(cat);
+          setActivePill(cat ?? "All");
           window.scrollTo({ top: 0, behavior: "smooth" });
         }}
         onOpenPulse={() => setPulseDrawerOpen(true)}
@@ -305,24 +280,28 @@ export default function HomeClient({
               })}
             </div>
 
-            {/* Search, Sources & View Switcher */}
-            <div className="flex items-center gap-2 flex-1 md:max-w-md justify-end">
-              <SearchBar
-                value={searchQuery}
-                onSearch={setSearchQuery}
-                sources={allSources}
-                activeSources={activeSources}
-                onSourceToggle={handleSourceToggle}
-              />
-              <ViewModeToggle
-                viewMode={viewMode}
-                onViewModeChange={handleViewModeChange}
-              />
+            {/* Search */}
+            <div className="flex-1 md:max-w-md">
+              <SearchBar value={searchQuery} onSearch={setSearchQuery} />
             </div>
           </div>
         )}
+        {!loading && (
+          <nav aria-label="News categories" className="-mx-3 mb-6 flex gap-2 overflow-x-auto px-3 pb-1 no-scrollbar min-[390px]:-mx-4 min-[390px]:px-4 sm:mx-0 sm:px-0">
+            {CATEGORY_PILLS.map((pill) => {
+              const isActive = activePill === pill.id;
+              return (
+                <button key={pill.id} type="button" aria-pressed={isActive}
+                  onClick={() => setActivePill(pill.id)}
+                  className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors ${isActive ? "border-[#1d1d1f] bg-[#1d1d1f] text-white shadow-sm" : "border-black/[0.1] bg-white/70 text-zinc-700 hover:text-[#1d1d1f]"}`}>
+                  {pill.label}
+                </button>
+              );
+            })}
+          </nav>
+        )}
 
-        {!loading && !activeCategory && !searchQuery.trim() && (
+        {!loading && activePill === "All" && !searchQuery.trim() && (
           <section className="mb-8 flex flex-col gap-3 border-y border-black/[0.08] py-5 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[.12em] text-zinc-500">Daily briefing</p><h1 className="mt-1 font-[family-name:var(--font-editorial)] text-2xl font-bold tracking-[-.02em] text-[#1d1d1f]">India and the world, clearly.</h1><p className="mt-1 max-w-xl text-sm leading-relaxed text-zinc-600">Curated headlines with source and publish time on every story.</p></div><a href="/pricing" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium text-[#0066cc] hover:underline">Pro waitlist <ArrowRight size={14}/></a></section>
         )}
                 {!loading && searchQuery.trim() && (
@@ -340,18 +319,18 @@ export default function HomeClient({
         )}
 
         {/* Lead Front Page */}
-        {!activeCategory && !loading && searchFiltered.length > 0 && (
+        {activePill === "All" && !loading && searchFiltered.length > 0 && (
           <HeroSection featured={featured} trending={topBriefing} />
         )}
-        {!loading && !activeCategory && !searchQuery.trim() && <><ForYou articles={searchFiltered} /><SponsorSlot /></>}
+        {!loading && activePill === "All" && !searchQuery.trim() && <><ForYou articles={searchFiltered} /><SponsorSlot /></>}
 
         {/* Active Category Page View */}
-        {activeCategory && !loading && (
-          <motion.div key={activeCategory} initial={reduceMotion?false:{opacity:0}} animate={{opacity:1}} transition={{duration:.2}} className="mb-8">
+        {activePill !== "All" && !loading && (
+          <motion.div key={activePill} initial={reduceMotion?false:{opacity:0}} animate={{opacity:1}} transition={{duration:.2}} className="mb-8">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-black/[0.08] pb-4">
               <div className="flex items-baseline gap-3">
                 <h1 className="font-[family-name:var(--font-editorial)] text-2xl sm:text-3xl font-bold text-[#1d1d1f] tracking-tight">
-                  {activeCategory}
+                  {CATEGORY_PILLS.find((p) => p.id === activePill)?.label ?? activePill}
                 </h1>
                 {activeRegion !== "All" && (
                   <span className="text-xs font-medium text-zinc-600">
@@ -360,7 +339,7 @@ export default function HomeClient({
                 )}
               </div>
               <button
-                onClick={() => setActiveCategory(null)}
+                onClick={() => setActivePill("All")}
                 className="text-xs font-medium text-zinc-600 hover:text-[#1d1d1f] transition-colors"
               >
                 ← Back to Top Stories
@@ -376,19 +355,12 @@ export default function HomeClient({
               </div>
             ) : (
               <div
-                className={
-                  viewMode === "compact"
-                    ? "news-compact-grid"
-                    : viewMode === "visual"
-                    ? "grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3"
-                    : "grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                }
+className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
               >
                 {filtered.map((article, i) => (
                   <NewsCard
                     key={article.id + i}
                     article={article}
-                    viewMode={viewMode}
                   />
                 ))}
               </div>
@@ -421,7 +393,7 @@ export default function HomeClient({
         )}
 
         {/* Category Feeds + Utility Sidebar */}
-        {!loading && !error && !activeCategory && searchFiltered.length > 0 && (
+        {!loading && !error && activePill === "All" && searchFiltered.length > 0 && (
           <div className="grid w-full max-w-full grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12">
             <div className="min-w-0 max-w-full lg:col-span-8">
               {CATEGORIES.map((cat) => (
@@ -429,8 +401,7 @@ export default function HomeClient({
                   key={cat}
                   category={cat}
                   articles={categorized[cat] || []}
-                  onCategoryChange={setActiveCategory}
-                  viewMode={viewMode}
+                  onCategoryChange={(cat) => setActivePill(cat ?? "All")}
                 />
               ))}
             </div>

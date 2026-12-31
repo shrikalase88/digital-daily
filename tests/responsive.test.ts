@@ -30,3 +30,14 @@ assert.ok(side.includes("w-full max-w-full min-w-0") && side.includes("shrink-0"
 const stock = readFileSync("src/components/stock-widget.tsx", "utf8");
 assert.ok(stock.includes("min-[430px]:grid-cols-2"), "instrument cards 1col on iPhone, 2col only when fits");
 console.log("mobile right-truncation checks passed");
+// Category pills + back button guards
+const search = readFileSync("src/components/search-bar.tsx", "utf8");
+assert.ok(!search.includes("SlidersHorizontal") && !search.includes("Filter sources"), "source filter removed");
+assert.ok(home.includes("CATEGORY_PILLS") && home.includes('label: "Tech"') && home.includes('label: "Markets"'), "category pills present");
+assert.ok(home.includes('aria-label="News categories"') && home.includes("overflow-x-auto") && home.includes("aria-pressed"), "scrollable pills with active state");
+assert.ok(!home.includes("ViewModeToggle") && !home.includes("disabledSources"), "view options + source filter gone from home");
+const back = readFileSync("src/components/back-button.tsx", "utf8");
+assert.ok(back.includes("sticky") && back.includes("router.back()") && back.includes("min-h-11"), "highlighted sticky back button returns previous");
+const story = readFileSync("src/app/story/[id]/page.tsx", "utf8");
+assert.ok(story.includes("<BackButton/>") && story.includes("60-second summary"), "story detail back + 60s overview");
+console.log("category pills + back button checks passed");
