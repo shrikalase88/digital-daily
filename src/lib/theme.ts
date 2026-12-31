@@ -16,6 +16,8 @@ export function getTheme(): ThemeMode {
 export function applyTheme(mode: ThemeMode, persist = true) {
   document.documentElement.dataset.theme = mode;
   document.documentElement.style.colorScheme = mode;
+  document.documentElement.style.background = mode === "dark" ? "#000" : "#fbfbfd";
+  if (document.body) document.body.style.background = document.documentElement.style.background;
   if (persist) { try { localStorage.setItem(THEME_KEY, mode); } catch {} }
   window.dispatchEvent(new CustomEvent<ThemeMode>(EVENT, { detail: mode }));
 }
@@ -27,8 +29,7 @@ export function subscribeTheme(cb: () => void) {
   const onStorage = (e: StorageEvent) => {
     if (e.key !== THEME_KEY) return;
     if (e.newValue === "dark" || e.newValue === "light") {
-      document.documentElement.dataset.theme = e.newValue;
-      document.documentElement.style.colorScheme = e.newValue;
+      applyTheme(e.newValue, false);
     }
     cb();
   };
@@ -38,8 +39,7 @@ export function subscribeTheme(cb: () => void) {
     try { stored = localStorage.getItem(THEME_KEY); } catch {}
     if (stored !== "dark" && stored !== "light") {
       const mode: ThemeMode = mq.matches ? "dark" : "light";
-      document.documentElement.dataset.theme = mode;
-      document.documentElement.style.colorScheme = mode;
+      applyTheme(mode, false);
       cb();
     }
   };

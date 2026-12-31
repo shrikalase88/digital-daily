@@ -38,7 +38,7 @@ export default function WeatherWidget({
               aria-label="Change location"
             >
               <MapPin size={11} />
-              <span>{location && !location.isAuto ? "Custom" : location?.source === "gps" ? "Auto · GPS" : "Auto · IP"}</span>
+              <span>{location && !location.isAuto ? "Custom" : location?.source === "gps" ? "Auto · GPS" : "Auto · IP (approx.)"}</span>
             </button>
             <button
               onClick={handleRefresh}

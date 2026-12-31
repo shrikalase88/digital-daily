@@ -80,7 +80,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 border-t border-black/[0.07] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-zinc-500">
-          <p>Digital Daily &copy; 2026</p>
+          <p>Digital Daily &copy; {new Date().getFullYear()}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center">
             <span>Weather via Open-Meteo</span>
             <span>·</span>

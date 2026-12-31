@@ -1,6 +1,6 @@
 import Parser from "rss-parser";
 import type { Article, Category, Region } from "./types";
-import { classifyArticle } from "./classify";
+import { classifyArticle, isFreshArticle } from "./classify";
 
 interface FeedConfig {
   url: string;
@@ -396,5 +396,5 @@ export async function aggregateNews(deadlineMs = FEED_DEADLINE_MS): Promise<Arti
       });
     }
   });
-  return dedupeAndMix(collected);
+  return dedupeAndMix(collected.filter((a) => isFreshArticle(a))); // freshness-first: drop stale/future tail
 }

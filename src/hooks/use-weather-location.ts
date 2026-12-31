@@ -129,11 +129,11 @@ export function useWeatherLocation() {
   }, [setLocation]);
 
   // On visit: auto-detect from IP (no permission prompt). Manual choice is
-  // never overridden; an auto location older than 6h is refreshed.
+  // never overridden; an auto location older than 24h (stable city, no flip-flopping) is refreshed.
   useEffect(() => {
     const stored = getInitialLocation();
     if (stored && !stored.isAuto) return;
-    if (stored?.detectedAt && Date.now() - stored.detectedAt < 6 * 60 * 60 * 1000) return;
+    if (stored?.detectedAt && Date.now() - stored.detectedAt < 24 * 60 * 60 * 1000) return;
     if (autoDetectStarted) return;
     autoDetectStarted = true;
     let cancelled = false;

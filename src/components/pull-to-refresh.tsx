@@ -59,7 +59,7 @@ export default function PullToRefresh({ onRefresh, children }: {
   const ready = pull >= THRESHOLD / 1.5;
   return (
     <>
-      <div aria-live="polite" className="pointer-events-none fixed left-1/2 top-20 z-[90] -translate-x-1/2"
+      <div aria-live="polite" className="dd-pull-indicator pointer-events-none fixed left-1/2 top-20 z-[90] -translate-x-1/2"
         style={{ opacity: pull > 4 || refreshing ? 1 : 0, transform: `translate(-50%, ${pull - 16}px)`, transition: pull === 0 ? "opacity .2s, transform .2s" : undefined }}>
         <div className="flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold shadow-lg editorial-surface">
           <RefreshCw size={14} className={refreshing ? "animate-spin" : undefined}

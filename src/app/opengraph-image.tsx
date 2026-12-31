@@ -49,7 +49,7 @@ export default async function Image() {
             maxWidth: 660,
           }}
         >
-          Curated journalism from 29 sources worldwide
+          Curated journalism from 31 sources worldwide
         </p>
         <div style={{ display: "flex", gap: 16, marginTop: 32, fontFamily: "system-ui, sans-serif" }}>
           {["World", "Technology", "Markets", "Sports"].map((cat) => (

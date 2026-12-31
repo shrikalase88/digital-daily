@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Digital Daily",
   },
   description:
-    "Curated journalism from 29 sources worldwide across World, Technology, Markets, and Sports.",
+    "Curated journalism from 31 sources worldwide across World, Technology, Markets, and Sports.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "Digital Daily",
     title: "Digital Daily — Curated Global News",
     description:
-      "Curated journalism from 29 sources worldwide across World, Technology, Markets, and Sports.",
+      "Curated journalism from 31 sources worldwide across World, Technology, Markets, and Sports.",
     images: [
       {
         url: "/opengraph-image.png",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Digital Daily — Curated Global News",
-    description: "Curated journalism from 29 sources worldwide.",
+    description: "Curated journalism from 31 sources worldwide.",
     images: ["/opengraph-image.png"],
   },
   robots: {

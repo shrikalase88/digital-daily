@@ -37,7 +37,7 @@ export default function HeroSection({featured,trending}:{featured:Article[];tren
       {trending.slice(0,5).map((a,i)=><a key={a.id+i} href={`/story/${a.id}`} className="group flex gap-4 py-4">
        <span className="w-4 shrink-0 pt-1 text-sm font-semibold tabular-nums text-zinc-400">{i+1}</span>
        <span className="min-w-0 flex-1"><Meta a={a} mounted={mounted}/><span className="mt-1 line-clamp-2 block text-[15px] font-semibold leading-snug text-[#1d1d1f] group-hover:underline group-hover:underline-offset-4">{a.title}</span></span>
-       <ArticleThumbnail article={a} className="aspect-[4/3] w-[76px] rounded-lg min-[390px]:w-[88px]" sizes="88px"/>
+       <ArticleThumbnail article={a} className="h-16 w-[76px] shrink-0 rounded-lg min-[390px]:h-[66px] min-[390px]:w-[88px]" sizes="88px"/>
       </a>)}
      </div>
     </div>
