@@ -523,3 +523,30 @@ html[data-theme="dark"] .dd-pill-active{background:#2997ff!important;color:#fff!
 html[data-theme="dark"] .dd-ticker-paused .dd-marquee{animation-play-state:paused}
 .dd-ticker-paused .dd-marquee{animation-play-state:paused!important}
 @media(hover:hover) and (pointer:fine){.dd-pull-indicator{display:none!important}}
+
+/* ═══ Apple-design polish (emilkowalski/skills · apple-design) ═══
+   Restraint, instant feedback, interruptible motion, materials,
+   size-specific tracking. No decorative excess. */
+body{background:var(--background)}
+/* Feedback on press, not release */
+button,a,[role="button"]{transition:transform 100ms ease-out,background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease,color 160ms ease}
+button:active,a:active,[role="button"]:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){button:active,a:active,[role="button"]:active{transform:none}}
+/* Optical typography: tighten display, loosen small caps */
+h1{letter-spacing:-.025em;line-height:1.08}
+h2{letter-spacing:-.02em;line-height:1.15}
+.text-xs,.text-\[11px\],.text-\[10px\]{letter-spacing:.01em}
+.uppercase{letter-spacing:.08em}
+/* Materials: one glass layer, scroll-edge feel on sticky chrome */
+.editorial-header-blur{box-shadow:var(--glass-specular),0 16px 32px -24px rgb(0 0 0/.28)}
+/* Calm focus + selection */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+::selection{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+/* Gentler equivalents, never no feedback */
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  main section,.editorial-surface,.ios-glass,article.editorial-card,.editorial-header-blur,.editorial-dock-blur{
+    background:var(--color-background-card)!important;-webkit-backdrop-filter:none;backdrop-filter:none;
+    border:1px solid var(--color-border-emphasized);
+  }
+  body{background:var(--background)}
+}

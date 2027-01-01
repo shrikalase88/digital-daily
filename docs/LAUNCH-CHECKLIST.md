@@ -6,7 +6,7 @@ follow topics/tickers/teams, browser-notification alerts, audio briefing
 (speechSynthesis), on-device archive search, saved folders/export + manual
 sync code, labelled sponsor slot + ad-free preview, B2B embed sample (`/embed`,
 `/widget`), Pulse currency/gold/crude/crypto with sparklines, weather
-hourly/daily/AQI/sunrise, PWA manifest + service worker + offline page,
+minimal weather (place, now, today), PWA manifest + service worker + offline page,
 sitemap/robots/OG/JSON-LD, waitlist API (`/api/waitlist`).
 
 ## Truly external — owner must do
@@ -16,7 +16,7 @@ sitemap/robots/OG/JSON-LD, waitlist API (`/api/waitlist`).
 2. **Custom domain + business email**: buy domain, point DNS to Vercel, set
    `NEXT_PUBLIC_SITE_URL`, create hello@/support@ mailbox, update Contact.
 3. **Email provider account**: create provider + automation, set
-   `WAITLIST_WEBHOOK_URL` (+ token) in Vercel env, test double opt-in,
+   `RESEND_API_KEY` + `WAITLIST_FROM_EMAIL` (or `WAITLIST_WEBHOOK_URL` + token) in Vercel env; `WAITLIST_NOTIFY_EMAIL` defaults to the author inbox, reply-to is the interested person; test a real signup end to end,
    unsubscribe and sender authentication (SPF/DKIM/DMARC).
 4. **Payments**: payment gateway account, GST/tax, refund/cancellation terms,
    checkout + webhooks + entitlement checks before charging Pro.
@@ -30,7 +30,7 @@ sitemap/robots/OG/JSON-LD, waitlist API (`/api/waitlist`).
 ## Verify after deploy
 - `/`, `/section/technology`, `/story/<id>`, `/search?q=india`, `/pricing`,
   `/embed`, `/widget`, `/manifest.webmanifest`, `/sitemap.xml`, `/robots.txt`
-- Waitlist with and without `WAITLIST_WEBHOOK_URL` (503 honest fallback).
+- Waitlist with provider configured (author receives email, reply-to works) and without (503 + one-tap mailto fallback, never fake success). Invalid/typo emails rejected inline and server-side.
 - Mobile 360–390px, keyboard focus, reduced motion, offline reload.
 
 ## Meta-grade 8+ gate (code vs external)

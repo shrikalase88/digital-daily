@@ -1,13 +1,60 @@
-import type {Metadata} from "next"; import Link from "next/link";
-export const metadata:Metadata={title:"Developers & B2B API — Digital Daily",description:"Widget parameters, API contract, SLA, security and licensing checklist for Digital Daily pilots."};
-const rows=[["brand","Your brand name (max 40 chars)","Acme Wealth"],["accent","Hex accent colour","#0F766E"],["theme","light | dark","dark"],["category","Technology | Sports | Finance & Corporate | Politics & World","Technology"],["limit","3–20 stories","8"]];
-export default function Page(){return <main className="min-h-screen bg-[#fbfbfd]"><div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 space-y-6">
-<Link href="/embed" className="text-sm text-zinc-600">← Embed</Link>
-<h1 className="text-3xl font-bold font-[family-name:var(--font-editorial)]">Developers & B2B pilot</h1>
-<p className="text-sm text-zinc-600">Production-shaped pilot, honestly gated: widget is live and embeddable; API keys, billing and commercial redistribution start only after publisher rights, contracts and SLA are signed. No licence is claimed today.</p>
-<section className="editorial-surface rounded-2xl p-6"><h2 className="font-semibold">Widget parameters</h2><div className="mt-4 overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-left text-zinc-500"><th className="py-2">Param</th><th>Meaning</th><th>Example</th></tr></thead><tbody>{rows.map(r=><tr key={r[0]} className="border-t border-black/10"><td className="py-2 font-mono">{r[0]}</td><td>{r[1]}</td><td className="font-mono text-xs">{r[2]}</td></tr>)}</tbody></table></div>
-<pre className="mt-4 overflow-x-auto rounded-xl bg-[#1d1d1f] p-4 text-[11px] text-white">{`<iframe src="https://digital-daily.vercel.app/widget?brand=Acme%20Wealth&accent=%230F766E&category=Finance%20%26%20Corporate&limit=8" width="100%" height="520" loading="lazy" title="Daily briefing"></iframe>`}</pre>
-<p className="mt-4 text-xs text-zinc-600">Framing is controlled server-side by <code>EMBED_ALLOWED_ORIGINS</code> (CSP frame-ancestors). Production pilots must set it to the customer origin list — the public demo default is permissive because the widget is read-only and carries no auth or personal data.</p></section>
-<section className="editorial-surface rounded-2xl p-6"><h2 className="font-semibold">API contract (pilot)</h2><ul className="mt-2 space-y-2 text-sm text-zinc-600"><li><code>GET /api/news</code> — deduplicated articles with source, category, region, publish time.</li><li><code>GET /api/stocks</code> — validated quotes only; implausible series withheld with <code>validationIssues</code>, per-series as-of + stale flags.</li><li><code>GET /api/weather</code>, <code>/api/sports/*</code> — as-of timestamps on every response.</li><li>Rate limits return 429 + Retry-After. API keys, quotas and versioning are pilot onboarding steps, not self-serve yet.</li></ul></section>
-<section className="editorial-surface rounded-2xl p-6"><h2 className="font-semibold">SLA, security, licensing checklist</h2><ul className="mt-2 space-y-2 text-sm text-zinc-600"><li>Target pilot SLA: 99.5% monthly widget availability, 1-business-day support — contractual only once signed.</li><li>Security: strict CSP except widget frame-ancestors allowlist, HSTS, nosniff, no cookies/trackers in widget, no personal data.</li><li>Licensing gate: publisher RSS/image rights, takedown process, DPA and data-redistribution terms must clear before charging or white-label redistribution.</li><li>Status and data methodology are public: <Link className="underline" href="/status">/status</Link> · <Link className="underline" href="/methodology">/methodology</Link>.</li></ul></section>
-</div></main>}
+import type { Metadata } from "next";
+import Link from "next/link";
+import ThemeToggle from "@/components/theme-toggle";
+
+export const metadata: Metadata = {
+  title: "B2B pilot — Digital Daily",
+  description: "How the Digital Daily partner pilot works: preview first, private setup after rights and contract checks.",
+};
+
+const steps = [
+  ["1 · Preview", "See exactly how the briefing and the single labelled sponsor card will look, in your category and source mix."],
+  ["2 · Enquire", "Tell us about your audience. We reply personally — no self-serve signup, and no payment on this site."],
+  ["3 · Rights & contract", "Publisher rights, licensing, privacy terms and support expectations are agreed in writing before anything goes live."],
+  ["4 · Private setup", "Installation details are shared privately with your team and allowlisted to your site only. Nothing is published here for anyone to copy or misuse."],
+];
+
+export default function Page() {
+  return (
+    <main className="min-h-screen dd-rise text-[#1d1d1f]">
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+        <Link href="/embed" className="inline-flex min-h-11 items-center text-sm text-zinc-600">← Preview</Link>
+        <span className="float-right"><ThemeToggle /></span>
+        <h1 className="mt-4 font-[family-name:var(--font-editorial)] text-3xl font-semibold tracking-tight">The partner pilot, simply.</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600">
+          Digital Daily for RIAs, brokers, intranets and community apps —
+          honestly gated. The preview is public; access, billing and
+          commercial redistribution start only after publisher rights,
+          contracts and support terms are signed. No licence is claimed today.
+        </p>
+
+        <section className="editorial-surface mt-6 rounded-3xl p-4 sm:p-6">
+          <h2 className="font-semibold">How it works</h2>
+          <ol className="mt-4 space-y-4">
+            {steps.map(([t, d]) => (
+              <li key={t} className="min-w-0">
+                <p className="text-sm font-semibold text-[#1d1d1f]">{t}</p>
+                <p className="mt-1 text-sm leading-relaxed text-zinc-600">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="editorial-surface mt-6 rounded-3xl p-4 sm:p-6">
+          <h2 className="font-semibold">Security &amp; licensing</h2>
+          <ul className="mt-2 space-y-2 text-sm leading-relaxed text-zinc-600">
+            <li>Partner placements are allowlisted per customer site, server-side.</li>
+            <li>No personal data is collected from your readers by the briefing.</li>
+            <li>Publisher RSS and image rights, takedown process and data terms must clear before charging or white-label redistribution.</li>
+            <li>Support and availability terms are contractual only once signed — nothing is promised here that is not in writing.</li>
+            <li>Data methodology and status are public: <Link className="underline" href="/status">Status</Link> · <Link className="underline" href="/methodology">Methodology</Link>.</li>
+          </ul>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <Link href="/contact" className="inline-flex min-h-11 items-center rounded-full bg-[#1d1d1f] px-4 text-sm font-semibold text-white">Request a pilot</Link>
+            <Link href="/embed" className="inline-flex min-h-11 items-center text-sm font-medium text-[#0066cc] hover:underline">See the preview</Link>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
