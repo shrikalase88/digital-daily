@@ -350,7 +350,7 @@ export default function HomeClient({
         {activePill === "All" && !loading && searchFiltered.length > 0 && (
           <HeroSection featured={featured} trending={topBriefing} />
         )}
-        {!loading && activePill === "All" && !searchQuery.trim() && <><ForYou articles={searchFiltered} /><SponsorSlot /></>}
+        {!loading && activePill === "All" && !searchQuery.trim() && <ForYou articles={searchFiltered} />}
 
         {/* Active Category Page View */}
         {activePill !== "All" && !loading && (
@@ -425,6 +425,7 @@ className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl
             </div>
           </div>
         )}
+        {!loading && activePill === "All" && !searchQuery.trim() && searchFiltered.length > 0 && <SponsorSlot />}
       </main>
       </PullToRefresh>
 

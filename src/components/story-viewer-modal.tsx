@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   X,
   ChevronLeft,
@@ -43,6 +43,8 @@ function StoryViewerContent({
   initialCategory?: Category | "All";
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const reduceMotion = useReducedMotion();
   const [isPaused, setIsPaused] = useState(false);
   const [copied, setCopied] = useState(false);
   const { bookmarks, toggleBookmark } = useBookmarks();
@@ -70,9 +72,19 @@ function StoryViewerContent({
     }
   }, []);
 
+  const goTo = useCallback((idx: number) => {
+    setCurrentIndex((curr) => {
+      if (idx === curr || idx < 0 || idx >= totalStories) return curr;
+      setDirection(idx > curr ? 1 : -1);
+      resetProgressBar();
+      return idx;
+    });
+  }, [totalStories, resetProgressBar]);
+
   const handleNext = useCallback(() => {
     setCurrentIndex((curr) => {
       if (curr < totalStories - 1) {
+        setDirection(1);
         resetProgressBar();
         return curr + 1;
       }
@@ -84,12 +96,22 @@ function StoryViewerContent({
   const handlePrev = useCallback(() => {
     setCurrentIndex((curr) => {
       if (curr > 0) {
+        setDirection(-1);
         resetProgressBar();
         return curr - 1;
       }
       return curr;
     });
   }, [resetProgressBar]);
+
+  // Preload adjacent thumbnails so Next/Prev swaps instantly, no blank lag.
+  useEffect(() => {
+    [currentIndex - 1, currentIndex + 1, currentIndex + 2].forEach((i) => {
+      const url = filteredStories[i]?.imageUrl;
+      if (url) { const img = new window.Image(); img.src = url; }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex, totalStories]);
 
   const togglePause = useCallback(() => {
     setIsPaused((prev) => {
@@ -204,11 +226,7 @@ function StoryViewerContent({
               <div
                 key={idx}
                 className="h-1 flex-1 bg-black/20 rounded-full overflow-hidden cursor-pointer"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  resetProgressBar();
-                  setCurrentIndex(idx);
-                }}
+                onClick={(e) => { e.stopPropagation(); goTo(idx); }}
               >
                 <div
                   ref={isActive ? activeBarRef : undefined}
@@ -257,17 +275,37 @@ function StoryViewerContent({
         <div className="relative flex-1 w-full overflow-hidden flex flex-col md:flex-row pt-12 md:pt-0">
           {/* Left Column: Visual Image Cover */}
           <div className="relative flex-1 md:w-[55%] h-[50%] md:h-full bg-[#f5f5f7] overflow-hidden flex flex-col justify-end">
-            {currentArticle.imageUrl ? (
-              <Image
-                src={currentArticle.imageUrl}
-                alt={currentArticle.title}
-                fill
-                priority
-                className="object-cover transition-transform duration-700"
-                sizes="(max-width: 768px) 100vw, 550px"
-              />
-            ) : (
-              <ArticleThumbnail article={currentArticle} label className="absolute inset-0 h-full w-full" sizes="(max-width:768px) 100vw, 550px" />
+            <AnimatePresence initial={false} custom={direction}>
+              <motion.div
+                key={currentArticle.id}
+                custom={direction}
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * 32, scale: 1.015 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * -32, scale: 0.99 }}
+                transition={reduceMotion ? { duration: 0.15 } : { type: "spring", bounce: 0, duration: 0.38 }}
+                className="absolute inset-0"
+              >
+                {currentArticle.imageUrl ? (
+                  <Image
+                    src={currentArticle.imageUrl}
+                    alt={currentArticle.title}
+                    fill
+                    priority
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 550px"
+                  />
+                ) : (
+                  <ArticleThumbnail article={currentArticle} label className="absolute inset-0 h-full w-full" sizes="(max-width:768px) 100vw, 550px" />
+                )}
+              </motion.div>
+            </AnimatePresence>
+            {/* Warm the image cache for neighbours (hidden, same sizes) */}
+            {[filteredStories[currentIndex - 1], filteredStories[currentIndex + 1]].map((a, i) =>
+              a?.imageUrl ? (
+                <span key={`preload-${a.id}-${i}`} aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0">
+                  <Image src={a.imageUrl} alt="" fill loading="eager" sizes="(max-width: 768px) 100vw, 550px" className="object-cover" />
+                </span>
+              ) : null,
             )}
 
             {/* Tap Navigation Zones */}
@@ -317,7 +355,7 @@ function StoryViewerContent({
 
           {/* Right Column: Details & Actions */}
           <div className="relative z-30 flex-1 md:w-[45%] p-6 md:p-8 md:pt-16 flex flex-col justify-between overflow-y-auto no-scrollbar pointer-events-auto bg-white">
-            <div className="space-y-4">
+            <motion.div key={currentArticle.id} initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * 16 }} animate={{ opacity: 1, x: 0 }} transition={reduceMotion ? { duration: 0.15 } : { type: "spring", bounce: 0, duration: 0.38 }} className="space-y-4">
               <div className="flex items-center gap-2 text-[11px]">
                 <span className={`font-semibold uppercase tracking-wider ${theme?.accentText || "text-zinc-600"}`}>
                   {currentArticle.category}
@@ -346,12 +384,12 @@ function StoryViewerContent({
               <p className="text-xs leading-relaxed text-zinc-700"><strong>What next:</strong> {sum.whatNext}</p>
               </>); })()}
               <p className="text-[11px] text-zinc-500">{accessLabel(currentArticle.source)} · Summary built from {currentArticle.source} publisher feed</p>
-            </div>
+            </motion.div>
 
             {/* Bottom Actions and Keyboard hints on desktop */}
             <div className="flex gap-2 overflow-x-auto pb-4" aria-label="Briefing stories">
               {filteredStories.map((a, idx) => (
-                <button key={a.id + idx} onClick={(e) => { e.stopPropagation(); resetProgressBar(); setCurrentIndex(idx); }}
+                <button key={a.id + idx} onClick={(e) => { e.stopPropagation(); goTo(idx); }}
                   aria-label={`Story ${idx + 1}: ${a.title}`} aria-current={idx === currentIndex}
                   className={`shrink-0 overflow-hidden rounded-lg outline-offset-2 transition-opacity ${idx === currentIndex ? "ring-2 ring-[#1d1d1f]" : "opacity-55 hover:opacity-90"}`}>
                   <ArticleThumbnail article={a} className="aspect-[4/3] w-[64px]" sizes="64px" />

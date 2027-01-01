@@ -26,7 +26,7 @@ export default function PricingPage() {
           <section className="editorial-surface rounded-2xl p-6">
             <h2 className="font-semibold">B2B <Badge label="Pilot" variant="neutral" /></h2>
             <p className="mt-1 text-2xl font-bold">Custom</p>
-            <ul className="mt-4 space-y-2 text-sm text-zinc-600"><li>Embeddable briefing widget, your brand</li><li>Custom source mix + sponsor slot</li><li>API, SLA &amp; support by contract</li><li><a className="underline" href="/developers">Developer docs</a> · <a className="underline" href="/embed">Live sample</a></li></ul>
+            <ul className="mt-4 space-y-2 text-sm text-zinc-600"><li>Briefing on your site, in your brand</li><li>Custom source mix + sponsor slot</li><li>API, SLA &amp; support by contract</li><li><a className="underline" href="/developers">How the pilot works</a> · <a className="underline" href="/embed">See the preview</a></li></ul>
           </section>
         </div>
         <ProPreview />
@@ -35,7 +35,7 @@ export default function PricingPage() {
           <p className="text-xs text-zinc-600 mb-4">Early-access pricing will be confirmed at launch. Joining costs nothing and takes no card.</p>
           <WaitlistForm />
         </section>
-        <p className="mt-6 text-xs text-zinc-500">Commercial-ready draft: follow/alerts/audio/ad-free preview work on this device today; cross-device sync uses a manual sync code until accounts launch. Paid launch remains subject to publisher rights review, payment/refund/GST terms and a configured email provider — no charge until then. B2B embed pilot: see /embed.</p>
+        <p className="mt-6 text-xs text-zinc-500">Commercial-ready draft: follow/alerts/audio/ad-free preview work on this device today; cross-device sync uses a manual sync code until accounts launch. Paid launch remains subject to publisher rights review, payment/refund/GST terms and a configured email provider — no charge until then. B2B pilot preview: see /embed.</p>
       </div>
     </main>
   );

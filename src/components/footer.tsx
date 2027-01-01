@@ -57,7 +57,7 @@ export default function Footer() {
               {[
                 { label: "About & Editorial", href: "/about" },
                 { label: "Pricing / Pro Waitlist", href: "/pricing" },
-                { label: "Embed / B2B Widget", href: "/embed" },
+                { label: "Partner preview", href: "/embed" },
                 { label: "Developers / API", href: "/developers" },
                 { label: "Data Methodology", href: "/methodology" },
                 { label: "Status", href: "/status" },
